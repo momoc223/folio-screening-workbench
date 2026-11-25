@@ -11,7 +11,7 @@ def test_analyst_and_api_share_evidence(provider):
         assert (
             page.status_code == 200
             and hit["alias"] in page.text
-            and "Match explanation" in page.text
+            and "Show match explanation" in page.text
         )
         assert page.headers["Cache-Control"] == "no-store"
         assert client.get("/api/v1/dataset").json()["demo"]

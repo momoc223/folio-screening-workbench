@@ -1,75 +1,65 @@
-<section class="card results"
-         id="results"
-         tabindex="-1"
-         aria-labelledby="results-title">
-  <div class="eyebrow"><span class="line"></span> Screening outcome</div>
-  <h2 id="results-title">{{ result.matches|length }} potential {{'match' if result.matches|length == 1 else 'matches'}}</h2>
-  <p class="meta">“{{ result.query.name }}” · Referral threshold {{ result.threshold }}/100 · {{ result.policy }}</p>
-  {% if result.limited %}<p class="warning">Candidate retrieval limit reached. Additional records may exist. Add an identifier to refine this search.</p>{% endif %}
-  {% for hit in result.matches %}
-    {% set r = hit.record %}
-    <article class="hit">
-      <div class="hit-head">
-        <span class="score">{{ '%g'|format(hit.score) }}<small>/100</small></span>
-        <div>
-          <h3 dir="auto">{{ r.name }}</h3>
-          <p>{{"Legal entity · specific type unknown" if r.kind=="LegalEntity" else r.kind}} · {{ r.id }}</p>
-        </div>
-      </div>
-      <div class="tags"><span class="review">Review required</span>{% for t in r.topics %}<span>{{ t }}</span>{% endfor %}</div>
-      <details class="why">
-        <summary>Match explanation</summary>
-        <dl>
-          <div>
-            <dt>Winning name / alias</dt>
-            <dd dir="auto">
-              {{ hit.alias }}
-            </dd>
-          </div>
-          <div>
-            <dt>Submitted form</dt>
-            <dd>
-              {{ hit.query_form }}
-            </dd>
-          </div>
-          <div>
-            <dt>Source form</dt>
-            <dd>
-              {{ hit.candidate_form }}
-            </dd>
-          </div>
-          <div>
-            <dt>Name score</dt>
-            <dd>
-              {{ hit.name_score }} · {{ hit.name_rule }}
-            </dd>
-          </div>
-          {% for a in hit.adjustments %}<div><dt>{{ a.field }}</dt><dd>{{ a.assessment }} ({{ '%+g'|format(a.points) }})</dd></div>{% else %}<div><dt>Secondary evidence</dt><dd>No comparable fields supplied</dd></div>{% endfor %}
-        </dl>
-        <table>
-          <caption>Name comparison metrics</caption>
-          <thead>
-            <tr>
-              <th>Algorithm</th>
-              <th>Similarity</th>
-              <th>Weight</th>
-            </tr>
-          </thead>
+{% extends "base.html" %}
+{% block title %}Search results{% endblock %}
+{% macro fact(key,value) %}<div><dt>{{ key }}</dt><dd dir="auto">{{ value }}</dd></div>{% endmacro %}
+{% block body %}
+  <h1>Search results</h1>
+  <p class="lead">Results for <strong dir="auto">{{ result.query.name }}</strong></p>
+  <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · Data as of {{ (snap.source_date or 'unknown')[:10] }}</p>
+  <form action="/search/edit" method="post">
+    {% for key,value in values.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <button class="text-button">Edit search details</button>
+  </form>
+  <section id="results" aria-labelledby="results-heading">
+    <h2 id="results-heading">{{ result.matches|length }} potential {{ 'match' if result.matches|length == 1 else 'matches' }}</h2>
+    {% if result.limited %}<p class="notice">Candidate limit reached. Add an identifier to narrow the search. Some records may be outside these results.</p>{% endif %}
+    {% if result.matches %}
+      <table class="matches">
+        <caption class="sr">Potential matches in descending score order</caption>
+        <thead><tr><th scope="col">Listed name</th><th scope="col">Score</th><th scope="col">Decision status</th><th scope="col">List type</th></tr></thead>
+        {% for hit in result.matches %}
+          {% set r=hit.record %}
           <tbody>
-          {% for k,v in hit.metrics.items() %}<tr><td>{{ k|replace('_', ' ')|title }}</td><td>{{ v }}</td><td>{{(100*hit.weights[k])|round|int}}%</td></tr>{% endfor %}</tbody></table>
-          <p class="meta">Final score uses the name rule and secondary adjustments, bounded to 0–100. Engine {{ result.engine }}.</p>
-          <h4>Source evidence</h4>
-          <dl>
-            {% if r.dob %}<div><dt>Recorded birth dates</dt><dd>{{ r.dob|join(', ') }}</dd></div>{% endif %}
-            {% if r.countries %}<div><dt>{{ r.country_role|capitalize }}</dt><dd>{{ r.countries|join(', ')|upper }}</dd></div>{% endif %}
-            {% if r.genders %}<div><dt>Recorded gender</dt><dd>{{ r.genders|join(', ') }}</dd></div>{% endif %}
-            {% for id in r.identifiers %}<div><dt>{{ id.kind|upper }}</dt><dd>{{ id.value }} {{ id.issuer|upper }}</dd></div>{% endfor %}
-          </dl>{% for item in r.listings %}<p class="source-row">{{ item.sources|join(", ") or 'Source unspecified' }}{% if item.programmes %} · {{ item.programmes|join(", ") }}{% endif %}{% if item.dates %} · {{ item.dates|join(", ") }}{% endif %}</p>{% endfor %}
-          {% if not snap.demo and r.url %}<a href="{{ r.url }}"
-                                             rel="noreferrer"
-                                             target="_blank">Open source record →</a>{% endif %}
-        </details>
-      </article>
-    {% else %}<p>No retrieved record reached the referral threshold in this index.</p>{% endfor %}
-    <p class="meta">{{ result.candidate_count }} candidate records evaluated · {{ snap.provider }} · {{ snap.version }}</p>
+            <tr class="match">
+              <th scope="row" dir="auto">{{ r.name }}</th>
+              <td><span class="mobile-label" aria-hidden="true">Score</span>{{ '%g'|format(hit.score) }}/100</td>
+              <td><span class="mobile-label" aria-hidden="true">Decision status</span><span class="tag">Awaiting review</span></td>
+              <td><span class="mobile-label" aria-hidden="true">List type</span>{% for t in r.topics %}{{ {'sanction':'Sanctions','role.pep':'Politically exposed person'}.get(t,t) }}{{ ', ' if not loop.last }}{% else %}Unspecified{% endfor %}</td>
+            </tr>
+            <tr><td colspan="4" class="explanation">
+              <details>
+                <summary>Show match explanation<span class="sr"> for {{ r.name }}</span></summary>
+                <div class="detail-body">
+                  <h3>Identity comparison</h3>
+                  <dl class="facts">
+                    {{ fact('Matched name or alias',hit.alias) }}{{ fact('Submitted comparison form',hit.query_form) }}
+                    {{ fact('Listed comparison form',hit.candidate_form) }}{{ fact('Name score',hit.name_score ~ ' · ' ~ hit.name_rule) }}
+                    {% for a in hit.adjustments %}{{ fact(a.field,a.assessment ~ ' (' ~ '%+g'|format(a.points) ~ ')') }}{% else %}{{ fact('Secondary evidence','No comparable fields') }}{% endfor %}
+                  </dl>
+                  <table class="metrics"><caption>Name comparison metrics</caption>
+                    <thead><tr><th scope="col">Algorithm</th><th scope="col">Similarity</th><th scope="col">Weight</th></tr></thead>
+                    <tbody>{% for k,v in hit.metrics.items() %}<tr><th scope="row">{{ {'jaro_winkler':'Jaro-Winkler','damerau':'Damerau-Levenshtein','token_sort':'Token sort','token_set':'Token set','phonetic':'Phonetic','partial':'Partial'}.get(k,k) }}</th><td>{{ v }}</td><td>{{ (100*hit.weights[k])|round|int }}%</td></tr>{% endfor %}</tbody>
+                  </table>
+                  <p>The name rule and secondary adjustments determine the final score, limited to 0–100.</p>
+                  <h3>Source evidence</h3>
+                  <dl class="facts">
+                    {{ fact('Record ID',r.id) }}{{ fact('Entity type',{'LegalEntity':'Legal entity (specific type unknown)','Organization':'Organisation','Person':'Individual'}.get(r.kind,r.kind)) }}
+                    {% if r.dob %}{{ fact('Recorded birth dates',r.dob|join(', ')) }}{% endif %}
+                    {% if r.countries %}{{ fact(r.country_role|capitalize,r.countries|join(', ')|upper) }}{% endif %}
+                    {% if r.genders %}{{ fact('Recorded gender',r.genders|join(', ')) }}{% endif %}
+                    {% for id in r.identifiers %}{{ fact(id.kind|upper,id.value ~ ' ' ~ id.issuer|upper) }}{% endfor %}
+                    {% for item in r.listings %}{{ fact('Listing', (item.sources + item.programmes + item.dates)|join(' · ') or 'Unspecified') }}{% endfor %}
+                  </dl>
+                  {% if not snap.demo and r.url %}<a href="{{ r.url }}" rel="noreferrer">Open provider record</a>{% endif %}
+                </div>
+              </details>
+            </td></tr>
+          </tbody>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No retrieved record reached the referral threshold. Check the spelling, try a known alias or add an identifier.</p>
+    {% endif %}
+    <p class="context">Referral threshold {{ result.threshold }}/100 · {{ result.candidate_count }} candidates evaluated · Policy {{ result.policy }} · Engine {{ result.engine }} · Release {{ snap.version }}</p>
   </section>
+  <a class="primary" href="/">Screen another name</a>
+{% endblock %}

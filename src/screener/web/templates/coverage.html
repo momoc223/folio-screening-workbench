@@ -1,18 +1,23 @@
-{% extends "base.html" %}{% block title %}Data coverage{% endblock %}{% block body %}
-<section class="intro">
-  <div>
-    <div class="eyebrow"><span class="line"></span> Analyst workspace</div>
-    <h1>Data coverage</h1>
-    <p>Check the source, scope and freshness of the active index.</p>
+{% extends "base.html" %}
+{% block title %}Data coverage{% endblock %}
+{% block body %}
+  <h1>Data coverage</h1>
+  <p class="lead">{{ 'Fictional training records' if snap.demo else 'OpenSanctions local index' }}</p>
+  <div class="measure">
+    <h2>Active index</h2>
+    <dl class="facts">
+      {% for k,v in [('Active collection',snap.collection),('Indexed records','{:,}'.format(snap.records)),('Source data as of',snap.source_date or 'Unknown'),('Imported at',snap.imported_at),('Release',snap.version),('File format',snap.format|upper),('Next refresh collection',configured),('File checksum',snap.checksum)] %}
+        <div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
+      {% endfor %}
+    </dl>
+    <h2>Included records</h2>
+    <p>Search individuals, organisations, companies and vessels. Generic legal entities appear in individual and organisation searches. The sanctions collection covers sanctions. The broader default collection includes politically exposed persons.</p>
+    <h2>Excluded records</h2>
+    {% if snap.skipped %}
+      <dl class="facts">{% for k,n in snap.skipped.items() %}<div><dt>{{ k }}</dt><dd>{{ n }}</dd></div>{% endfor %}</dl>
+    {% else %}<p>The importer excluded no records from this dataset.</p>{% endif %}
+    <h2>Data licence</h2>
+    <p>OpenSanctions bulk data is free for non-commercial use. Commercial use requires an OpenSanctions licence. The training records are fictional.</p>
+    <p>Folio is an independent portfolio tool, not a certified production screening system. It has no affiliation with OpenSanctions, LSEG, Dow Jones or LexisNexis.</p>
   </div>
-</section>
-<section class="card coverage">
-  <h2>{{'Fictional training register' if snap.demo else 'OpenSanctions local'}}</h2>
-  <dl>
-    {% for k,v in [('Active collection',snap.collection),('Configured refresh collection',configured),('Indexed records',snap.records),('Source as of',snap.source_date or 'Unknown'),('Imported at',snap.imported_at),('Release',snap.version),('Format',snap.format),('File checksum',snap.checksum)] %}
-      <div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
-  <h3>Coverage and licensing</h3>
-  <p>Phase 1 screens people, organisations, companies and vessels. A generic legal entity is searched in both individual and organisation queries. Its source type remains visible. The sanctions collection focuses on sanctions. Select the default collection at refresh time for broader coverage, including PEPs.</p>
-  {% if snap.skipped %}<p>Excluded source records: {% for k,n in snap.skipped.items() %}{{ k }} ({{ n }}){{', ' if not loop.last}}{% endfor %}.</p>{% endif %}
-  <p>OpenSanctions bulk data is free for non-commercial use. Commercial use requires a licence. Demo records are fictional.</p>
-  <p>Independent portfolio demonstration. Not a certified production screening system. Unaffiliated with OpenSanctions, LSEG, Dow Jones and LexisNexis.</p></section>{% endblock %}
+{% endblock %}

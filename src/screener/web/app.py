@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from screener.datasets import configured_collection, ensure_demo, provider
 from screener.domain import Query
 from screener.matching.score import screen
+from screener.web.forms import FIELDS, field_errors, parse_form
 
 BASE = Path(__file__).parent
 templates = Jinja2Templates(directory=str(BASE / "templates"))
@@ -27,7 +28,7 @@ def create_app(p=None):
 
     app = FastAPI(
         title="Folio Screening Workbench",
-        version="0.1.0",
+        version="0.1.1",
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,
@@ -74,7 +75,7 @@ def create_app(p=None):
     @app.get("/")
     def home(request: Request):
         return page(
-            request, "search.html", values={"kind": "Person"}, result=None, errors=[]
+            request, "search.html", values={"kind": "Person"}, errors={}
         )
 
     @app.get("/coverage")
@@ -85,32 +86,25 @@ def create_app(p=None):
     async def search(request: Request):
         async with request.form(max_fields=10, max_files=0) as data:
             values = dict(data)
-        if not values.get("id_kind"):
-            values["id_kind"] = None
         try:
-            query = Query.model_validate(values)
+            query = parse_form(values)
         except ValidationError as exc:
-            errors = [
-                f"{'.'.join(map(str, e['loc'])) or 'Search'} · {e['msg']}"
-                for e in exc.errors()
-            ]
-            return page(
-                request,
-                "search.html",
-                values=values,
-                result=None,
-                errors=errors,
-                status=422,
-            )
+            return page(request, "search.html", values=values,
+                        errors=field_errors(exc, values), status=422)
         result = await run_in_threadpool(screen, p, query)
         return page(
             request,
-            "search.html",
-            values=values,
+            "results.html",
+            values={field: values[field] for field in FIELDS if values.get(field)},
             result=result,
-            errors=[],
             snapshot=result["snapshot"],
         )
+
+    @app.post("/search/edit", include_in_schema=False)
+    async def edit_search(request: Request):
+        async with request.form(max_fields=10, max_files=0) as data:
+            values = {field: data[field] for field in FIELDS if data.get(field)}
+        return page(request, "search.html", values=values, errors={})
 
     return app
 

@@ -1,38 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Screening desk{% endblock %} · Folio</title>
-    <link rel="stylesheet" href="/static/app.css">
-    <script defer src="/static/app.js"></script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <div class="bar">
-        <a class="brand"
-           href="/"
-           aria-label="Folio home"><span class="mark"
-                                         aria-hidden="true"><i></i><i></i><i></i></span>Folio</a>
-        <span class="brand-desc">Screening workbench</span>
-        <nav aria-label="Workspace">
-          <a href="/"
-             {% if request.url.path != '/coverage' %}aria-current="page"{% endif %}>Screening desk</a>
-          <a href="/coverage"
-             {% if request.url.path == '/coverage' %}aria-current="page"{% endif %}>Data coverage</a></nav>
-        <button type="button"
-                class="theme"
-                id="theme"
-                aria-label="Toggle light or dark mode">◐ <span>Theme</span></button>
-      </div>
-    </header>
-    <main id="main">
-      {% block body %}{% endblock %}
-    </main>
-    <footer>
-      <div><strong>Folio</strong> <span>Screening workbench</span></div>
-      <span>Phase 1 <b>·</b> Local edition</span>
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} – Folio</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <div class="mast"><div class="wrap mast-inner">
+      <span class="brand">Folio</span><span class="service">Screening workbench</span>
+      <button type="button" id="theme" class="theme" hidden>Dark mode</button>
+    </div></div>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a href="/" {% if request.url.path != '/coverage' %}aria-current="{{ 'page' if request.url.path != '/search' else 'location' }}"{% endif %}>Screen a name</a>
+      <a href="/coverage" {% if request.url.path == '/coverage' %}aria-current="page"{% endif %}>Data coverage</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">{% block body %}{% endblock %}</main>
+  <footer><div class="wrap">Folio Screening Workbench · Local edition</div></footer>
+</body>
 </html>

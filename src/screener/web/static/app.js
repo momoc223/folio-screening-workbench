@@ -1,61 +1,50 @@
 "use strict";
-const root = document.documentElement;
 
-function setTheme(value) {
-    root.dataset.theme = value;
-    document.querySelector("#theme").setAttribute("aria-pressed", String(value === "dark"));
+const root = document.documentElement;
+const theme = document.querySelector("#theme");
+let preference;
+try { preference = localStorage.getItem("folio.theme"); } catch {}
+function applyTheme(dark) {
+  root.dataset.theme = dark ? "dark" : "light";
+  theme.setAttribute("aria-pressed", String(dark));
 }
-let savedTheme;
-try {
-    savedTheme = localStorage.getItem("folio.theme");
-} catch {}
-setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-document.querySelector("#theme").addEventListener("click", () => {
-    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-    try {
-        localStorage.setItem("folio.theme", root.dataset.theme);
-    } catch {}
+applyTheme(preference ? preference === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+theme.hidden = false;
+theme.addEventListener("click", () => {
+  applyTheme(root.dataset.theme !== "dark");
+  try { localStorage.setItem("folio.theme", root.dataset.theme); } catch {}
 });
+
 const form = document.querySelector("#screen");
 if (form) {
-    const fields = form.elements;
-
-    function updateFields() {
-        const kind = fields.kind.value;
-        for (const [id, name, show] of [
-                ["dob-field", "dob", kind === "Person"],
-                ["gender-field", "gender", kind === "Person"],
-                ["issuer-field", "issuer", kind !== "Vessel"],
-            ]) {
-            document.getElementById(id).hidden = !show;
-            fields[name].disabled = !show;
-        }
-        const allowed = {
-            Person: "passport",
-            Organization: "registration",
-            Vessel: "imo"
-        } [kind];
-        for (const option of fields.id_kind.options) {
-            option.disabled = Boolean(option.value && option.value !== allowed);
-        }
-        if (fields.id_kind.selectedOptions[0]?.disabled) {
-            fields.id_kind.value = "";
-            fields.id_value.value = "";
-        }
-        document.getElementById("country-label").textContent = {
-            Person: "Nationality / country",
-            Vessel: "Flag state",
-            Organization: "Jurisdiction / country"
-        } [kind];
+  const types = {
+    Person: ["Nationality", "Passport number"],
+    Organization: ["Jurisdiction", "Registration number"],
+    Vessel: ["Flag state", "IMO number"],
+  };
+  function updateForm() {
+    const kind = form.elements.kind.value;
+    if (!types[kind]) return;
+    for (const [id, visible] of [
+      ["dob", kind === "Person"], ["gender", kind === "Person"], ["issuer", kind !== "Vessel"],
+    ]) {
+      const field = form.elements[id];
+      const show = visible || field.getAttribute("aria-invalid") === "true";
+      document.getElementById("group-" + id).hidden = !show;
+      field.disabled = !show;
     }
-    form.querySelectorAll("[name=kind]").forEach(el => el.addEventListener("change", updateFields));
-    document.querySelectorAll(".sample").forEach(button => button.addEventListener("click", () => {
-        form.reset();
-        for (const field of ["dob", "gender", "country", "id_value", "id_kind", "issuer"]) fields[field].value = "";
-        fields.kind.value = button.dataset.kind;
-        fields.namedItem("name").value = button.dataset.name;
-        updateFields();
-        fields.namedItem("name").focus();
-    }));
-    updateFields();
+    const [country, number] = types[kind];
+    document.querySelector("#country-label").textContent = country;
+    document.querySelector("#id_value-label").textContent = number;
+    document.querySelector("#id_value-hint").textContent = kind === "Vessel"
+      ? "Enter all seven digits, including the check digit."
+      : "Use the number as recorded on the source document.";
+  }
+  form.querySelectorAll("input[name=kind]").forEach(radio => radio.addEventListener("change", () => {
+    form.elements.id_value.value = "";
+    form.elements.issuer.value = "";
+    updateForm();
+  }));
+  updateForm();
 }
+document.querySelector("#error-summary")?.focus();

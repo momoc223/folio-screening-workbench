@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block body %}
+<section class="intro"><div><div class="eyebrow"><span class="line"></span> Analyst workspace</div>
+<h1>Single screening</h1><p>Screen a name and inspect the evidence behind each potential match.</p></div>
+<span class="status"><i></i> Local index online</span></section>
+<div class="workspace"><div class="principal">
+<section class="card query"><div class="card-title"><span class="symbol" aria-hidden="true">⌕</span><h2>Screening details</h2></div>
+<form method="post" action="/search#results" id="screen">
+{% if errors %}<div role="alert" class="warning">{% for e in errors %}<div>{{e}}</div>{% endfor %}</div>{% endif %}
+<fieldset class="types"><legend>Entity type</legend><div class="segments">
+{% for value, title in [('Person','Individual'),('Organization','Organisation'),('Vessel','Vessel')] %}
+<label><input type="radio" name="kind" value="{{value}}" {% if values.kind == value %}checked{% endif %}><span>{{title}}</span></label>{% endfor %}
+</div></fieldset>
+<label class="field"><span>Name <em>Required</em></span><input name="name" id="name" dir="auto" required maxlength="180" placeholder="Enter a full name or alias" value="{{values.name or ''}}"></label>
+<div class="two"><label class="field" id="dob-field">Date of birth<input name="dob" maxlength="10" placeholder="YYYY, YYYY-MM or YYYY-MM-DD" value="{{values.dob or ''}}"></label>
+<label class="field"><span id="country-label">Nationality / country</span><input name="country" maxlength="64" placeholder="Country name or ISO code" value="{{values.country or ''}}"></label></div>
+<details class="extra" {% if values.id_value or values.gender %}open{% endif %}><summary>Additional identifiers</summary>
+<div class="two"><label class="field">Identifier type<select name="id_kind"><option value="">Select type</option>{% for k,t in [('passport','Passport'),('registration','Registration'),('imo','IMO number')] %}<option value="{{k}}" {% if values.id_kind==k %}selected{% endif %}>{{t}}</option>{% endfor %}</select></label>
+<label class="field">Identifier number<input name="id_value" maxlength="64" value="{{values.id_value or ''}}"></label>
+<label class="field" id="issuer-field">Issuing country<input name="issuer" maxlength="64" value="{{values.issuer or ''}}"></label>
+<label class="field" id="gender-field">Gender<select name="gender"><option value="">Unspecified</option>{% for g in ['male','female','other'] %}<option {% if values.gender==g %}selected{% endif %}>{{g}}</option>{% endfor %}</select></label></div></details>
+<div class="actions"><button class="primary" type="submit">Run screening <span aria-hidden="true">→</span></button><a href="/">Clear</a></div>
+</form></section>
+{% if result %}{% include "results.html" %}{% endif %}</div>
+<aside>
+<section class="source"><div class="eyebrow"><span class="line"></span> Active dataset</div><h2>{{ 'Training register' if snap.demo else 'OpenSanctions' }}</h2><span class="source-tag">{{'Fictional demo data' if snap.demo else snap.collection|capitalize ~ ' collection'}}</span>
+<dl><div><dt>Indexed records</dt><dd>{{'{:,}'.format(snap.records)}}</dd></div><div><dt>Data as of</dt><dd>{{(snap.source_date or 'Unknown')[:10]}}</dd></div></dl>
+<a href="/coverage">View data coverage <span>↗</span></a></section>
+{% if snap.demo %}<section class="card samples"><div class="eyebrow">Demo searches</div><h2>Try a sample</h2>
+{% for k,n,s in [('Person','Mohamed Ould El Nouri','Name variant'),('Organization','Sable Quay Logistics','Legal suffix'),('Vessel','Northglass Dawn','Former vessel name')] %}
+<button type="button" class="sample" data-name="{{n}}" data-kind="{{k}}"><span class="sample-type">{{s}}</span><strong>{{n}}</strong><span class="arrow" aria-hidden="true">↗</span></button>{% endfor %}
+</section>{% endif %}</aside></div>
+{% endblock %}

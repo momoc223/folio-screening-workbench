@@ -17,7 +17,6 @@
 {% endmacro %}
 {% block body %}
   {% set kind = values.get('kind','Person') %}
-  {% set number_labels = {'Person':'Passport number','Organization':'Registration number','Vessel':'IMO number'} %}
   <h1>Screen a name</h1>
   {% if errors %}
   <section id="error-summary" class="error-summary" tabindex="-1" aria-labelledby="error-heading">
@@ -40,12 +39,12 @@
       {{ field('name','Name','Enter the full name or a known alias, in its original script or transliteration.',180,true) }}
       <h2 class="section-start">Optional details</h2>
       <div class="field-grid">
-        {{ field('dob','Date of birth','For individuals. Use YYYY, YYYY-MM or YYYY-MM-DD.',10) }}
-        {{ field('country',{'Person':'Nationality','Organization':'Jurisdiction','Vessel':'Flag state'}.get(kind,'Country'),'Use a country name or ISO code.') }}
-        {{ field('id_value',number_labels.get(kind,'Identifier number'),'Use the number as recorded on the source document.') }}
+        {{ field('dob','Date of birth','Use YYYY, YYYY-MM or YYYY-MM-DD.',10) }}
+        {{ field('country','Country','Use a country name or ISO code.') }}
+        {{ field('id_value','Identifier number','Use the number on the document.') }}
         {{ field('issuer','Issuing country','For a passport or registration number.') }}
         <div id="group-gender" class="field{% if 'gender' in errors %} invalid{% endif %}">
-          <label for="gender">Gender</label><p class="hint" id="gender-hint">For individuals, when known.</p>
+          <label for="gender">Gender</label><p class="hint" id="gender-hint">Use the recorded gender, if known.</p>
           {{ error('gender') }}
           <select id="gender" name="gender" {{ attrs('gender') }}>
             {% for value,label in [('', 'Unspecified'),('female','Female'),('male','Male'),('other','Other')] %}

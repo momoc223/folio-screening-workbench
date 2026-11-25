@@ -74,9 +74,7 @@ def create_app(p=None):
 
     @app.get("/")
     def home(request: Request):
-        return page(
-            request, "search.html", values={"kind": "Person"}, errors={}
-        )
+        return page(request, "search.html", values={"kind": "Person"}, errors={})
 
     @app.get("/coverage")
     def coverage(request: Request):
@@ -89,8 +87,13 @@ def create_app(p=None):
         try:
             query = parse_form(values)
         except ValidationError as exc:
-            return page(request, "search.html", values=values,
-                        errors=field_errors(exc, values), status=422)
+            return page(
+                request,
+                "search.html",
+                values=values,
+                errors=field_errors(exc, values),
+                status=422,
+            )
         result = await run_in_threadpool(screen, p, query)
         return page(
             request,

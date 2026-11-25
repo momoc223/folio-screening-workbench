@@ -26,7 +26,7 @@ if (form) {
     const kind = form.elements.kind.value;
     if (!types[kind]) return;
     for (const [id, visible] of [
-      ["dob", kind === "Person"], ["gender", kind === "Person"], ["issuer", kind !== "Vessel"],
+      ["dob", kind === "Person"], ["gender", kind === "Person"], ["issuer", kind !== "Vessel" && Boolean(form.elements.id_value.value || form.elements.issuer.value)],
     ]) {
       const field = form.elements[id];
       const show = visible || field.getAttribute("aria-invalid") === "true";
@@ -38,8 +38,9 @@ if (form) {
     document.querySelector("#id_value-label").textContent = number;
     document.querySelector("#id_value-hint").textContent = kind === "Vessel"
       ? "Enter all seven digits, including the check digit."
-      : "Use the number as recorded on the source document.";
+      : "Use the number on the document.";
   }
+  form.elements.id_value.addEventListener("input", updateForm);
   form.querySelectorAll("input[name=kind]").forEach(radio => radio.addEventListener("change", () => {
     form.elements.id_value.value = "";
     form.elements.issuer.value = "";

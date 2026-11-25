@@ -1,10 +1,11 @@
 """Cross-platform, one-command bootstrap for the local demonstration."""
+
 import hashlib
-from pathlib import Path
 import os
 import subprocess
 import sys
 import venv
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 

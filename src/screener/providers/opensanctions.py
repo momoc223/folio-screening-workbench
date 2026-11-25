@@ -1,15 +1,24 @@
 """Mapping for OpenSanctions targets.nested.json and targets.simple.csv."""
+
 import csv
 import json
 from urllib.parse import quote
 
 from screener.domain import Identifier, Listing, Record
 
-KINDS = {"Person": "Person", "Organization": "Organization", "Company": "Organization", "Vessel": "Vessel"}
+KINDS = {
+    "Person": "Person",
+    "Organization": "Organization",
+    "Company": "Organization",
+    "LegalEntity": "LegalEntity",
+    "Vessel": "Vessel",
+}
 
 
 def strings(values):
-    return list(dict.fromkeys(v.strip() for v in values if isinstance(v, str) and v.strip()))
+    return list(
+        dict.fromkeys(v.strip() for v in values if isinstance(v, str) and v.strip())
+    )
 
 
 def nested(row):
@@ -21,30 +30,63 @@ def nested(row):
     if not names:
         return None
     aliases = strings(names[1:] + p.get("alias", []) + p.get("previousName", []))
-    id_fields = {"passportNumber": "passport", "imoNumber": "imo", "registrationNumber": "registration"}
-    ids = [Identifier(kind=k, value=v) for field, k in id_fields.items() for v in strings(p.get(field, []))]
+    id_fields = {
+        "passportNumber": "passport",
+        "imoNumber": "imo",
+        "registrationNumber": "registration",
+    }
+    ids = [
+        Identifier(kind=k, value=v)
+        for field, k in id_fields.items()
+        for v in strings(p.get(field, []))
+    ]
     for doc in p.get("identification", []):
         if isinstance(doc, dict) and doc.get("schema") == "Passport":
             props = doc.get("properties", {})
             for n in strings(props.get("number", [])):
                 for issuer in strings(props.get("country", [])) or [""]:
-                    ids.append(Identifier(kind="passport", value=n, issuer=issuer.lower()))
+                    ids.append(
+                        Identifier(kind="passport", value=n, issuer=issuer.lower())
+                    )
     sources = row.get("datasets", [])
-    listings = [Listing(sources=child.get("datasets", sources),
-                        programmes=strings(child["properties"].get("programId", []) + child["properties"].get("program", [])),
-                        dates=strings(child["properties"].get("listingDate", [])))
-                for child in p.get("sanctions", []) if isinstance(child, dict)]
-    listings.append(Listing(sources=sources, programmes=strings(p.get("programId", []))))
-    role, countries = {"Person": ("nationality", p.get("nationality", []) + p.get("citizenship", [])),
-                       "Vessel": ("flag", p.get("flag", [])),
-                       "Organization": ("jurisdiction", p.get("jurisdiction", []))}[kind]
+    listings = [
+        Listing(
+            sources=child.get("datasets", sources),
+            programmes=strings(
+                child["properties"].get("programId", [])
+                + child["properties"].get("program", [])
+            ),
+            dates=strings(child["properties"].get("listingDate", [])),
+        )
+        for child in p.get("sanctions", [])
+        if isinstance(child, dict)
+    ]
+    listings.append(
+        Listing(sources=sources, programmes=strings(p.get("programId", [])))
+    )
+    role, countries = {
+        "Person": ("nationality", p.get("nationality", []) + p.get("citizenship", [])),
+        "Vessel": ("flag", p.get("flag", [])),
+        "LegalEntity": ("association", p.get("country", [])),
+        "Organization": ("jurisdiction", p.get("jurisdiction", [])),
+    }[kind]
     if not countries:
         role, countries = "association", p.get("country", [])
-    return Record(id=row["id"], name=names[0], aliases=aliases, kind=kind, identifiers=ids,
-                  countries=[v.lower() for v in strings(countries)], country_role=role,
-                  dob=strings(p.get("birthDate", [])), genders=strings(p.get("gender", [])),
-                  listings=listings, topics=strings(p.get("topics", [])),
-                  url="https://www.opensanctions.org/entities/" + quote(row["id"], safe="") + "/")
+    return Record(
+        id=row["id"],
+        name=names[0],
+        aliases=aliases,
+        kind=kind,
+        weak_aliases=strings(p.get("weakAlias", [])),
+        identifiers=ids,
+        countries=[v.lower() for v in strings(countries)],
+        country_role=role,
+        dob=strings(p.get("birthDate", [])),
+        genders=strings(p.get("gender", [])),
+        listings=listings,
+        topics=strings(p.get("topics", [])),
+        url="https://www.opensanctions.org/entities/" + quote(row["id"], safe="") + "/",
+    )
 
 
 def simple(row):
@@ -55,13 +97,23 @@ def simple(row):
     def values(field):
         return strings((row.get(field) or "").split(";"))
 
-    ids = [Identifier(kind="imo", value=v) for v in values("identifiers")
-           if kind == "Vessel" and v.upper().startswith("IMO")]
-    return Record(id=row["id"], kind=kind, name=row["name"], aliases=values("aliases"),
-                  dob=values("birth_date"), countries=[v.lower() for v in values("countries")],
-                  country_role="association", identifiers=ids,
-                  listings=[Listing(sources=values("dataset"), programmes=values("program_ids"))],
-                  url="https://www.opensanctions.org/entities/" + quote(row["id"], safe="") + "/")
+    ids = [
+        Identifier(kind="imo", value=v)
+        for v in values("identifiers")
+        if kind == "Vessel" and v.upper().startswith("IMO")
+    ]
+    return Record(
+        id=row["id"],
+        kind=kind,
+        name=row["name"],
+        aliases=values("aliases"),
+        dob=values("birth_date"),
+        countries=[v.lower() for v in values("countries")],
+        country_role="association",
+        identifiers=ids,
+        listings=[Listing(sources=values("dataset"), programmes=values("program_ids"))],
+        url="https://www.opensanctions.org/entities/" + quote(row["id"], safe="") + "/",
+    )
 
 
 def read_records(path, fmt):

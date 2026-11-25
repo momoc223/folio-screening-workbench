@@ -1,9 +1,10 @@
+import sqlite3
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import ValidationError
@@ -24,23 +25,34 @@ def create_app(p=None):
         ensure_demo(p)
         yield
 
-    app = FastAPI(title="Folio Screening Workbench", version="0.1.0", lifespan=lifespan,
-                  docs_url=None, redoc_url=None)
+    app = FastAPI(
+        title="Folio Screening Workbench",
+        version="0.1.0",
+        lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+    )
     app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 
     @app.middleware("http")
     async def protect(request, call_next):
         response = await call_next(request)
-        response.headers.update({"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-                                 "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY",
-                                 "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"})
+        response.headers.update(
+            {
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "no-referrer",
+                "X-Frame-Options": "DENY",
+                "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'",
+            }
+        )
         return response
 
     @app.get("/health")
     def health():
         try:
             return {"status": "ok", "version": p.snapshot()["version"]}
-        except (OSError, ValueError, __import__("sqlite3").Error):
+        except (OSError, ValueError, sqlite3.Error):
             return JSONResponse({"status": "unavailable"}, status_code=503)
 
     @app.get("/api/v1/dataset")
@@ -52,12 +64,18 @@ def create_app(p=None):
         return screen(p, query)
 
     def page(request, template, *, snapshot=None, status=200, **context):
-        return templates.TemplateResponse(request=request, name=template,
-                    context=dict(snap=snapshot or p.snapshot(), **context), status_code=status)
+        return templates.TemplateResponse(
+            request=request,
+            name=template,
+            context=dict(snap=snapshot or p.snapshot(), **context),
+            status_code=status,
+        )
 
     @app.get("/")
     def home(request: Request):
-        return page(request, "search.html", values={"kind": "Person"}, result=None, errors=[])
+        return page(
+            request, "search.html", values={"kind": "Person"}, result=None, errors=[]
+        )
 
     @app.get("/coverage")
     def coverage(request: Request):
@@ -72,10 +90,27 @@ def create_app(p=None):
         try:
             query = Query.model_validate(values)
         except ValidationError as exc:
-            errors = [f"{'.'.join(map(str, e['loc'])) or 'Search'} · {e['msg']}" for e in exc.errors()]
-            return page(request, "search.html", values=values, result=None, errors=errors, status=422)
+            errors = [
+                f"{'.'.join(map(str, e['loc'])) or 'Search'} · {e['msg']}"
+                for e in exc.errors()
+            ]
+            return page(
+                request,
+                "search.html",
+                values=values,
+                result=None,
+                errors=errors,
+                status=422,
+            )
         result = await run_in_threadpool(screen, p, query)
-        return page(request, "search.html", values=values, result=result, errors=[], snapshot=result["snapshot"])
+        return page(
+            request,
+            "search.html",
+            values=values,
+            result=result,
+            errors=[],
+            snapshot=result["snapshot"],
+        )
 
     return app
 

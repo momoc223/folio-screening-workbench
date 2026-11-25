@@ -56,9 +56,13 @@ class Query(BaseModel):
     def compatible_fields(self):
         if bool(self.id_kind) != bool(self.id_value):
             raise ValueError("Supply both identifier type and number")
-        if self.id_kind and self.id_kind != {
-            "Person": "passport", "Organization": "registration", "Vessel": "imo"
-        }[self.kind]:
+        if (
+            self.id_kind
+            and self.id_kind
+            != {"Person": "passport", "Organization": "registration", "Vessel": "imo"}[
+                self.kind
+            ]
+        ):
             raise ValueError("Identifier type is incompatible with the entity")
         if self.kind != "Person" and (self.dob or self.gender):
             raise ValueError("DOB and gender apply to individuals")
@@ -71,7 +75,9 @@ class Query(BaseModel):
             if not re.fullmatch(r"[0-9]{7}", digits) or sum(
                 int(d) * w for d, w in zip(digits, range(7, 1, -1))
             ) % 10 != int(digits[-1]):
-                raise ValueError("Enter a seven-digit IMO number with a valid check digit")
+                raise ValueError(
+                    "Enter a seven-digit IMO number with a valid check digit"
+                )
         return self
 
 
@@ -89,9 +95,10 @@ class Listing(BaseModel):
 
 class Record(BaseModel):
     id: str
-    kind: Kind
+    kind: Literal["Person", "Organization", "Vessel", "LegalEntity"]
     name: str
     aliases: list[str] = Field(default_factory=list)
+    weak_aliases: list[str] = Field(default_factory=list)
     dob: list[str] = Field(default_factory=list)
     countries: list[str] = Field(default_factory=list)
     country_role: str = ""

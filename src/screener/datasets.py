@@ -1,4 +1,5 @@
 """Public downloads contain only a collection name. Screening inputs never enter these requests."""
+
 import hashlib
 import json
 import os
@@ -29,9 +30,20 @@ def ensure_demo(p):
     if not p.path.exists():
         with p.lock:
             if not p.path.exists():
-                build(p.path, SEED, "json", {"collection": "demo", "provider": "Local demo",
-                      "demo": True, "version": "fixture-1", "format": "json", "source_date": "2026-10-01",
-                      "checksum": hashlib.sha256(SEED.read_bytes()).hexdigest()})
+                build(
+                    p.path,
+                    SEED,
+                    "json",
+                    {
+                        "collection": "demo",
+                        "provider": "Local demo",
+                        "demo": True,
+                        "version": "fixture-1",
+                        "format": "json",
+                        "source_date": "2026-10-01",
+                        "checksum": hashlib.sha256(SEED.read_bytes()).hexdigest(),
+                    },
+                )
 
 
 def refresh(p, collection, fmt="json"):
@@ -47,18 +59,33 @@ def refresh(p, collection, fmt="json"):
         url = urlsplit(resource["url"])
         if url.scheme != "https" or url.hostname != "data.opensanctions.org":
             raise ValueError("Unexpected artifact origin")
-        snapshot = {"collection": collection, "version": meta["version"], "format": fmt,
-                    "source_date": meta["updated_at"], "demo": False, "provider": "OpenSanctions local",
-                    "checksum": resource["checksum"]}
-        if p.path.exists() and all(p.snapshot().get(k) == v for k, v in snapshot.items()):
-            return p.snapshot()
-        digest = hashlib.sha1()  # Publisher's transfer checksum, not an identity/security token.
+        snapshot = {
+            "collection": collection,
+            "version": meta["version"],
+            "format": fmt,
+            "source_date": meta["updated_at"],
+            "demo": False,
+            "provider": "OpenSanctions local",
+            "checksum": resource["checksum"],
+        }
+        current = p.snapshot() if p.path.exists() else {}
+        if all(current.get(k) == v for k, v in snapshot.items()):
+            return current
+        digest = (
+            hashlib.sha1()
+        )  # Publisher's transfer checksum, not an identity/security token.
         with tempfile.TemporaryDirectory(dir=p.directory) as tmp:
             path = Path(tmp) / FILES[fmt]
-            with urlopen(resource["url"], timeout=120) as source, path.open("wb") as output:
+            with (
+                urlopen(resource["url"], timeout=120) as source,
+                path.open("wb") as output,
+            ):
                 while block := source.read(1024 * 1024):
                     digest.update(block)
                     output.write(block)
-            if digest.hexdigest() != resource["checksum"] or path.stat().st_size != resource["size"]:
+            if (
+                digest.hexdigest() != resource["checksum"]
+                or path.stat().st_size != resource["size"]
+            ):
                 raise ValueError("Incomplete download or checksum mismatch")
             return build(p.path, path, fmt, snapshot)

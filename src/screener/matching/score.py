@@ -2,10 +2,17 @@ from rapidfuzz import fuzz
 from rapidfuzz.distance import DamerauLevenshtein, JaroWinkler
 
 from screener.domain import ENGINE, POLICY, THRESHOLDS, Query, Record, ScreeningProvider
+
 from .names import PARTICLES, form, identifier_key, phonetics
 
-WEIGHTS = {"jaro_winkler": .23, "damerau": .17, "token_sort": .38,
-           "token_set": .12, "phonetic": .06, "partial": .04}
+WEIGHTS = {
+    "jaro_winkler": 0.23,
+    "damerau": 0.17,
+    "token_sort": 0.38,
+    "token_set": 0.12,
+    "phonetic": 0.06,
+    "partial": 0.04,
+}
 
 
 def name_evidence(a, b):
@@ -14,7 +21,8 @@ def name_evidence(a, b):
     metrics = {
         "jaro_winkler": JaroWinkler.normalized_similarity(a, b) * 100,
         "damerau": DamerauLevenshtein.normalized_similarity(a, b) * 100,
-        "token_sort": fuzz.token_sort_ratio(a, b), "token_set": fuzz.token_set_ratio(a, b),
+        "token_sort": fuzz.token_sort_ratio(a, b),
+        "token_set": fuzz.token_set_ratio(a, b),
         "phonetic": 100 if phonetics(a) and phonetics(a) == phonetics(b) else 0,
         "partial": fuzz.partial_ratio(a, b),
     }
@@ -27,8 +35,10 @@ def name_evidence(a, b):
         score, rule = min(68, score), "Partial single-token name cap"
     elif (set(left) & PARTICLES) != (set(right) & PARTICLES):
         score, rule = min(87, score), "Different name particles"
-    elif len(left) == len(right) and all(x == y or (min(len(x), len(y)) == 1 and x[0] == y[0])
-                                         for x, y in zip(left, right)):
+    elif len(left) == len(right) and all(
+        x == y or (min(len(x), len(y)) == 1 and x[0] == y[0])
+        for x, y in zip(left, right)
+    ):
         score, rule = max(score, 73), "Compatible initials"
     return score, {k: round(v, 2) for k, v in metrics.items()}, rule
 
@@ -36,9 +46,12 @@ def name_evidence(a, b):
 def match(query: Query, rec: Record):
     normalized = form(query.name, query.kind)
     best = None
-    for alias in [rec.name, *rec.aliases]:
-        candidate = form(alias, rec.kind)
+    reliable = {rec.name, *rec.aliases}
+    for alias in [rec.name, *rec.aliases, *rec.weak_aliases]:
+        candidate = form(alias, query.kind)
         score, metrics, rule = name_evidence(normalized, candidate)
+        if alias not in reliable:
+            score, rule = min(75, score), "Source-designated weak alias cap"
         if best is None or score > best[0]:
             best = (score, alias, candidate, metrics, rule)
         if score == 100:
@@ -50,45 +63,92 @@ def match(query: Query, rec: Record):
         evidence.append({"field": field, "assessment": assessment, "points": change})
 
     if query.dob and rec.dob:
-        compatible = [d for d in rec.dob if d == query.dob or d.startswith(query.dob + "-")
-                      or query.dob.startswith(d + "-")]
+        compatible = [
+            d
+            for d in rec.dob
+            if d == query.dob
+            or d.startswith(query.dob + "-")
+            or query.dob.startswith(d + "-")
+        ]
         if compatible:
             full = len(query.dob) == 10 and query.dob in compatible
-            add("Date of birth", "Exact date" if full else "Compatible partial date", 9 if full else 4)
+            add(
+                "Date of birth",
+                "Exact date" if full else "Compatible partial date",
+                9 if full else 4,
+            )
         else:
             add("Date of birth", "Conflicting date", -20)
     if query.country and rec.countries:
         same = query.country in rec.countries
         if rec.country_role == "association":
-            add("Associated country", "Country appears in source" if same else "Different associated country", 1 if same else 0)
+            add(
+                "Associated country",
+                "Country appears in source" if same else "Different associated country",
+                1 if same else 0,
+            )
         else:
-            add(rec.country_role.capitalize(), "Agrees" if same else "Differs", 4 if same else -4)
+            add(
+                rec.country_role.capitalize(),
+                "Agrees" if same else "Differs",
+                4 if same else -4,
+            )
     if query.gender and rec.genders:
         same = query.gender in rec.genders
         add("Gender", "Agrees" if same else "Differs", 2 if same else -5)
     adjusted = base + sum(item["points"] for item in evidence)
     if query.id_kind:
-        comparable = [i for i in rec.identifiers if i.kind == query.id_kind
-                      and not (query.issuer and i.issuer and query.issuer != i.issuer)]
+        comparable = [
+            i
+            for i in rec.identifiers
+            if i.kind == query.id_kind
+            and not (query.issuer and i.issuer and query.issuer != i.issuer)
+        ]
         key = identifier_key(query.id_kind, query.id_value)
         agrees = [i for i in comparable if identifier_key(i.kind, i.value) == key]
         if agrees:
-            strong = query.id_kind == "imo" or any(query.issuer and i.issuer == query.issuer for i in agrees)
+            strong = query.id_kind == "imo" or any(
+                query.issuer and i.issuer == query.issuer for i in agrees
+            )
             points = max(0, 97 - adjusted) if strong else 12
-            add(query.id_kind.upper(), "Exact typed identifier" if strong else "Same number; issuer unconfirmed", round(points, 2))
+            add(
+                query.id_kind.upper(),
+                "Exact typed identifier"
+                if strong
+                else "Same number; issuer unconfirmed",
+                round(points, 2),
+            )
         elif comparable:
             add(query.id_kind.upper(), "Conflicting identifier", -27)
     raw = base + sum(item["points"] for item in evidence)
-    return {"record": rec.model_dump(), "score": round(min(100, max(0, raw)), 1),
-            "name_score": round(base, 2), "alias": alias, "query_form": normalized,
-            "candidate_form": candidate, "metrics": metrics, "weights": WEIGHTS,
-            "name_rule": rule, "adjustments": evidence}
+    return {
+        "record": rec.model_dump(),
+        "score": round(min(100, max(0, raw)), 1),
+        "name_score": round(base, 2),
+        "alias": alias,
+        "query_form": normalized,
+        "candidate_form": candidate,
+        "metrics": metrics,
+        "weights": WEIGHTS,
+        "name_rule": rule,
+        "adjustments": evidence,
+    }
 
 
 def screen(provider: ScreeningProvider, query: Query):
     page = provider.candidates(query)
     threshold = THRESHOLDS[query.kind]
-    ranked = sorted((match(query, r) for r in page.records), key=lambda m: (-m["score"], m["record"]["id"]))
-    return {"query": query.model_dump(), "snapshot": page.snapshot, "engine": ENGINE, "policy": POLICY,
-            "threshold": threshold, "candidate_count": len(ranked), "limited": page.limited,
-            "matches": [hit for hit in ranked if hit["score"] >= threshold]}
+    ranked = sorted(
+        (match(query, r) for r in page.records),
+        key=lambda m: (-m["score"], m["record"]["id"]),
+    )
+    return {
+        "query": query.model_dump(),
+        "snapshot": page.snapshot,
+        "engine": ENGINE,
+        "policy": POLICY,
+        "threshold": threshold,
+        "candidate_count": len(ranked),
+        "limited": page.limited,
+        "matches": [hit for hit in ranked if hit["score"] >= threshold],
+    }

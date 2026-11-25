@@ -1,8 +1,14 @@
 # Folio Screening Workbench
 
-A local-first sanctions screening desk for individuals, organisations and vessels. Search in Arabic or Latin script, review the winning alias, inspect corroborating identifiers and trace a result to the exact dataset release and scoring policy. Phase 1 runs on one machine. The public demo contains twelve fictional records.
+A local-first sanctions screening desk for individuals, organisations and vessels. Search in Arabic or Latin script, review the winning alias, inspect corroborating identifiers and trace a result to the exact dataset release and scoring policy. Phase 1 runs on one machine. The demo contains twelve fictional records.
 
 ![Screening desk with individual, organisation and vessel search, dataset date and example searches](docs/media/screening-desk.png)
+
+## What this is / What it is not
+
+Folio is an independent portfolio tool with fictional training records. The [MIT licence](LICENSE) covers the project code. Folio is not a certified production screening system and has no affiliation with OpenSanctions, LSEG, Dow Jones or LexisNexis.
+
+OpenSanctions licenses its data separately. Its bulk data is free for non-commercial use. Commercial use requires an OpenSanctions licence. [OpenSanctions licensing](https://www.opensanctions.org/docs/commercial/exemption/)
 
 ## Run the demo
 
@@ -100,4 +106,3 @@ Phase 1 is a **loopback-only, single-user portfolio demonstration**. Its index i
 
 See [matching and coverage notes](docs/matching.md), [analyst guide](docs/analyst-guide.md), and [phase changelog](CHANGELOG.md).
 
-**Disclaimer.** This independent portfolio/demo tool is not a certified production screening system. It is unaffiliated with LSEG, Dow Jones, LexisNexis and OpenSanctions.

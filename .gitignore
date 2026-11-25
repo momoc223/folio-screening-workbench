@@ -7,3 +7,13 @@ dist/
 build/
 *.sqlite*
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+targets.nested.json
+targets.simple.csv
+entities.ftm.json
+node_modules/

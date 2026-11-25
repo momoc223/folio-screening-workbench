@@ -1,4 +1,5 @@
 """Transactional local workflow store, separate from replaceable provider generations."""
+
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -68,25 +69,42 @@ class Store:
                     FOREIGN KEY(job,n) REFERENCES rows(job,n));
             """)
         with self.connect(write=True) as db:
-            for appetite,delta in (("strict",-6),("standard",0),("relaxed",6)):
-                thresholds = {k:v+delta for k,v in THRESHOLDS.items()}
+            for appetite, delta in (("strict", -6), ("standard", 0), ("relaxed", 6)):
+                thresholds = {k: v + delta for k, v in THRESHOLDS.items()}
                 epoch = "1970-01-01T00:00:00.000000+00:00"
-                if db.execute("SELECT 1 FROM policies WHERE appetite=? LIMIT 1",(appetite,)).fetchone():
+                if db.execute(
+                    "SELECT 1 FROM policies WHERE appetite=? LIMIT 1", (appetite,)
+                ).fetchone():
                     continue
-                db.execute("INSERT INTO policies VALUES (?,?,?,?,?,?,?)",
-                           (appetite,1,epoch,epoch,"Folio","Initial portfolio policy",json.dumps(thresholds)))
+                db.execute(
+                    "INSERT INTO policies VALUES (?,?,?,?,?,?,?)",
+                    (
+                        appetite,
+                        1,
+                        epoch,
+                        epoch,
+                        "Folio",
+                        "Initial portfolio policy",
+                        json.dumps(thresholds),
+                    ),
+                )
 
 
 def policy_dict(row):
-    return {**dict(row), "version": f"{row['appetite']}-{row['revision']}",
-            "thresholds":json.loads(row["thresholds"])}
+    return {
+        **dict(row),
+        "version": f"{row['appetite']}-{row['revision']}",
+        "thresholds": json.loads(row["thresholds"]),
+    }
 
 
 def active_policy(db, appetite, at=None):
     if appetite not in APPETITES:
         raise ValueError("Choose strict, standard or relaxed.")
-    row=db.execute("SELECT * FROM policies WHERE appetite=? AND effective<=? ORDER BY effective DESC LIMIT 1",
-                   (appetite,at or now())).fetchone()
+    row = db.execute(
+        "SELECT * FROM policies WHERE appetite=? AND effective<=? ORDER BY effective DESC LIMIT 1",
+        (appetite, at or now()),
+    ).fetchone()
     return policy_dict(row)
 
 
@@ -95,26 +113,40 @@ def create_policy(store, appetite, thresholds, author, reason, effective=None):
         raise ValueError("Select an appetite and enter all three thresholds.")
     if any(type(v) is not int or not 0 <= v <= 100 for v in thresholds.values()):
         raise ValueError("Thresholds must be whole numbers from 0 to 100.")
-    if not author.strip() or not reason.strip() or len(reason)>500:
+    if not author.strip() or not reason.strip() or len(reason) > 500:
         raise ValueError("An author and a reason of 1–500 characters are required.")
     with store.connect(write=True) as db:
-        created=now()
+        created = now()
         if effective:
             try:
-                dt=datetime.fromisoformat(effective)
+                dt = datetime.fromisoformat(effective)
                 if dt.tzinfo is None:
                     raise ValueError()
-                effective=dt.astimezone(UTC).isoformat(timespec="microseconds")
+                effective = dt.astimezone(UTC).isoformat(timespec="microseconds")
             except ValueError as exc:
                 raise ValueError("Enter an ISO timestamp with its time zone.") from exc
             if effective < created:
-                raise ValueError("Choose a future time or leave it blank for immediate use.")
+                raise ValueError(
+                    "Choose a future time or leave it blank for immediate use."
+                )
         else:
-            effective=created
-        revision=db.execute("SELECT MAX(revision)+1 FROM policies WHERE appetite=?",(appetite,)).fetchone()[0]
+            effective = created
+        revision = db.execute(
+            "SELECT MAX(revision)+1 FROM policies WHERE appetite=?", (appetite,)
+        ).fetchone()[0]
         try:
-            db.execute("INSERT INTO policies VALUES (?,?,?,?,?,?,?)",
-                       (appetite,revision,effective,created,author,reason.strip(),json.dumps(thresholds)))
+            db.execute(
+                "INSERT INTO policies VALUES (?,?,?,?,?,?,?)",
+                (
+                    appetite,
+                    revision,
+                    effective,
+                    created,
+                    author,
+                    reason.strip(),
+                    json.dumps(thresholds),
+                ),
+            )
         except sqlite3.IntegrityError as exc:
             raise ValueError("A version already takes effect at that instant.") from exc
         return f"{appetite}-{revision}"

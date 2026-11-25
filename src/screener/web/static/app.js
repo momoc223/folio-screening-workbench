@@ -70,3 +70,11 @@ if (progress) {
   }
   updateProgress();
 }
+
+const policyAppetite = document.querySelector("#policy-appetite");
+policyAppetite?.addEventListener("change", () => {
+  const thresholds = policyAppetite.selectedOptions[0].dataset;
+  for (const kind of ["Person", "Organization", "Vessel"]) {
+    document.querySelector("#policy-"+kind).value = thresholds[kind.toLowerCase()];
+  }
+});

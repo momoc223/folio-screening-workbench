@@ -25,13 +25,13 @@ templates = Jinja2Templates(directory=str(BASE / "templates"))
 def create_app(p=None):
     p = p or provider()
 
-    store=Store(p.directory)
+    store = Store(p.directory)
 
     @asynccontextmanager
     async def lifespan(app):
         ensure_demo(p)
         store.initialize()
-        worker=Worker(store)
+        worker = Worker(store)
         worker.thread.start()
         try:
             yield
@@ -49,9 +49,15 @@ def create_app(p=None):
 
     @app.middleware("http")
     async def protect(request, call_next):
-        origin=request.headers.get("origin")
-        if request.method=="POST" and origin and origin!=str(request.base_url).rstrip("/"):
-            return JSONResponse({"detail":"Submit the form from this workbench."},status_code=403)
+        origin = request.headers.get("origin")
+        if (
+            request.method == "POST"
+            and origin
+            and origin != str(request.base_url).rstrip("/")
+        ):
+            return JSONResponse(
+                {"detail": "Submit the form from this workbench."}, status_code=403
+            )
         response = await call_next(request)
         response.headers.update(
             {
@@ -75,13 +81,15 @@ def create_app(p=None):
     def dataset():
         return p.snapshot()
 
-    def run_search(query,appetite):
+    def run_search(query, appetite):
         with store.connect() as db:
-            policy=active_policy(db,appetite)
+            policy = active_policy(db, appetite)
         return screen(p, query, policy)
 
     @app.post("/api/v1/search")
-    def api_search(query: Query, appetite: Literal["strict","standard","relaxed"]="standard"):
+    def api_search(
+        query: Query, appetite: Literal["strict", "standard", "relaxed"] = "standard"
+    ):
         return run_search(query, appetite)
 
     def page(request, template, *, snapshot=None, status=200, **context):
@@ -105,10 +113,10 @@ def create_app(p=None):
         async with request.form(max_fields=10, max_files=0) as data:
             values = dict(data)
         try:
-            appetite=values.get("appetite","standard")
+            appetite = values.get("appetite", "standard")
             if appetite not in APPETITES:
-                raise HTTPException(422,"Choose a valid appetite")
-            query = parse_form({k:v for k,v in values.items() if k!="appetite"})
+                raise HTTPException(422, "Choose a valid appetite")
+            query = parse_form({k: v for k, v in values.items() if k != "appetite"})
         except ValidationError as exc:
             return page(
                 request,
@@ -121,7 +129,11 @@ def create_app(p=None):
         return page(
             request,
             "results.html",
-            values={field: values[field] for field in (*FIELDS,"appetite") if values.get(field)},
+            values={
+                field: values[field]
+                for field in (*FIELDS, "appetite")
+                if values.get(field)
+            },
             result=result,
             snapshot=result["snapshot"],
         )
@@ -129,10 +141,12 @@ def create_app(p=None):
     @app.post("/search/edit", include_in_schema=False)
     async def edit_search(request: Request):
         async with request.form(max_fields=10, max_files=0) as data:
-            values = {field: data[field] for field in (*FIELDS,"appetite") if data.get(field)}
+            values = {
+                field: data[field] for field in (*FIELDS, "appetite") if data.get(field)
+            }
         return page(request, "search.html", values=values, errors={})
 
-    app.include_router(routes(store,p,page))
+    app.include_router(routes(store, p, page))
     return app
 
 

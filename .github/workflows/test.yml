@@ -1,4 +1,4 @@
-name: Phase 1 verification
+name: Screening workbench verification
 on: [push, pull_request]
 permissions:
   contents: read
@@ -17,3 +17,4 @@ jobs:
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest -q
       - run: python evaluation/evaluate.py
+      - run: python evaluation/evaluate_phase2.py

@@ -1,17 +1,22 @@
-{% extends "base.html" %}{% block title %}Threshold policies{% endblock %}{% block body %}
+{% extends "base.html" %}{% block title %}Threshold policies{% endblock %}{% macro issue(key) %}{% if field==key %}<p id="policy-field-error" class="field-error">{{ error }}</p>{% endif %}{% endmacro %}
+{% macro invalid(key) %}{% if field==key %}aria-invalid="true" aria-errormessage="policy-field-error"{% endif %}{% endmacro %}
+{% block body %}
 <h1>Threshold policies</h1>
 <p>Scores at or above the threshold are referred. Lowering a threshold increases referrals. A higher threshold reduces referrals and can miss true matches.</p>
-{% if error %}<div class="error-summary" id="error-summary" tabindex="-1" role="alert"><h2>There is a problem</h2><p>{{ error }}</p></div>{% endif %}
+{% if error %}<div class="error-summary" id="error-summary" tabindex="-1" role="alert"><h2>There is a problem</h2><a href="#{{ field }}">{{ error }}</a></div>{% endif %}
 <h2>Policy versions</h2><p class="hint">Times are UTC. A batch keeps the version in effect when it starts.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Policy history"><table class="ledger"><thead><tr><th>Version</th><th>Effective time</th><th>Individual</th><th>Organisation</th><th>Vessel</th><th>Author and reason</th></tr></thead><tbody>
 {% for v in versions %}<tr><th scope="row">{{ v.version }}{% if v.version in active %} (active){% endif %}</th><td>{{ v.effective[:19]|replace('T',' ') }}</td><td>{{ v.thresholds.Person }}</td><td>{{ v.thresholds.Organization }}</td><td>{{ v.thresholds.Vessel }}</td><td>{{ v.author }} · {{ v.reason }}</td></tr>{% endfor %}</tbody></table></div>
 <h2 class="section-start">Create a version</h2>
 {% if configured %}<form method="post" autocomplete="off" class="measure">
-{% include "appetite.html" %}
-<div class="field-grid">{% for k,label,n in [('Person','Individual',82),('Organization','Organisation',85),('Vessel','Vessel',85)] %}<div class="field"><label for="policy-{{ k }}">{{ label }} threshold</label><input type="number" id="policy-{{ k }}" name="{{ k }}" min="0" max="100" required></div>{% endfor %}</div>
-<div class="field"><label for="effective">Effective time</label><p id="effective-hint" class="hint">Leave blank for immediate use, or enter a future ISO time with an offset, such as 2030-01-01T09:00:00-05:00.</p><input type="text" id="effective" name="effective" aria-describedby="effective-hint"></div>
-<div class="field"><label for="reason">Reason for change</label><input type="text" name="reason" id="reason" required maxlength="500"></div>
-<div class="field"><label for="token">Administrator token</label><p class="hint" id="author-hint">This change will be recorded under {{ author }}.</p><input type="password" name="token" id="token" required autocomplete="off" aria-describedby="author-hint"></div>
+<div class="field"><label for="policy-appetite">Referral policy</label>
+<select name="appetite" id="policy-appetite">
+{% for a in appetites %}<option value="{{ a }}" data-person="{{ current[a].thresholds.Person }}" data-organization="{{ current[a].thresholds.Organization }}" data-vessel="{{ current[a].thresholds.Vessel }}" {% if entered.get('appetite','standard')==a %}selected{% endif %}>{{ a|capitalize }}</option>{% endfor %}
+</select><p class="hint">Select an appetite to load its current thresholds.</p></div>
+<div class="field-grid">{% for k,label,n in [('Person','Individual',82),('Organization','Organisation',85),('Vessel','Vessel',85)] %}<div class="field"><label for="policy-{{ k }}">{{ label }} threshold</label>{{ issue("policy-"+k) }}<input {{ invalid("policy-"+k) }} type="number" id="policy-{{ k }}" name="{{ k }}" min="0" max="100" required value="{{ entered.get(k,current.standard.thresholds[k]) }}"></div>{% endfor %}</div>
+<div class="field"><label for="effective">Effective time</label><p id="effective-hint" class="hint">Leave blank for immediate use, or enter a future ISO time with an offset, such as 2030-01-01T09:00:00-05:00.</p>{{ issue("effective") }}<input {{ invalid("effective") }} type="text" id="effective" name="effective" value="{{ entered.get('effective','') }}" aria-describedby="effective-hint"></div>
+<div class="field"><label for="reason">Reason for change</label>{{ issue("reason") }}<input {{ invalid("reason") }} type="text" value="{{ entered.get('reason','') }}" name="reason" id="reason" required maxlength="500"></div>
+<div class="field"><label for="token">Administrator token</label><p class="hint" id="author-hint">This change will be recorded under {{ author }}.</p>{{ issue("token") }}<input {{ invalid("token") }} type="password" name="token" id="token" required autocomplete="off" aria-describedby="author-hint"></div>
 <button class="primary">Create policy version</button></form>
 {% else %}<p>Read-only. To enable changes, configure the local administrator credential and restart the app. See the setup guide.</p>{% endif %}
 {% endblock %}

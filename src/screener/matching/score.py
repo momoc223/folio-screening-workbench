@@ -135,9 +135,12 @@ def match(query: Query, rec: Record):
     }
 
 
-def screen(provider: ScreeningProvider, query: Query):
+def screen(provider: ScreeningProvider, query: Query, policy=None, *, observe=None):
     page = provider.candidates(query)
-    threshold = THRESHOLDS[query.kind]
+    if observe is not None:
+        observe(query, page)
+    thresholds = THRESHOLDS if policy is None else policy["thresholds"]
+    threshold = thresholds[query.kind]
     ranked = sorted(
         (match(query, r) for r in page.records),
         key=lambda m: (-m["score"], m["record"]["id"]),
@@ -146,7 +149,8 @@ def screen(provider: ScreeningProvider, query: Query):
         "query": query.model_dump(),
         "snapshot": page.snapshot,
         "engine": ENGINE,
-        "policy": POLICY,
+        "policy": POLICY if policy is None else policy["version"],
+        "highest_score": ranked[0]["score"] if ranked else None,
         "threshold": threshold,
         "candidate_count": len(ranked),
         "limited": page.limited,

@@ -1,0 +1,5 @@
+# Phase 2 evaluation protocol
+
+Freeze the v0.1.1 matching engine, blocking rules and standard-1 cutoffs (82/85/85). No thresholds or scorer changes are selected from either split in this revision. Retain all 56 accepted development pairs, including the three abbreviation misses and the Ould/Ag false referral. Assign new identities and their related query variants to one split before seeing scores. Each new family uses four independent target identity groups; groups 1 and 3 are development, 2 and 4 are held out. Keep the whole legacy set in development.
+
+Use one pooled reference index. A pair is positive only when the fictional query is assigned to the nominated target identity. Distinct fictional identities can have similar names or conflicting identifiers. Count an unretrieved target as a negative prediction. Report TP, FP, FN, TN, precision, recall and F1 at the fixed operating point by split, type and family. Report threshold sweeps (70, 75, 80, 85, 90, 95) descriptively. Split by identity rather than row. These paired examples do not measure deployment prevalence or the precision of every returned alert.

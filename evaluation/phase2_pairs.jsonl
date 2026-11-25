@@ -1,0 +1,392 @@
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Mohamed Ould El Nouri"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Muhammed Wuld Al-Nouri"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "النوري ولد محمد"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "محمد ولد النوري"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Nouri Muhammad Al Ould"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Mohamad Ould El Nouri"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Mohamed Ould Ennouri"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Mohamed"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Muhammad Ould Al Nouri", "dob": "2001"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Mohamed Ould Bareni"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Nadir Bin Korda"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Moussa Ag Tisrane"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Tisrane Ag Moussa"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "موسى أغ تسران"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Musa Ag Tisrane"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Moussa Ag Tisrane", "dob": "1968-02-02"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Moussa Ould Tisrane"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Moussa Ag Darwani"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Moussa"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Ag Tisrane"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Youssef ben Darwani"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Darwani Yusuf ibn"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "يوسف بن دارواني"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Yusuf bin Darwany"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": false, "query": {"kind": "Person", "name": "Yusuf"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": false, "query": {"kind": "Person", "name": "Youssef ben Kavari"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": false, "query": {"kind": "Person", "name": "Yusuf bin Darwani", "dob": "2003-12"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P04", "expected": true, "query": {"kind": "Person", "name": "Abdul Rahim Sefrani"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P04", "expected": true, "query": {"kind": "Person", "name": "Sefrani Abd al Rahim"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P04", "expected": true, "query": {"kind": "Person", "name": "Abd el Rahim Sefrani"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P04", "expected": false, "query": {"kind": "Person", "name": "Abdul"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P04", "expected": false, "query": {"kind": "Person", "name": "A. R. Kamari"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P04", "expected": false, "query": {"kind": "Person", "name": "Abdul Rahim Sefrani", "dob": "1999"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "Aissata Djelore"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "Djeloré Aïssata"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "Aisata Djelore", "country": "Mali"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P05", "expected": false, "query": {"kind": "Person", "name": "Aissata Djelani"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P05", "expected": false, "query": {"kind": "Person", "name": "Aissata"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P05", "expected": false, "query": {"kind": "Person", "name": "Dr Aïcha Belen"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "Sable Quay Logistics Ltd"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "Sable Quay Freight"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "Sable Quay Logistics S.A.R.L."}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-O01", "expected": false, "query": {"kind": "Organization", "name": "Sable Field Trading"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-O01", "expected": false, "query": {"kind": "Organization", "name": "Quay Logistics"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-O01", "expected": false, "query": {"kind": "Organization", "name": "Sable Quartz Logistics"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Northglass Dawn"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Cobalt Meridian"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Renamed demo vessel", "id_kind": "imo", "id_value": "9876543"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-V01", "expected": false, "query": {"kind": "Vessel", "name": "Meridian Coastal"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-V01", "expected": false, "query": {"kind": "Vessel", "name": "Northglass Coast"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-V01", "expected": false, "query": {"kind": "Vessel", "name": "Northglass Dawn", "id_kind": "imo", "id_value": "9321483"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "M. Ag Tisrane", "country": "ml"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "A Djelore", "dob": "1979"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "S Q Logistics"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Youssef Darwani"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Cobal Meridan"}, "group": "legacy", "split": "development", "family": "Phase 1 regression"}
+{"group": "FICT-013", "candidate": "FICT-013", "family": "Camara/Kamara", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Nafissa Kamara"}}
+{"group": "FICT-013", "candidate": "FICT-013", "family": "Camara/Kamara", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Camara Nafissa"}}
+{"group": "FICT-013", "candidate": "FICT-013", "family": "Camara/Kamara", "split": "development", "expected": true, "query": {"kind": "Person", "name": "N. Kamara", "dob": "1980-03-10"}}
+{"group": "FICT-013", "candidate": "FICT-013", "family": "Camara/Kamara", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafisli Camara"}}
+{"group": "FICT-013", "candidate": "FICT-013", "family": "Camara/Kamara", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Camara", "dob": "1954-10-21"}}
+{"group": "FICT-013", "candidate": "FICT-013", "family": "Camara/Kamara", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Candari"}}
+{"group": "FICT-014", "candidate": "FICT-014", "family": "Camara/Kamara", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Boubacar Kamara"}}
+{"group": "FICT-014", "candidate": "FICT-014", "family": "Camara/Kamara", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Camara Boubacar"}}
+{"group": "FICT-014", "candidate": "FICT-014", "family": "Camara/Kamara", "split": "test", "expected": true, "query": {"kind": "Person", "name": "B. Kamara", "dob": "1981-03-11"}}
+{"group": "FICT-014", "candidate": "FICT-014", "family": "Camara/Kamara", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacli Camara"}}
+{"group": "FICT-014", "candidate": "FICT-014", "family": "Camara/Kamara", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Camara", "dob": "1954-10-21"}}
+{"group": "FICT-014", "candidate": "FICT-014", "family": "Camara/Kamara", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Candari"}}
+{"group": "FICT-015", "candidate": "FICT-015", "family": "Camara/Kamara", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Aminata Kamara"}}
+{"group": "FICT-015", "candidate": "FICT-015", "family": "Camara/Kamara", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Camara Aminata"}}
+{"group": "FICT-015", "candidate": "FICT-015", "family": "Camara/Kamara", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Kamara", "dob": "1982-03-12"}}
+{"group": "FICT-015", "candidate": "FICT-015", "family": "Camara/Kamara", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminali Camara"}}
+{"group": "FICT-015", "candidate": "FICT-015", "family": "Camara/Kamara", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Camara", "dob": "1954-10-21"}}
+{"group": "FICT-015", "candidate": "FICT-015", "family": "Camara/Kamara", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Candari"}}
+{"group": "FICT-016", "candidate": "FICT-016", "family": "Camara/Kamara", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Issouf Kamara"}}
+{"group": "FICT-016", "candidate": "FICT-016", "family": "Camara/Kamara", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Camara Issouf"}}
+{"group": "FICT-016", "candidate": "FICT-016", "family": "Camara/Kamara", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Kamara", "dob": "1983-03-13"}}
+{"group": "FICT-016", "candidate": "FICT-016", "family": "Camara/Kamara", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issoli Camara"}}
+{"group": "FICT-016", "candidate": "FICT-016", "family": "Camara/Kamara", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Camara", "dob": "1954-10-21"}}
+{"group": "FICT-016", "candidate": "FICT-016", "family": "Camara/Kamara", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Candari"}}
+{"group": "FICT-017", "candidate": "FICT-017", "family": "Traoré/Traore", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Nafissa Traore"}}
+{"group": "FICT-017", "candidate": "FICT-017", "family": "Traoré/Traore", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Traoré Nafissa"}}
+{"group": "FICT-017", "candidate": "FICT-017", "family": "Traoré/Traore", "split": "development", "expected": true, "query": {"kind": "Person", "name": "N. Traore", "dob": "1980-03-10"}}
+{"group": "FICT-017", "candidate": "FICT-017", "family": "Traoré/Traore", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafisli Traoré"}}
+{"group": "FICT-017", "candidate": "FICT-017", "family": "Traoré/Traore", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Traoré", "dob": "1954-10-21"}}
+{"group": "FICT-017", "candidate": "FICT-017", "family": "Traoré/Traore", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Trndari"}}
+{"group": "FICT-018", "candidate": "FICT-018", "family": "Traoré/Traore", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Boubacar Traore"}}
+{"group": "FICT-018", "candidate": "FICT-018", "family": "Traoré/Traore", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Traoré Boubacar"}}
+{"group": "FICT-018", "candidate": "FICT-018", "family": "Traoré/Traore", "split": "test", "expected": true, "query": {"kind": "Person", "name": "B. Traore", "dob": "1981-03-11"}}
+{"group": "FICT-018", "candidate": "FICT-018", "family": "Traoré/Traore", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacli Traoré"}}
+{"group": "FICT-018", "candidate": "FICT-018", "family": "Traoré/Traore", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Traoré", "dob": "1954-10-21"}}
+{"group": "FICT-018", "candidate": "FICT-018", "family": "Traoré/Traore", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Trndari"}}
+{"group": "FICT-019", "candidate": "FICT-019", "family": "Traoré/Traore", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Aminata Traore"}}
+{"group": "FICT-019", "candidate": "FICT-019", "family": "Traoré/Traore", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Traoré Aminata"}}
+{"group": "FICT-019", "candidate": "FICT-019", "family": "Traoré/Traore", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Traore", "dob": "1982-03-12"}}
+{"group": "FICT-019", "candidate": "FICT-019", "family": "Traoré/Traore", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminali Traoré"}}
+{"group": "FICT-019", "candidate": "FICT-019", "family": "Traoré/Traore", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Traoré", "dob": "1954-10-21"}}
+{"group": "FICT-019", "candidate": "FICT-019", "family": "Traoré/Traore", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Trndari"}}
+{"group": "FICT-020", "candidate": "FICT-020", "family": "Traoré/Traore", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Issouf Traore"}}
+{"group": "FICT-020", "candidate": "FICT-020", "family": "Traoré/Traore", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Traoré Issouf"}}
+{"group": "FICT-020", "candidate": "FICT-020", "family": "Traoré/Traore", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Traore", "dob": "1983-03-13"}}
+{"group": "FICT-020", "candidate": "FICT-020", "family": "Traoré/Traore", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issoli Traoré"}}
+{"group": "FICT-020", "candidate": "FICT-020", "family": "Traoré/Traore", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Traoré", "dob": "1954-10-21"}}
+{"group": "FICT-020", "candidate": "FICT-020", "family": "Traoré/Traore", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Trndari"}}
+{"group": "FICT-021", "candidate": "FICT-021", "family": "Diarra", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Nafissa Diara"}}
+{"group": "FICT-021", "candidate": "FICT-021", "family": "Diarra", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Diarra Nafissa"}}
+{"group": "FICT-021", "candidate": "FICT-021", "family": "Diarra", "split": "development", "expected": true, "query": {"kind": "Person", "name": "N. Diara", "dob": "1980-03-10"}}
+{"group": "FICT-021", "candidate": "FICT-021", "family": "Diarra", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafisli Diarra"}}
+{"group": "FICT-021", "candidate": "FICT-021", "family": "Diarra", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Diarra", "dob": "1954-10-21"}}
+{"group": "FICT-021", "candidate": "FICT-021", "family": "Diarra", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Dindari"}}
+{"group": "FICT-022", "candidate": "FICT-022", "family": "Diarra", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Boubacar Diara"}}
+{"group": "FICT-022", "candidate": "FICT-022", "family": "Diarra", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Diarra Boubacar"}}
+{"group": "FICT-022", "candidate": "FICT-022", "family": "Diarra", "split": "test", "expected": true, "query": {"kind": "Person", "name": "B. Diara", "dob": "1981-03-11"}}
+{"group": "FICT-022", "candidate": "FICT-022", "family": "Diarra", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacli Diarra"}}
+{"group": "FICT-022", "candidate": "FICT-022", "family": "Diarra", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Diarra", "dob": "1954-10-21"}}
+{"group": "FICT-022", "candidate": "FICT-022", "family": "Diarra", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Dindari"}}
+{"group": "FICT-023", "candidate": "FICT-023", "family": "Diarra", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Aminata Diara"}}
+{"group": "FICT-023", "candidate": "FICT-023", "family": "Diarra", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Diarra Aminata"}}
+{"group": "FICT-023", "candidate": "FICT-023", "family": "Diarra", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Diara", "dob": "1982-03-12"}}
+{"group": "FICT-023", "candidate": "FICT-023", "family": "Diarra", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminali Diarra"}}
+{"group": "FICT-023", "candidate": "FICT-023", "family": "Diarra", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Diarra", "dob": "1954-10-21"}}
+{"group": "FICT-023", "candidate": "FICT-023", "family": "Diarra", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Dindari"}}
+{"group": "FICT-024", "candidate": "FICT-024", "family": "Diarra", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Issouf Diara"}}
+{"group": "FICT-024", "candidate": "FICT-024", "family": "Diarra", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Diarra Issouf"}}
+{"group": "FICT-024", "candidate": "FICT-024", "family": "Diarra", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Diara", "dob": "1983-03-13"}}
+{"group": "FICT-024", "candidate": "FICT-024", "family": "Diarra", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issoli Diarra"}}
+{"group": "FICT-024", "candidate": "FICT-024", "family": "Diarra", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Diarra", "dob": "1954-10-21"}}
+{"group": "FICT-024", "candidate": "FICT-024", "family": "Diarra", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Dindari"}}
+{"group": "FICT-025", "candidate": "FICT-025", "family": "Keïta/Keita", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Nafissa Keita"}}
+{"group": "FICT-025", "candidate": "FICT-025", "family": "Keïta/Keita", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Keïta Nafissa"}}
+{"group": "FICT-025", "candidate": "FICT-025", "family": "Keïta/Keita", "split": "development", "expected": true, "query": {"kind": "Person", "name": "N. Keita", "dob": "1980-03-10"}}
+{"group": "FICT-025", "candidate": "FICT-025", "family": "Keïta/Keita", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafisli Keïta"}}
+{"group": "FICT-025", "candidate": "FICT-025", "family": "Keïta/Keita", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Keïta", "dob": "1954-10-21"}}
+{"group": "FICT-025", "candidate": "FICT-025", "family": "Keïta/Keita", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Kendari"}}
+{"group": "FICT-026", "candidate": "FICT-026", "family": "Keïta/Keita", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Boubacar Keita"}}
+{"group": "FICT-026", "candidate": "FICT-026", "family": "Keïta/Keita", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Keïta Boubacar"}}
+{"group": "FICT-026", "candidate": "FICT-026", "family": "Keïta/Keita", "split": "test", "expected": true, "query": {"kind": "Person", "name": "B. Keita", "dob": "1981-03-11"}}
+{"group": "FICT-026", "candidate": "FICT-026", "family": "Keïta/Keita", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacli Keïta"}}
+{"group": "FICT-026", "candidate": "FICT-026", "family": "Keïta/Keita", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Keïta", "dob": "1954-10-21"}}
+{"group": "FICT-026", "candidate": "FICT-026", "family": "Keïta/Keita", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Kendari"}}
+{"group": "FICT-027", "candidate": "FICT-027", "family": "Keïta/Keita", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Aminata Keita"}}
+{"group": "FICT-027", "candidate": "FICT-027", "family": "Keïta/Keita", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Keïta Aminata"}}
+{"group": "FICT-027", "candidate": "FICT-027", "family": "Keïta/Keita", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Keita", "dob": "1982-03-12"}}
+{"group": "FICT-027", "candidate": "FICT-027", "family": "Keïta/Keita", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminali Keïta"}}
+{"group": "FICT-027", "candidate": "FICT-027", "family": "Keïta/Keita", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Keïta", "dob": "1954-10-21"}}
+{"group": "FICT-027", "candidate": "FICT-027", "family": "Keïta/Keita", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Kendari"}}
+{"group": "FICT-028", "candidate": "FICT-028", "family": "Keïta/Keita", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Issouf Keita"}}
+{"group": "FICT-028", "candidate": "FICT-028", "family": "Keïta/Keita", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Keïta Issouf"}}
+{"group": "FICT-028", "candidate": "FICT-028", "family": "Keïta/Keita", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Keita", "dob": "1983-03-13"}}
+{"group": "FICT-028", "candidate": "FICT-028", "family": "Keïta/Keita", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issoli Keïta"}}
+{"group": "FICT-028", "candidate": "FICT-028", "family": "Keïta/Keita", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Keïta", "dob": "1954-10-21"}}
+{"group": "FICT-028", "candidate": "FICT-028", "family": "Keïta/Keita", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Kendari"}}
+{"group": "FICT-029", "candidate": "FICT-029", "family": "Coulibaly/Kulibali", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Nafissa Kulibali"}}
+{"group": "FICT-029", "candidate": "FICT-029", "family": "Coulibaly/Kulibali", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Coulibaly Nafissa"}}
+{"group": "FICT-029", "candidate": "FICT-029", "family": "Coulibaly/Kulibali", "split": "development", "expected": true, "query": {"kind": "Person", "name": "N. Kulibali", "dob": "1980-03-10"}}
+{"group": "FICT-029", "candidate": "FICT-029", "family": "Coulibaly/Kulibali", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafisli Coulibaly"}}
+{"group": "FICT-029", "candidate": "FICT-029", "family": "Coulibaly/Kulibali", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Coulibaly", "dob": "1954-10-21"}}
+{"group": "FICT-029", "candidate": "FICT-029", "family": "Coulibaly/Kulibali", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Condari"}}
+{"group": "FICT-030", "candidate": "FICT-030", "family": "Coulibaly/Kulibali", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Boubacar Kulibali"}}
+{"group": "FICT-030", "candidate": "FICT-030", "family": "Coulibaly/Kulibali", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Coulibaly Boubacar"}}
+{"group": "FICT-030", "candidate": "FICT-030", "family": "Coulibaly/Kulibali", "split": "test", "expected": true, "query": {"kind": "Person", "name": "B. Kulibali", "dob": "1981-03-11"}}
+{"group": "FICT-030", "candidate": "FICT-030", "family": "Coulibaly/Kulibali", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacli Coulibaly"}}
+{"group": "FICT-030", "candidate": "FICT-030", "family": "Coulibaly/Kulibali", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Coulibaly", "dob": "1954-10-21"}}
+{"group": "FICT-030", "candidate": "FICT-030", "family": "Coulibaly/Kulibali", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Condari"}}
+{"group": "FICT-031", "candidate": "FICT-031", "family": "Coulibaly/Kulibali", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Aminata Kulibali"}}
+{"group": "FICT-031", "candidate": "FICT-031", "family": "Coulibaly/Kulibali", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Coulibaly Aminata"}}
+{"group": "FICT-031", "candidate": "FICT-031", "family": "Coulibaly/Kulibali", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Kulibali", "dob": "1982-03-12"}}
+{"group": "FICT-031", "candidate": "FICT-031", "family": "Coulibaly/Kulibali", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminali Coulibaly"}}
+{"group": "FICT-031", "candidate": "FICT-031", "family": "Coulibaly/Kulibali", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Coulibaly", "dob": "1954-10-21"}}
+{"group": "FICT-031", "candidate": "FICT-031", "family": "Coulibaly/Kulibali", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Condari"}}
+{"group": "FICT-032", "candidate": "FICT-032", "family": "Coulibaly/Kulibali", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Issouf Kulibali"}}
+{"group": "FICT-032", "candidate": "FICT-032", "family": "Coulibaly/Kulibali", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Coulibaly Issouf"}}
+{"group": "FICT-032", "candidate": "FICT-032", "family": "Coulibaly/Kulibali", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Kulibali", "dob": "1983-03-13"}}
+{"group": "FICT-032", "candidate": "FICT-032", "family": "Coulibaly/Kulibali", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issoli Coulibaly"}}
+{"group": "FICT-032", "candidate": "FICT-032", "family": "Coulibaly/Kulibali", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Coulibaly", "dob": "1954-10-21"}}
+{"group": "FICT-032", "candidate": "FICT-032", "family": "Coulibaly/Kulibali", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Condari"}}
+{"group": "FICT-033", "candidate": "FICT-033", "family": "Diallo/Jallow", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Nafissa Jallow"}}
+{"group": "FICT-033", "candidate": "FICT-033", "family": "Diallo/Jallow", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Diallo Nafissa"}}
+{"group": "FICT-033", "candidate": "FICT-033", "family": "Diallo/Jallow", "split": "development", "expected": true, "query": {"kind": "Person", "name": "N. Jallow", "dob": "1980-03-10"}}
+{"group": "FICT-033", "candidate": "FICT-033", "family": "Diallo/Jallow", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafisli Diallo"}}
+{"group": "FICT-033", "candidate": "FICT-033", "family": "Diallo/Jallow", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Diallo", "dob": "1954-10-21"}}
+{"group": "FICT-033", "candidate": "FICT-033", "family": "Diallo/Jallow", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Dindari"}}
+{"group": "FICT-034", "candidate": "FICT-034", "family": "Diallo/Jallow", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Boubacar Jallow"}}
+{"group": "FICT-034", "candidate": "FICT-034", "family": "Diallo/Jallow", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Diallo Boubacar"}}
+{"group": "FICT-034", "candidate": "FICT-034", "family": "Diallo/Jallow", "split": "test", "expected": true, "query": {"kind": "Person", "name": "B. Jallow", "dob": "1981-03-11"}}
+{"group": "FICT-034", "candidate": "FICT-034", "family": "Diallo/Jallow", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacli Diallo"}}
+{"group": "FICT-034", "candidate": "FICT-034", "family": "Diallo/Jallow", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Diallo", "dob": "1954-10-21"}}
+{"group": "FICT-034", "candidate": "FICT-034", "family": "Diallo/Jallow", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Dindari"}}
+{"group": "FICT-035", "candidate": "FICT-035", "family": "Diallo/Jallow", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Aminata Jallow"}}
+{"group": "FICT-035", "candidate": "FICT-035", "family": "Diallo/Jallow", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Diallo Aminata"}}
+{"group": "FICT-035", "candidate": "FICT-035", "family": "Diallo/Jallow", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Jallow", "dob": "1982-03-12"}}
+{"group": "FICT-035", "candidate": "FICT-035", "family": "Diallo/Jallow", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminali Diallo"}}
+{"group": "FICT-035", "candidate": "FICT-035", "family": "Diallo/Jallow", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Diallo", "dob": "1954-10-21"}}
+{"group": "FICT-035", "candidate": "FICT-035", "family": "Diallo/Jallow", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Dindari"}}
+{"group": "FICT-036", "candidate": "FICT-036", "family": "Diallo/Jallow", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Issouf Jallow"}}
+{"group": "FICT-036", "candidate": "FICT-036", "family": "Diallo/Jallow", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Diallo Issouf"}}
+{"group": "FICT-036", "candidate": "FICT-036", "family": "Diallo/Jallow", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Jallow", "dob": "1983-03-13"}}
+{"group": "FICT-036", "candidate": "FICT-036", "family": "Diallo/Jallow", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issoli Diallo"}}
+{"group": "FICT-036", "candidate": "FICT-036", "family": "Diallo/Jallow", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Diallo", "dob": "1954-10-21"}}
+{"group": "FICT-036", "candidate": "FICT-036", "family": "Diallo/Jallow", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Dindari"}}
+{"group": "FICT-037", "candidate": "FICT-037", "family": "Touré/Toure", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Nafissa Toure"}}
+{"group": "FICT-037", "candidate": "FICT-037", "family": "Touré/Toure", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Touré Nafissa"}}
+{"group": "FICT-037", "candidate": "FICT-037", "family": "Touré/Toure", "split": "development", "expected": true, "query": {"kind": "Person", "name": "N. Toure", "dob": "1980-03-10"}}
+{"group": "FICT-037", "candidate": "FICT-037", "family": "Touré/Toure", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafisli Touré"}}
+{"group": "FICT-037", "candidate": "FICT-037", "family": "Touré/Toure", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Touré", "dob": "1954-10-21"}}
+{"group": "FICT-037", "candidate": "FICT-037", "family": "Touré/Toure", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nafissa Tondari"}}
+{"group": "FICT-038", "candidate": "FICT-038", "family": "Touré/Toure", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Boubacar Toure"}}
+{"group": "FICT-038", "candidate": "FICT-038", "family": "Touré/Toure", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Touré Boubacar"}}
+{"group": "FICT-038", "candidate": "FICT-038", "family": "Touré/Toure", "split": "test", "expected": true, "query": {"kind": "Person", "name": "B. Toure", "dob": "1981-03-11"}}
+{"group": "FICT-038", "candidate": "FICT-038", "family": "Touré/Toure", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacli Touré"}}
+{"group": "FICT-038", "candidate": "FICT-038", "family": "Touré/Toure", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Touré", "dob": "1954-10-21"}}
+{"group": "FICT-038", "candidate": "FICT-038", "family": "Touré/Toure", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Boubacar Tondari"}}
+{"group": "FICT-039", "candidate": "FICT-039", "family": "Touré/Toure", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Aminata Toure"}}
+{"group": "FICT-039", "candidate": "FICT-039", "family": "Touré/Toure", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Touré Aminata"}}
+{"group": "FICT-039", "candidate": "FICT-039", "family": "Touré/Toure", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Toure", "dob": "1982-03-12"}}
+{"group": "FICT-039", "candidate": "FICT-039", "family": "Touré/Toure", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminali Touré"}}
+{"group": "FICT-039", "candidate": "FICT-039", "family": "Touré/Toure", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Touré", "dob": "1954-10-21"}}
+{"group": "FICT-039", "candidate": "FICT-039", "family": "Touré/Toure", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Aminata Tondari"}}
+{"group": "FICT-040", "candidate": "FICT-040", "family": "Touré/Toure", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Issouf Toure"}}
+{"group": "FICT-040", "candidate": "FICT-040", "family": "Touré/Toure", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Touré Issouf"}}
+{"group": "FICT-040", "candidate": "FICT-040", "family": "Touré/Toure", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Toure", "dob": "1983-03-13"}}
+{"group": "FICT-040", "candidate": "FICT-040", "family": "Touré/Toure", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issoli Touré"}}
+{"group": "FICT-040", "candidate": "FICT-040", "family": "Touré/Toure", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Touré", "dob": "1954-10-21"}}
+{"group": "FICT-040", "candidate": "FICT-040", "family": "Touré/Toure", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Issouf Tondari"}}
+{"group": "FICT-041", "candidate": "FICT-041", "family": "Lineage particles", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Marven Moussa Ag"}}
+{"group": "FICT-041", "candidate": "FICT-041", "family": "Lineage particles", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Moussa Ag Marven"}}
+{"group": "FICT-041", "candidate": "FICT-041", "family": "Lineage particles", "split": "development", "expected": true, "query": {"kind": "Person", "name": "M. Ag Marven"}}
+{"group": "FICT-041", "candidate": "FICT-041", "family": "Lineage particles", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Moussa Ould Marven"}}
+{"group": "FICT-041", "candidate": "FICT-041", "family": "Lineage particles", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nasser Ag Marven"}}
+{"group": "FICT-041", "candidate": "FICT-041", "family": "Lineage particles", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Moussa Ag Marvenri"}}
+{"group": "FICT-042", "candidate": "FICT-042", "family": "Arabic script and transliteration", "split": "development", "expected": true, "query": {"kind": "Person", "name": "محمد ولد الحسن"}}
+{"group": "FICT-042", "candidate": "FICT-042", "family": "Arabic script and transliteration", "split": "development", "expected": true, "query": {"kind": "Person", "name": "M. Ould Al Hassan"}}
+{"group": "FICT-042", "candidate": "FICT-042", "family": "Arabic script and transliteration", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Hassan Al Ould Mohamed"}}
+{"group": "FICT-042", "candidate": "FICT-042", "family": "Arabic script and transliteration", "split": "development", "expected": false, "query": {"kind": "Person", "name": "محمد بن الحسن"}}
+{"group": "FICT-042", "candidate": "FICT-042", "family": "Arabic script and transliteration", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Ould Al Hassan", "dob": "1951"}}
+{"group": "FICT-042", "candidate": "FICT-042", "family": "Arabic script and transliteration", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Ould Al Hassan Faridi"}}
+{"group": "FICT-043", "candidate": "FICT-043", "family": "Common Mohamed surnames", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Kamara Mohammad Marven"}}
+{"group": "FICT-043", "candidate": "FICT-043", "family": "Common Mohamed surnames", "split": "development", "expected": true, "query": {"kind": "Person", "name": "M. Marven Kamara"}}
+{"group": "FICT-043", "candidate": "FICT-043", "family": "Common Mohamed surnames", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Mohamed Kamara", "dob": "1970"}}
+{"group": "FICT-043", "candidate": "FICT-043", "family": "Common Mohamed surnames", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Kamara"}}
+{"group": "FICT-043", "candidate": "FICT-043", "family": "Common Mohamed surnames", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Marvlo Kamara"}}
+{"group": "FICT-043", "candidate": "FICT-043", "family": "Common Mohamed surnames", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Marven Kamara", "dob": "1951"}}
+{"group": "FICT-044", "candidate": "FICT-044", "family": "English legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Marven Freight"}}
+{"group": "FICT-044", "candidate": "FICT-044", "family": "English legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Marven Freight Ltd"}}
+{"group": "FICT-044", "candidate": "FICT-044", "family": "English legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "M Freight", "id_kind": "registration", "id_value": "FICT-Freight-0"}}
+{"group": "FICT-044", "candidate": "FICT-044", "family": "English legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Marven Logistics Limited"}}
+{"group": "FICT-044", "candidate": "FICT-044", "family": "English legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Marven Freight Limited", "id_kind": "registration", "id_value": "FICT-Freight-09"}}
+{"group": "FICT-044", "candidate": "FICT-044", "family": "English legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Marven Nord Freight"}}
+{"group": "FICT-045", "candidate": "FICT-045", "family": "French legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Marven Négoce"}}
+{"group": "FICT-045", "candidate": "FICT-045", "family": "French legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Marven Négoce S.A.R.L."}}
+{"group": "FICT-045", "candidate": "FICT-045", "family": "French legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "M Négoce", "id_kind": "registration", "id_value": "FICT-Négoce-0"}}
+{"group": "FICT-045", "candidate": "FICT-045", "family": "French legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Marven Nautique SARL"}}
+{"group": "FICT-045", "candidate": "FICT-045", "family": "French legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Marven Négoce SARL", "id_kind": "registration", "id_value": "FICT-Négoce-09"}}
+{"group": "FICT-045", "candidate": "FICT-045", "family": "French legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Marven Nord Négoce"}}
+{"group": "FICT-046", "candidate": "FICT-046", "family": "Arabic legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "ميرفان للنقل"}}
+{"group": "FICT-046", "candidate": "FICT-046", "family": "Arabic legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "ميرفان للنقل ذات مسؤولية محدودة"}}
+{"group": "FICT-046", "candidate": "FICT-046", "family": "Arabic legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "م للنقل", "id_kind": "registration", "id_value": "FICT-للنقل-0"}}
+{"group": "FICT-046", "candidate": "FICT-046", "family": "Arabic legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "ميرفان للتعدين ذ.م.م"}}
+{"group": "FICT-046", "candidate": "FICT-046", "family": "Arabic legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "ميرفان للنقل ذ.م.م", "id_kind": "registration", "id_value": "FICT-للنقل-09"}}
+{"group": "FICT-046", "candidate": "FICT-046", "family": "Arabic legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "ميرفان Nord للنقل"}}
+{"group": "FICT-047", "candidate": "FICT-047", "family": "Vessel former names and IMO", "split": "development", "expected": true, "query": {"kind": "Vessel", "name": "Marven Light"}}
+{"group": "FICT-047", "candidate": "FICT-047", "family": "Vessel former names and IMO", "split": "development", "expected": true, "query": {"kind": "Vessel", "name": "Voyage Marven", "id_kind": "imo", "id_value": "77900016"}}
+{"group": "FICT-047", "candidate": "FICT-047", "family": "Vessel former names and IMO", "split": "development", "expected": true, "query": {"kind": "Vessel", "name": "Marven Sond"}}
+{"group": "FICT-047", "candidate": "FICT-047", "family": "Vessel former names and IMO", "split": "development", "expected": false, "query": {"kind": "Vessel", "name": "Marven Coastal"}}
+{"group": "FICT-047", "candidate": "FICT-047", "family": "Vessel former names and IMO", "split": "development", "expected": false, "query": {"kind": "Vessel", "name": "Marven Light", "id_kind": "imo", "id_value": "77900026"}}
+{"group": "FICT-047", "candidate": "FICT-047", "family": "Vessel former names and IMO", "split": "development", "expected": false, "query": {"kind": "Vessel", "name": "Marven Sound"}}
+{"group": "FICT-048", "candidate": "FICT-048", "family": "Lineage particles", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Sildren Idriss Wuld"}}
+{"group": "FICT-048", "candidate": "FICT-048", "family": "Lineage particles", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Idriss Wuld Sildren"}}
+{"group": "FICT-048", "candidate": "FICT-048", "family": "Lineage particles", "split": "test", "expected": true, "query": {"kind": "Person", "name": "I. Ould Sildren"}}
+{"group": "FICT-048", "candidate": "FICT-048", "family": "Lineage particles", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Idriss Ag Sildren"}}
+{"group": "FICT-048", "candidate": "FICT-048", "family": "Lineage particles", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Nasser Ould Sildren"}}
+{"group": "FICT-048", "candidate": "FICT-048", "family": "Lineage particles", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Idriss Ould Sildrenri"}}
+{"group": "FICT-049", "candidate": "FICT-049", "family": "Arabic script and transliteration", "split": "test", "expected": true, "query": {"kind": "Person", "name": "يوسف بن النوري"}}
+{"group": "FICT-049", "candidate": "FICT-049", "family": "Arabic script and transliteration", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Y. Ben El Nouri"}}
+{"group": "FICT-049", "candidate": "FICT-049", "family": "Arabic script and transliteration", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Nouri Al Ibn Yusuf"}}
+{"group": "FICT-049", "candidate": "FICT-049", "family": "Arabic script and transliteration", "split": "test", "expected": false, "query": {"kind": "Person", "name": "يوسف ولد النوري"}}
+{"group": "FICT-049", "candidate": "FICT-049", "family": "Arabic script and transliteration", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Yusuf Ibn Al Nouri", "dob": "1951"}}
+{"group": "FICT-049", "candidate": "FICT-049", "family": "Arabic script and transliteration", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Yusuf Ibn Al Nouri Faridi"}}
+{"group": "FICT-050", "candidate": "FICT-050", "family": "Common Mohamed surnames", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Diarra Mohammad Sildren"}}
+{"group": "FICT-050", "candidate": "FICT-050", "family": "Common Mohamed surnames", "split": "test", "expected": true, "query": {"kind": "Person", "name": "M. Sildren Diarra"}}
+{"group": "FICT-050", "candidate": "FICT-050", "family": "Common Mohamed surnames", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Mohamed Diarra", "dob": "1971"}}
+{"group": "FICT-050", "candidate": "FICT-050", "family": "Common Mohamed surnames", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Mohamed Diarra"}}
+{"group": "FICT-050", "candidate": "FICT-050", "family": "Common Mohamed surnames", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Mohamed Sildrlo Diarra"}}
+{"group": "FICT-050", "candidate": "FICT-050", "family": "Common Mohamed surnames", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Mohamed Sildren Diarra", "dob": "1951"}}
+{"group": "FICT-051", "candidate": "FICT-051", "family": "English legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Sildren Freight"}}
+{"group": "FICT-051", "candidate": "FICT-051", "family": "English legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Sildren Freight Ltd"}}
+{"group": "FICT-051", "candidate": "FICT-051", "family": "English legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "S Freight", "id_kind": "registration", "id_value": "FICT-Freight-1"}}
+{"group": "FICT-051", "candidate": "FICT-051", "family": "English legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Sildren Logistics Limited"}}
+{"group": "FICT-051", "candidate": "FICT-051", "family": "English legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Sildren Freight Limited", "id_kind": "registration", "id_value": "FICT-Freight-19"}}
+{"group": "FICT-051", "candidate": "FICT-051", "family": "English legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Sildren Nord Freight"}}
+{"group": "FICT-052", "candidate": "FICT-052", "family": "French legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Sildren Négoce"}}
+{"group": "FICT-052", "candidate": "FICT-052", "family": "French legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Sildren Négoce S.A.R.L."}}
+{"group": "FICT-052", "candidate": "FICT-052", "family": "French legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "S Négoce", "id_kind": "registration", "id_value": "FICT-Négoce-1"}}
+{"group": "FICT-052", "candidate": "FICT-052", "family": "French legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Sildren Nautique SARL"}}
+{"group": "FICT-052", "candidate": "FICT-052", "family": "French legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Sildren Négoce SARL", "id_kind": "registration", "id_value": "FICT-Négoce-19"}}
+{"group": "FICT-052", "candidate": "FICT-052", "family": "French legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Sildren Nord Négoce"}}
+{"group": "FICT-053", "candidate": "FICT-053", "family": "Arabic legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "سيلدران للنقل"}}
+{"group": "FICT-053", "candidate": "FICT-053", "family": "Arabic legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "سيلدران للنقل ذات مسؤولية محدودة"}}
+{"group": "FICT-053", "candidate": "FICT-053", "family": "Arabic legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "س للنقل", "id_kind": "registration", "id_value": "FICT-للنقل-1"}}
+{"group": "FICT-053", "candidate": "FICT-053", "family": "Arabic legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "سيلدران للتعدين ذ.م.م"}}
+{"group": "FICT-053", "candidate": "FICT-053", "family": "Arabic legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "سيلدران للنقل ذ.م.م", "id_kind": "registration", "id_value": "FICT-للنقل-19"}}
+{"group": "FICT-053", "candidate": "FICT-053", "family": "Arabic legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "سيلدران Nord للنقل"}}
+{"group": "FICT-054", "candidate": "FICT-054", "family": "Vessel former names and IMO", "split": "test", "expected": true, "query": {"kind": "Vessel", "name": "Sildren Light"}}
+{"group": "FICT-054", "candidate": "FICT-054", "family": "Vessel former names and IMO", "split": "test", "expected": true, "query": {"kind": "Vessel", "name": "Voyage Sildren", "id_kind": "imo", "id_value": "77900118"}}
+{"group": "FICT-054", "candidate": "FICT-054", "family": "Vessel former names and IMO", "split": "test", "expected": true, "query": {"kind": "Vessel", "name": "Sildren Sond"}}
+{"group": "FICT-054", "candidate": "FICT-054", "family": "Vessel former names and IMO", "split": "test", "expected": false, "query": {"kind": "Vessel", "name": "Sildren Coastal"}}
+{"group": "FICT-054", "candidate": "FICT-054", "family": "Vessel former names and IMO", "split": "test", "expected": false, "query": {"kind": "Vessel", "name": "Sildren Light", "id_kind": "imo", "id_value": "77900128"}}
+{"group": "FICT-054", "candidate": "FICT-054", "family": "Vessel former names and IMO", "split": "test", "expected": false, "query": {"kind": "Vessel", "name": "Sildren Sound"}}
+{"group": "FICT-055", "candidate": "FICT-055", "family": "Lineage particles", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Velrane Yusuf Ibn"}}
+{"group": "FICT-055", "candidate": "FICT-055", "family": "Lineage particles", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Yusuf Ibn Velrane"}}
+{"group": "FICT-055", "candidate": "FICT-055", "family": "Lineage particles", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Y. Ben Velrane"}}
+{"group": "FICT-055", "candidate": "FICT-055", "family": "Lineage particles", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Yusuf Ag Velrane"}}
+{"group": "FICT-055", "candidate": "FICT-055", "family": "Lineage particles", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Nasser Ben Velrane"}}
+{"group": "FICT-055", "candidate": "FICT-055", "family": "Lineage particles", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Yusuf Ben Velraneri"}}
+{"group": "FICT-056", "candidate": "FICT-056", "family": "Arabic script and transliteration", "split": "development", "expected": true, "query": {"kind": "Person", "name": "أحمد بن دارواني"}}
+{"group": "FICT-056", "candidate": "FICT-056", "family": "Arabic script and transliteration", "split": "development", "expected": true, "query": {"kind": "Person", "name": "A. Bin Darwani"}}
+{"group": "FICT-056", "candidate": "FICT-056", "family": "Arabic script and transliteration", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Darwani Ben Ahmed"}}
+{"group": "FICT-056", "candidate": "FICT-056", "family": "Arabic script and transliteration", "split": "development", "expected": false, "query": {"kind": "Person", "name": "أحمد ولد دارواني"}}
+{"group": "FICT-056", "candidate": "FICT-056", "family": "Arabic script and transliteration", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Ahmed Ben Darwani", "dob": "1951"}}
+{"group": "FICT-056", "candidate": "FICT-056", "family": "Arabic script and transliteration", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Ahmed Ben Darwani Faridi"}}
+{"group": "FICT-057", "candidate": "FICT-057", "family": "Common Mohamed surnames", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Toumani Mohammad Velrane"}}
+{"group": "FICT-057", "candidate": "FICT-057", "family": "Common Mohamed surnames", "split": "development", "expected": true, "query": {"kind": "Person", "name": "M. Velrane Toumani"}}
+{"group": "FICT-057", "candidate": "FICT-057", "family": "Common Mohamed surnames", "split": "development", "expected": true, "query": {"kind": "Person", "name": "Mohamed Toumani", "dob": "1972"}}
+{"group": "FICT-057", "candidate": "FICT-057", "family": "Common Mohamed surnames", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Toumani"}}
+{"group": "FICT-057", "candidate": "FICT-057", "family": "Common Mohamed surnames", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Velralo Toumani"}}
+{"group": "FICT-057", "candidate": "FICT-057", "family": "Common Mohamed surnames", "split": "development", "expected": false, "query": {"kind": "Person", "name": "Mohamed Velrane Toumani", "dob": "1951"}}
+{"group": "FICT-058", "candidate": "FICT-058", "family": "English legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Velrane Freight"}}
+{"group": "FICT-058", "candidate": "FICT-058", "family": "English legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Velrane Freight Ltd"}}
+{"group": "FICT-058", "candidate": "FICT-058", "family": "English legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "V Freight", "id_kind": "registration", "id_value": "FICT-Freight-2"}}
+{"group": "FICT-058", "candidate": "FICT-058", "family": "English legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Velrane Logistics Limited"}}
+{"group": "FICT-058", "candidate": "FICT-058", "family": "English legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Velrane Freight Limited", "id_kind": "registration", "id_value": "FICT-Freight-29"}}
+{"group": "FICT-058", "candidate": "FICT-058", "family": "English legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Velrane Nord Freight"}}
+{"group": "FICT-059", "candidate": "FICT-059", "family": "French legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Velrane Négoce"}}
+{"group": "FICT-059", "candidate": "FICT-059", "family": "French legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "Velrane Négoce S.A.R.L."}}
+{"group": "FICT-059", "candidate": "FICT-059", "family": "French legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "V Négoce", "id_kind": "registration", "id_value": "FICT-Négoce-2"}}
+{"group": "FICT-059", "candidate": "FICT-059", "family": "French legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Velrane Nautique SARL"}}
+{"group": "FICT-059", "candidate": "FICT-059", "family": "French legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Velrane Négoce SARL", "id_kind": "registration", "id_value": "FICT-Négoce-29"}}
+{"group": "FICT-059", "candidate": "FICT-059", "family": "French legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "Velrane Nord Négoce"}}
+{"group": "FICT-060", "candidate": "FICT-060", "family": "Arabic legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "فيلران للنقل"}}
+{"group": "FICT-060", "candidate": "FICT-060", "family": "Arabic legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "فيلران للنقل ذات مسؤولية محدودة"}}
+{"group": "FICT-060", "candidate": "FICT-060", "family": "Arabic legal suffixes", "split": "development", "expected": true, "query": {"kind": "Organization", "name": "ف للنقل", "id_kind": "registration", "id_value": "FICT-للنقل-2"}}
+{"group": "FICT-060", "candidate": "FICT-060", "family": "Arabic legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "فيلران للتعدين ذ.م.م"}}
+{"group": "FICT-060", "candidate": "FICT-060", "family": "Arabic legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "فيلران للنقل ذ.م.م", "id_kind": "registration", "id_value": "FICT-للنقل-29"}}
+{"group": "FICT-060", "candidate": "FICT-060", "family": "Arabic legal suffixes", "split": "development", "expected": false, "query": {"kind": "Organization", "name": "فيلران Nord للنقل"}}
+{"group": "FICT-061", "candidate": "FICT-061", "family": "Vessel former names and IMO", "split": "development", "expected": true, "query": {"kind": "Vessel", "name": "Velrane Light"}}
+{"group": "FICT-061", "candidate": "FICT-061", "family": "Vessel former names and IMO", "split": "development", "expected": true, "query": {"kind": "Vessel", "name": "Voyage Velrane", "id_kind": "imo", "id_value": "77900210"}}
+{"group": "FICT-061", "candidate": "FICT-061", "family": "Vessel former names and IMO", "split": "development", "expected": true, "query": {"kind": "Vessel", "name": "Velrane Sond"}}
+{"group": "FICT-061", "candidate": "FICT-061", "family": "Vessel former names and IMO", "split": "development", "expected": false, "query": {"kind": "Vessel", "name": "Velrane Coastal"}}
+{"group": "FICT-061", "candidate": "FICT-061", "family": "Vessel former names and IMO", "split": "development", "expected": false, "query": {"kind": "Vessel", "name": "Velrane Light", "id_kind": "imo", "id_value": "77900220"}}
+{"group": "FICT-061", "candidate": "FICT-061", "family": "Vessel former names and IMO", "split": "development", "expected": false, "query": {"kind": "Vessel", "name": "Velrann Sound"}}
+{"group": "FICT-062", "candidate": "FICT-062", "family": "Lineage particles", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Corvay Ahmed Bin"}}
+{"group": "FICT-062", "candidate": "FICT-062", "family": "Lineage particles", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Ahmed Bin Corvay"}}
+{"group": "FICT-062", "candidate": "FICT-062", "family": "Lineage particles", "split": "test", "expected": true, "query": {"kind": "Person", "name": "A. Ibn Corvay"}}
+{"group": "FICT-062", "candidate": "FICT-062", "family": "Lineage particles", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Ahmed Ould Corvay"}}
+{"group": "FICT-062", "candidate": "FICT-062", "family": "Lineage particles", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Nasser Ibn Corvay"}}
+{"group": "FICT-062", "candidate": "FICT-062", "family": "Lineage particles", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Ahmed Ibn Corvayri"}}
+{"group": "FICT-063", "candidate": "FICT-063", "family": "Arabic script and transliteration", "split": "test", "expected": true, "query": {"kind": "Person", "name": "موسى ولد الرحيم"}}
+{"group": "FICT-063", "candidate": "FICT-063", "family": "Arabic script and transliteration", "split": "test", "expected": true, "query": {"kind": "Person", "name": "M. Ould El Rahim"}}
+{"group": "FICT-063", "candidate": "FICT-063", "family": "Arabic script and transliteration", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Rahim Al Ould Moussa"}}
+{"group": "FICT-063", "candidate": "FICT-063", "family": "Arabic script and transliteration", "split": "test", "expected": false, "query": {"kind": "Person", "name": "موسى بن الرحيم"}}
+{"group": "FICT-063", "candidate": "FICT-063", "family": "Arabic script and transliteration", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Moussa Ould Al Rahim", "dob": "1951"}}
+{"group": "FICT-063", "candidate": "FICT-063", "family": "Arabic script and transliteration", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Moussa Ould Al Rahim Faridi"}}
+{"group": "FICT-064", "candidate": "FICT-064", "family": "Common Mohamed surnames", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Sidibé Mohammad Corvay"}}
+{"group": "FICT-064", "candidate": "FICT-064", "family": "Common Mohamed surnames", "split": "test", "expected": true, "query": {"kind": "Person", "name": "M. Corvay Sidibé"}}
+{"group": "FICT-064", "candidate": "FICT-064", "family": "Common Mohamed surnames", "split": "test", "expected": true, "query": {"kind": "Person", "name": "Mohamed Sidibé", "dob": "1973"}}
+{"group": "FICT-064", "candidate": "FICT-064", "family": "Common Mohamed surnames", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Mohamed Sidibé"}}
+{"group": "FICT-064", "candidate": "FICT-064", "family": "Common Mohamed surnames", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Mohamed Corvlo Sidibé"}}
+{"group": "FICT-064", "candidate": "FICT-064", "family": "Common Mohamed surnames", "split": "test", "expected": false, "query": {"kind": "Person", "name": "Mohamed Corvay Sidibé", "dob": "1951"}}
+{"group": "FICT-065", "candidate": "FICT-065", "family": "English legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Corvay Freight"}}
+{"group": "FICT-065", "candidate": "FICT-065", "family": "English legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Corvay Freight Ltd"}}
+{"group": "FICT-065", "candidate": "FICT-065", "family": "English legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "C Freight", "id_kind": "registration", "id_value": "FICT-Freight-3"}}
+{"group": "FICT-065", "candidate": "FICT-065", "family": "English legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Corvay Logistics Limited"}}
+{"group": "FICT-065", "candidate": "FICT-065", "family": "English legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Corvay Freight Limited", "id_kind": "registration", "id_value": "FICT-Freight-39"}}
+{"group": "FICT-065", "candidate": "FICT-065", "family": "English legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Corvay Nord Freight"}}
+{"group": "FICT-066", "candidate": "FICT-066", "family": "French legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Corvay Négoce"}}
+{"group": "FICT-066", "candidate": "FICT-066", "family": "French legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "Corvay Négoce S.A.R.L."}}
+{"group": "FICT-066", "candidate": "FICT-066", "family": "French legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "C Négoce", "id_kind": "registration", "id_value": "FICT-Négoce-3"}}
+{"group": "FICT-066", "candidate": "FICT-066", "family": "French legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Corvay Nautique SARL"}}
+{"group": "FICT-066", "candidate": "FICT-066", "family": "French legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Corvay Négoce SARL", "id_kind": "registration", "id_value": "FICT-Négoce-39"}}
+{"group": "FICT-066", "candidate": "FICT-066", "family": "French legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "Corvay Nord Négoce"}}
+{"group": "FICT-067", "candidate": "FICT-067", "family": "Arabic legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "كورفاي للنقل"}}
+{"group": "FICT-067", "candidate": "FICT-067", "family": "Arabic legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "كورفاي للنقل ذات مسؤولية محدودة"}}
+{"group": "FICT-067", "candidate": "FICT-067", "family": "Arabic legal suffixes", "split": "test", "expected": true, "query": {"kind": "Organization", "name": "ك للنقل", "id_kind": "registration", "id_value": "FICT-للنقل-3"}}
+{"group": "FICT-067", "candidate": "FICT-067", "family": "Arabic legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "كورفاي للتعدين ذ.م.م"}}
+{"group": "FICT-067", "candidate": "FICT-067", "family": "Arabic legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "كورفاي للنقل ذ.م.م", "id_kind": "registration", "id_value": "FICT-للنقل-39"}}
+{"group": "FICT-067", "candidate": "FICT-067", "family": "Arabic legal suffixes", "split": "test", "expected": false, "query": {"kind": "Organization", "name": "كورفاي Nord للنقل"}}
+{"group": "FICT-068", "candidate": "FICT-068", "family": "Vessel former names and IMO", "split": "test", "expected": true, "query": {"kind": "Vessel", "name": "Corvay Light"}}
+{"group": "FICT-068", "candidate": "FICT-068", "family": "Vessel former names and IMO", "split": "test", "expected": true, "query": {"kind": "Vessel", "name": "Voyage Corvay", "id_kind": "imo", "id_value": "77900312"}}
+{"group": "FICT-068", "candidate": "FICT-068", "family": "Vessel former names and IMO", "split": "test", "expected": true, "query": {"kind": "Vessel", "name": "Corvay Sond"}}
+{"group": "FICT-068", "candidate": "FICT-068", "family": "Vessel former names and IMO", "split": "test", "expected": false, "query": {"kind": "Vessel", "name": "Corvay Coastal"}}
+{"group": "FICT-068", "candidate": "FICT-068", "family": "Vessel former names and IMO", "split": "test", "expected": false, "query": {"kind": "Vessel", "name": "Corvay Light", "id_kind": "imo", "id_value": "77900322"}}
+{"group": "FICT-068", "candidate": "FICT-068", "family": "Vessel former names and IMO", "split": "test", "expected": false, "query": {"kind": "Vessel", "name": "Corvan Sound"}}

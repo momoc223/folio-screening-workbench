@@ -9,6 +9,7 @@ from xml.etree.ElementTree import ParseError
 
 from defusedxml.common import DefusedXmlException
 from openpyxl import Workbook, load_workbook
+from openpyxl.cell import WriteOnlyCell
 from openpyxl.utils.exceptions import InvalidFileException
 
 MAX_BYTES = 12 * 1024 * 1024
@@ -81,9 +82,9 @@ def safe_text(value):
     if not isinstance(value,str):
         return value
     # Check the compatibility-normalized prefix only; preserve the original text.
-    normalized=unicodedata.normalize("NFKC",value).lstrip("\ufeff \t\r\n\v\f")
+    normalized=unicodedata.normalize("NFKC",value).lstrip("\ufeff \t\r\n\v\f'")
     if normalized[:1] in {"=","+","-","@"} or value.startswith(("\t","\r","\n")):
-        return "'"+value
+        return "[text] "+value
     return value
 
 
@@ -98,7 +99,13 @@ def spreadsheet(fmt, rows):
     book=Workbook(write_only=True)
     sheet=book.create_sheet("Screening")
     for row in rows:
-        sheet.append([safe_text(v) for v in row])
+        cells=[]
+        for value in row:
+            cell=WriteOnlyCell(sheet,value=value)
+            if isinstance(value,str):
+                cell.data_type="s"
+            cells.append(cell)
+        sheet.append(cells)
     out=io.BytesIO()
     book.save(out)
     return out.getvalue()

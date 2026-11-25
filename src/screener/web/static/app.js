@@ -58,6 +58,7 @@ if (progress) {
       if (response.ok) {
         const state = await response.json();
         progress.value = state.done;
+        document.querySelector("#job-state").textContent = state.status[0].toUpperCase() + state.status.slice(1);
         document.querySelector("#processed").textContent = state.done;
         if (state.status === "completed" || state.status === "failed") {
           location.reload();

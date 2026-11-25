@@ -44,6 +44,10 @@ class Store:
                     effective TEXT NOT NULL, created TEXT NOT NULL,
                     author TEXT NOT NULL, reason TEXT NOT NULL, thresholds TEXT NOT NULL,
                     PRIMARY KEY(appetite,revision), UNIQUE(appetite,effective));
+                CREATE TRIGGER IF NOT EXISTS policy_no_replacement BEFORE INSERT ON policies
+                    WHEN EXISTS (SELECT 1 FROM policies WHERE appetite=NEW.appetite
+                       AND (revision=NEW.revision OR effective=NEW.effective))
+                    BEGIN SELECT RAISE(ABORT,'Duplicate policy version or effective time'); END;
                 CREATE TRIGGER IF NOT EXISTS policy_no_update BEFORE UPDATE ON policies
                     BEGIN SELECT RAISE(ABORT,'Immutable policy'); END;
                 CREATE TRIGGER IF NOT EXISTS policy_no_delete BEFORE DELETE ON policies
@@ -67,7 +71,9 @@ class Store:
             for appetite,delta in (("strict",-6),("standard",0),("relaxed",6)):
                 thresholds = {k:v+delta for k,v in THRESHOLDS.items()}
                 epoch = "1970-01-01T00:00:00.000000+00:00"
-                db.execute("INSERT OR IGNORE INTO policies VALUES (?,?,?,?,?,?,?)",
+                if db.execute("SELECT 1 FROM policies WHERE appetite=? LIMIT 1",(appetite,)).fetchone():
+                    continue
+                db.execute("INSERT INTO policies VALUES (?,?,?,?,?,?,?)",
                            (appetite,1,epoch,epoch,"Folio","Initial portfolio policy",json.dumps(thresholds)))
 
 

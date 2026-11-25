@@ -47,7 +47,18 @@ def routes(store,provider,page):
 
     @router.post("/batches")
     async def upload(request:Request):
-        async with request.form(max_files=1,max_fields=1) as form:
+        # Bound multipart transport before parsing or spooling. This also covers
+        # requests with no Content-Length. The file's own limit is checked below.
+        limit=MAX_BYTES+64*1024
+        body=bytearray()
+        async for chunk in request.stream():
+            if len(body)+len(chunk)>limit:
+                return upload_page(request,"Choose a file up to 12 MiB.")
+            body.extend(chunk)
+        async def receive():
+            return {"type":"http.request","body":bytes(body),"more_body":False}
+        bounded=Request(request.scope,receive)
+        async with bounded.form(max_files=1,max_fields=1) as form:
             file=form.get("file")
             if not getattr(file,"filename",None):
                 return upload_page(request,"Choose a CSV or XLSX file.")
@@ -95,7 +106,7 @@ def routes(store,provider,page):
             known(db,job)
         async with request.form() as form:
             try:
-                await run_in_threadpool(enqueue,store,provider,job,form.get("appetite","standard"))
+                await run_in_threadpool(enqueue,store,provider,job,form.get("appetite","standard"),form.get("preview",""))
             except ValueError as exc:
                 raise HTTPException(422,str(exc)) from exc
         return RedirectResponse(f"/batches/{job}",303)

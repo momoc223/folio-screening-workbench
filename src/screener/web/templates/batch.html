@@ -10,9 +10,9 @@
 <table><thead><tr><th>File row</th><th>Problem</th></tr></thead><tbody>{% for row in invalid %}<tr><td>{{ row.n }}</td><td>{{ row.error }}</td></tr>{% endfor %}</tbody></table>
 {% if p>1 %}<a href="?p={{ p-1 }}">Previous errors</a>{% endif %} {% if more_invalid %}<a href="?p={{ p+1 }}">Next errors</a>{% endif %}
 {% endif %}
-{% if count.valid %}<form method="post" action="/batches/{{ item.id }}/start" class="measure section-start">{% include "appetite.html" %}<button class="primary">Screen {{ count.valid }} valid rows</button></form>{% endif %}
+{% if count.valid %}<form method="post" action="/batches/{{ item.id }}/start" class="measure section-start"><input type="hidden" name="preview" value="{{ item.mapping }}">{% include "appetite.html" %}<button class="primary">Screen {{ count.valid }} valid rows</button></form>{% endif %}
 {% else %}
-<p id="batch-status">{{ item.status|capitalize }} · <span id="processed">{{ count.done }}</span> of {{ count.valid }} valid rows screened · {{ count.invalid }} invalid rows skipped</p>
+<p id="batch-status"><span id="job-state">{{ item.status|capitalize }}</span> · <span id="processed">{{ count.done }}</span> of {{ count.valid }} valid rows screened · {{ count.invalid }} invalid rows skipped</p>
 {% if policy %}<p class="context">Policy {{ policy.version }} · Individual {{ policy.thresholds.Person }} · Organisation {{ policy.thresholds.Organization }} · Vessel {{ policy.thresholds.Vessel }}</p>{% endif %}
 {% if item.status in ['queued','running'] %}
 <label for="batch-progress">Screening progress</label>

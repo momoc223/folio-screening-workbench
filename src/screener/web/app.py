@@ -49,6 +49,9 @@ def create_app(p=None):
 
     @app.middleware("http")
     async def protect(request, call_next):
+        origin=request.headers.get("origin")
+        if request.method=="POST" and origin and origin!=str(request.base_url).rstrip("/"):
+            return JSONResponse({"detail":"Submit the form from this workbench."},status_code=403)
         response = await call_next(request)
         response.headers.update(
             {

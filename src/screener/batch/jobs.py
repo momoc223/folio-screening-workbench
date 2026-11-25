@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import shutil
+import sqlite3
 from threading import Event, Thread
 from uuid import uuid4
 
@@ -63,7 +64,7 @@ def map_rows(store,job,mapping):
         db.execute("UPDATE jobs SET status='preview',mapping=? WHERE id=?",(json.dumps(mapping),job))
 
 
-def enqueue(store,provider,job,appetite):
+def enqueue(store,provider,job,appetite,expected_mapping=None):
     # Pin the source before allowing the worker to see this job. A hard link is
     # cheap and survives generation cleanup; copying also supports other filesystems.
     with provider.lock, store.connect(write=True) as db:
@@ -73,6 +74,8 @@ def enqueue(store,provider,job,appetite):
         if item["status"]!="preview" or not db.execute(
                 "SELECT 1 FROM rows WHERE job=? AND query IS NOT NULL LIMIT 1",(job,)).fetchone():
             raise ValueError("Preview at least one valid row before starting.")
+        if expected_mapping is not None and expected_mapping != item["mapping"]:
+            raise ValueError("The mapping has changed. Review the latest preview before starting.")
         policy=active_policy(db,appetite)
         source=provider.directory/provider.path.read_text().strip()
         directory=store.directory/"batch-indexes"
@@ -91,12 +94,10 @@ def enqueue(store,provider,job,appetite):
 
 class PinnedProvider(LocalProvider):
     def __init__(self,directory,generation):
-        import sqlite3
         self.uri=(directory/"batch-indexes"/generation).resolve().as_uri()+"?mode=ro&immutable=1"
-        self.driver=sqlite3
 
     def connect(self):
-        return self.driver.connect(self.uri,uri=True)
+        return sqlite3.connect(self.uri,uri=True)
 
 
 def process_chunk(store,limit=32,observe=None):

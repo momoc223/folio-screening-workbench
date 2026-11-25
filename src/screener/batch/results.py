@@ -1,7 +1,5 @@
 import json
-from urllib.parse import urlencode
 
-from screener.storage import APPETITES
 
 BANDS={"90-100":(90,101),"75-89":(75,90),"0-74":(0,75)}
 PAGE_SIZE=50

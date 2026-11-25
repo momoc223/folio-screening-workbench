@@ -1,0 +1,56 @@
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Mohamed Ould El Nouri"}}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Muhammed Wuld Al-Nouri"}}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "النوري ولد محمد"}}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "محمد ولد النوري"}}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Nouri Muhammad Al Ould"}}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Mohamad Ould El Nouri"}}
+{"candidate": "DEMO-P01", "expected": true, "query": {"kind": "Person", "name": "Mohamed Ould Ennouri"}}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Mohamed"}}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Muhammad Ould Al Nouri", "dob": "2001"}}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Mohamed Ould Bareni"}}
+{"candidate": "DEMO-P01", "expected": false, "query": {"kind": "Person", "name": "Nadir Bin Korda"}}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Moussa Ag Tisrane"}}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Tisrane Ag Moussa"}}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "موسى أغ تسران"}}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Musa Ag Tisrane"}}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "Moussa Ag Tisrane", "dob": "1968-02-02"}}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Moussa Ould Tisrane"}}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Moussa Ag Darwani"}}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Moussa"}}
+{"candidate": "DEMO-P02", "expected": false, "query": {"kind": "Person", "name": "Ag Tisrane"}}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Youssef ben Darwani"}}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Darwani Yusuf ibn"}}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "يوسف بن دارواني"}}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Yusuf bin Darwany"}}
+{"candidate": "DEMO-P03", "expected": false, "query": {"kind": "Person", "name": "Yusuf"}}
+{"candidate": "DEMO-P03", "expected": false, "query": {"kind": "Person", "name": "Youssef ben Kavari"}}
+{"candidate": "DEMO-P03", "expected": false, "query": {"kind": "Person", "name": "Yusuf bin Darwani", "dob": "2003-12"}}
+{"candidate": "DEMO-P04", "expected": true, "query": {"kind": "Person", "name": "Abdul Rahim Sefrani"}}
+{"candidate": "DEMO-P04", "expected": true, "query": {"kind": "Person", "name": "Sefrani Abd al Rahim"}}
+{"candidate": "DEMO-P04", "expected": true, "query": {"kind": "Person", "name": "Abd el Rahim Sefrani"}}
+{"candidate": "DEMO-P04", "expected": false, "query": {"kind": "Person", "name": "Abdul"}}
+{"candidate": "DEMO-P04", "expected": false, "query": {"kind": "Person", "name": "A. R. Kamari"}}
+{"candidate": "DEMO-P04", "expected": false, "query": {"kind": "Person", "name": "Abdul Rahim Sefrani", "dob": "1999"}}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "Aissata Djelore"}}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "Djeloré Aïssata"}}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "Aisata Djelore", "country": "Mali"}}
+{"candidate": "DEMO-P05", "expected": false, "query": {"kind": "Person", "name": "Aissata Djelani"}}
+{"candidate": "DEMO-P05", "expected": false, "query": {"kind": "Person", "name": "Aissata"}}
+{"candidate": "DEMO-P05", "expected": false, "query": {"kind": "Person", "name": "Dr Aïcha Belen"}}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "Sable Quay Logistics Ltd"}}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "Sable Quay Freight"}}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "Sable Quay Logistics S.A.R.L."}}
+{"candidate": "DEMO-O01", "expected": false, "query": {"kind": "Organization", "name": "Sable Field Trading"}}
+{"candidate": "DEMO-O01", "expected": false, "query": {"kind": "Organization", "name": "Quay Logistics"}}
+{"candidate": "DEMO-O01", "expected": false, "query": {"kind": "Organization", "name": "Sable Quartz Logistics"}}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Northglass Dawn"}}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Cobalt Meridian"}}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Renamed demo vessel", "id_kind": "imo", "id_value": "9876543"}}
+{"candidate": "DEMO-V01", "expected": false, "query": {"kind": "Vessel", "name": "Meridian Coastal"}}
+{"candidate": "DEMO-V01", "expected": false, "query": {"kind": "Vessel", "name": "Northglass Coast"}}
+{"candidate": "DEMO-V01", "expected": false, "query": {"kind": "Vessel", "name": "Northglass Dawn", "id_kind": "imo", "id_value": "9321483"}}
+{"candidate": "DEMO-P02", "expected": true, "query": {"kind": "Person", "name": "M. Ag Tisrane", "country": "ml"}}
+{"candidate": "DEMO-P05", "expected": true, "query": {"kind": "Person", "name": "A Djelore", "dob": "1979"}}
+{"candidate": "DEMO-O01", "expected": true, "query": {"kind": "Organization", "name": "S Q Logistics"}}
+{"candidate": "DEMO-P03", "expected": true, "query": {"kind": "Person", "name": "Youssef Darwani"}}
+{"candidate": "DEMO-V01", "expected": true, "query": {"kind": "Vessel", "name": "Cobal Meridan"}}

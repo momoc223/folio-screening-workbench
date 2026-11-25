@@ -1,0 +1,67 @@
+[
+  {
+    "state": "Search, desktop light",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Arabic result, desktop light",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Expanded evidence, desktop light",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Two validation errors, desktop light",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Corrected search with multiple referrals",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Zero referrals, desktop light",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Coverage, desktop light",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Coverage, desktop dark",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Coverage, 320px dark",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Vessel form, 320px dark",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "IMO result, 320px dark",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Expanded evidence, 320px dark",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Required name error, 320px dark",
+    "violations": [],
+    "incomplete": []
+  }
+]

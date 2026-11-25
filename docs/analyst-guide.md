@@ -1,18 +1,16 @@
 # Analyst guide
 
-1. Read the green **Active dataset** panel. **Fictional demo data** identifies the training register. For live data, open **Data coverage** to see the release date, import time and excluded types.
-2. Choose Individual, Organisation or Vessel. Enter the subject's name in its original spelling where available. Supply a full or partial DOB for a person. The country field accepts ISO codes or supported country names.
-3. Under **Additional identifiers**, select the relevant type and enter its number. Supply the issuing country when known. A vessel IMO has seven digits and a check digit. For a person, the country field is nationality; passport issuer is a separate field.
-4. Select **Run screening**. Results are ordered by identity score. Expand **Match explanation** to inspect the winning name or alias, the two comparison forms, the name rule, secondary adjustments and source evidence.
-5. Interpret zero referrals in light of the index date, selected type and threshold. A truncation message means a retrieval lane reached its limit. Recheck the spelling, alias or typed identifier. Phase 1 has no disposition or approval workflow.
-6. Select **Clear** to open a fresh form. Theme toggles the display and stores only the theme preference in your browser.
+1. On **Screen a name**, check **Current dataset** and its date. **Fictional training records** identifies the demo. Open **Data coverage** for the collection, exclusions, import time and checksum.
+2. Choose an entity type, enter a name and press Enter or select **Screen name**. Arabic and Latin input are supported. Selecting a named demo example runs that search immediately.
+3. To corroborate an identity, enter the available details before submitting. For individuals, use a full or partial birth date, nationality, passport or recorded gender. For organisations, use jurisdiction and registration number. For vessels, use flag state and the seven-digit IMO number. Entering a passport or registration number reveals its optional issuing country.
+4. Read the listed name, score, decision status and list type on the results page. **Show match explanation** opens the alias, scoring rules, corroboration and original listing information. **Awaiting review** identifies a referral. Case decisions enter the workflow in Phase 3.
+5. When there are zero referrals, check the dataset, spelling and identifiers. If the candidate limit was reached, read the notice. **Edit search details** restores the submitted fields. **Screen another name** opens an empty form.
+6. If validation fails, the error summary lists the corrections. Select an error to focus its field, enter the corrected value and resubmit. **Dark mode** toggles the appearance. Only the theme preference is saved in browser storage.
 
 ## Three training exercises
 
 | Search | Evidence to inspect |
 |---|---|
-| Individual · محمد ولد النوري · nationality MR | Controlled Arabic transliteration and nationality corroboration. |
-| Organisation · Sable Quay Logistics LLC | Corporate comparison form and the listed SARL name. |
-| Vessel · Any invented name · IMO 9876543 | Independent identifier retrieval. The result explains how a strong identifier can outweigh a weak name score. |
-
-Use Tab and Shift+Tab to move between controls, arrow keys within the entity selector and Enter or Space on disclosure controls. The result count, threshold and review label are textual. The interface supports narrow screens and light/dark colour schemes.
+| Individual · محمد ولد النوري | Controlled transliteration to the listed name. |
+| Organisation · Sable Quay Logistics LLC | Corporate name comparison against a listed SARL. |
+| Vessel · Any invented name · IMO 9876543 | Independent identifier retrieval and the IMO adjustment. |

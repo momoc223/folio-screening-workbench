@@ -51,4 +51,4 @@ python -m playwright install chromium
 python scripts/capture_demo.py
 ```
 
-If Chromium is already installed, set `CHROMIUM_PATH` to its executable. The script captures the desk, the expanded explanation and a short GIF from the running web application. It also checks dark mode, a vessel search on a 390-pixel viewport, overflow and browser JavaScript errors. It requires the synthetic dataset before writing media.
+If Chromium is already installed, set `CHROMIUM_PATH` to its executable. The media script requires fictional data and captures the current interface. See [the v0.1.1 UI review](ui-review.md) for the separate browser and accessibility checks.

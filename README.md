@@ -2,7 +2,7 @@
 
 A local-first sanctions screening desk for individuals, organisations and vessels. Search in Arabic or Latin script, review the winning alias, inspect corroborating identifiers and trace a result to the exact dataset release and scoring policy. Phase 1 runs on one machine. The demo contains twelve fictional records.
 
-![Screening desk with individual, organisation and vessel search, dataset date and example searches](docs/media/screening-desk.png)
+![Screen a name form with optional identity details and fictional demo searches](docs/media/screening-desk.png)
 
 ## What this is / What it is not
 
@@ -20,7 +20,9 @@ python demo.py
 
 On Windows, `py -3 demo.py` also works. On macOS/Linux, use `python3 demo.py` if needed. Open **http://127.0.0.1:8000**. The launcher creates a project-local virtual environment and installs dependencies on first use, which requires internet access. Subsequent launches use the installed dependencies. Only the first launch with an empty data directory seeds the fictional index. Press Ctrl+C to stop.
 
-**Try the 30-second demonstration.** Select **Mohamed Ould El Nouri**, change the last word to `Neri` to simulate a spelling discrepancy, add `MR` as nationality, run screening, and expand **Match explanation**. Try `محمد ولد النوري` to repeat the search in Arabic. For a vessel, select **Northglass Dawn** and inspect the former-name match to **Cobalt Meridian**. The Data coverage page identifies the active collection, source timestamp, checksum and excluded records.
+**Try a search.** Enter `محمد ولد النوري` and press Enter. The results page shows the listed name, score, decision status and list type. Select **Show match explanation** for the comparison and source evidence. On the search page, **Northglass Dawn** in the demo list runs a former-name vessel search in one action.
+
+**Review this revision.** [Before and after screenshots, task walkthrough and accessibility results](docs/ui-review.md).
 
 ![Short animation showing a sample search, evidence and source coverage](docs/media/screening-demo.gif)
 
@@ -39,7 +41,7 @@ After first launch, activate the environment in another terminal opened in the s
 
 `SCREENING_COLLECTION` sets the refresh/watch default to `sanctions` or `default`. Passing a command-line collection overrides it. Changing the variable alone does not change the active index. `SCREENING_HOME` sets the index directory and defaults to `.screening` in the current working directory. Point it at a new empty directory to start a separate fictional demo. A scheduled worker and web process must share the same directory. Downloads contain only a public dataset request. Analyst queries and uploaded identifiers stay on the machine.
 
-**Licensing.** OpenSanctions bulk data is free for non-commercial use. Commercial use requires a licence from OpenSanctions. The repository includes independently fabricated fixtures and no real provider records. [Bulk data documentation](https://www.opensanctions.org/docs/bulk/) · [Licensing](https://www.opensanctions.org/docs/commercial/exemption/)
+For release formats and source documentation, see the [OpenSanctions bulk data guide](https://www.opensanctions.org/docs/bulk/).
 
 ## Matching and data flow
 
@@ -95,7 +97,7 @@ Example request body:
 
 ## Design decisions and release scope
 
-FastAPI and server-rendered Jinja keep the local application small. Basic search and evidence expansion work without JavaScript. Lightweight JavaScript supports theme selection, sample searches and contextual form fields. SQLite FTS5 provides local retrieval without a separate database service. Generic legal entities appear in both person and organisation screening with their original source type.
+FastAPI and server-rendered Jinja keep the local application small. Basic search and evidence expansion work without JavaScript. Lightweight JavaScript supports theme selection, contextual form fields and validation focus. SQLite FTS5 provides local retrieval without a separate database service. Generic legal entities appear in both person and organisation screening with their original source type.
 
 Phase 1 is a **loopback-only, single-user portfolio demonstration**. Its index is ordinary SQLite. The application does not persist search histories or decisions. Role-based access, append-only audit, case management and corporate deployment controls are later deliverables. Treat the index directory, including previous generations, as local data subject to the operator's controls.
 

@@ -1,0 +1,57 @@
+import json
+from urllib.parse import urlencode
+
+from screener.storage import APPETITES
+
+BANDS={"90-100":(90,101),"75-89":(75,90),"0-74":(0,75)}
+PAGE_SIZE=50
+
+
+def counts(db,job):
+    r=db.execute("""SELECT count(*) AS total,count(query) AS valid,count(error) AS invalid,
+                       count(result) AS done FROM rows WHERE job=?""",(job,)).fetchone()
+    return dict(r)
+
+
+def filters(params):
+    values={k:params.get(k,"") for k in ("band","kind","topic","decision")}
+    if (values["band"] not in ("",*BANDS) or values["kind"] not in ("","Person","Organization","Vessel")
+            or values["decision"] not in ("","yes","no") or len(values["topic"])>150):
+        raise ValueError("Choose a supported results filter.")
+    return values
+
+
+def result_rows(db,job,options,page=None):
+    terms=["o.job=?"]
+    args=[job]
+    if options["band"]:
+        low,high=BANDS[options["band"]]
+        terms.append("score>=? AND score<?")
+        args.extend((low,high))
+    if options["kind"]:
+        terms.append("o.kind=?")
+        args.append(options["kind"])
+    if options["topic"]:
+        terms.append("EXISTS(SELECT 1 FROM json_each(o.topics) WHERE value=?)")
+        args.append(options["topic"])
+    if options["decision"]:
+        terms.append("referred=?")
+        args.append(int(options["decision"]=="yes"))
+    where=" AND ".join(terms)
+    statement=f"SELECT o.* FROM outcomes o WHERE {where} ORDER BY n,pos"
+    if page is not None:
+        statement+=" LIMIT ? OFFSET ?"
+        args.extend((PAGE_SIZE+1,(page-1)*PAGE_SIZE))
+    for row in db.execute(statement,args):
+        yield {**dict(row),"topics":json.loads(row["topics"])}
+
+
+def export_rows(db,item,options):
+    policy=json.loads(item["policy"])
+    snap=json.loads(item["snapshot"])
+    yield ("source_row","entity_type","submitted_name","listed_name","provider_record_id","score",
+           "referred","topics","policy_version","threshold","provider","data_version","data_as_of")
+    for r in result_rows(db,item["id"],options):
+        yield (r["n"],r["kind"],r["name"],r["listed"],r["record_id"],r["score"],"Yes" if r["referred"] else "No",
+               ", ".join(r["topics"]),policy["version"],policy["thresholds"][r["kind"]],
+               snap["provider"],snap["version"],snap["source_date"])

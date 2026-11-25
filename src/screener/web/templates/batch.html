@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}{{ 'Preview batch' if item.status=='preview' else 'Batch results' }}{% endblock %}{% block body %}
+<h1>{{ 'Preview batch' if item.status=='preview' else 'Batch results' }}</h1>
+<p class="lead">{{ item.filename }}</p>
+{% if item.status=='preview' %}
+<p>{{ count.total }} input rows · {{ count.valid }} valid · {{ count.invalid }} invalid</p>
+<p><a href="/batches/{{ item.id }}/mapping">Change column mapping</a> · <a href="/batches">Upload a corrected file</a></p>
+{% if examples %}<h2>Valid rows</h2><p class="hint">First three valid rows after mapping.</p><table><thead><tr><th>File row</th><th>Name</th><th>Type</th><th>Country</th></tr></thead><tbody>
+{% for n,q in examples %}<tr><td>{{ n }}</td><td dir="auto">{{ q.name }}</td><td>{{ q.kind }}</td><td>{{ q.country or '—' }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if count.invalid %}<h2 class="section-start">Rows to correct</h2><p>These rows will be skipped. Correct and re-upload the file to screen them.</p>
+<table><thead><tr><th>File row</th><th>Problem</th></tr></thead><tbody>{% for row in invalid %}<tr><td>{{ row.n }}</td><td>{{ row.error }}</td></tr>{% endfor %}</tbody></table>
+{% if p>1 %}<a href="?p={{ p-1 }}">Previous errors</a>{% endif %} {% if more_invalid %}<a href="?p={{ p+1 }}">Next errors</a>{% endif %}
+{% endif %}
+{% if count.valid %}<form method="post" action="/batches/{{ item.id }}/start" class="measure section-start">{% include "appetite.html" %}<button class="primary">Screen {{ count.valid }} valid rows</button></form>{% endif %}
+{% else %}
+<p id="batch-status">{{ item.status|capitalize }} · <span id="processed">{{ count.done }}</span> of {{ count.valid }} valid rows screened · {{ count.invalid }} invalid rows skipped</p>
+{% if policy %}<p class="context">Policy {{ policy.version }} · Individual {{ policy.thresholds.Person }} · Organisation {{ policy.thresholds.Organization }} · Vessel {{ policy.thresholds.Vessel }}</p>{% endif %}
+{% if item.status in ['queued','running'] %}
+<label for="batch-progress">Screening progress</label>
+<progress id="batch-progress" value="{{ count.done }}" max="{{ count.valid }}" data-job="{{ item.id }}"></progress>
+<p><a href="/batches/{{ item.id }}">Refresh progress</a></p>
+{% elif item.status=='failed' %}<p role="alert">{{ item.message }}</p><form method="post" action="/batches/{{ item.id }}/retry"><button class="primary">Resume pending rows</button></form>
+{% else %}
+<form method="get" class="filters">
+  <div><label for="band">Score band</label><select name="band" id="band"><option value="">All scores</option>{% for b in bands %}<option {% if options.band==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></div>
+  <div><label for="kind">Entity type</label><select name="kind" id="kind"><option value="">All types</option>{% for k in ['Person','Organization','Vessel'] %}<option {% if options.kind==k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></div>
+  <div><label for="topic">Topic</label><select name="topic" id="topic"><option value="">All topics</option>{% for t in topics %}<option {% if options.topic==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+  <div><label for="decision">Referral</label><select name="decision" id="decision"><option value="">All outcomes</option><option value="yes" {% if options.decision=='yes' %}selected{% endif %}>Referred</option><option value="no" {% if options.decision=='no' %}selected{% endif %}>Not referred</option></select></div>
+  <button class="primary">Apply filters</button>
+</form>
+<p><a href="/batches/{{ item.id }}/export/csv?{{ querystring }}">Export filtered CSV</a> · <a href="/batches/{{ item.id }}/export/xlsx?{{ querystring }}">Export filtered Excel</a></p>
+<p class="hint">One result per referral. For a row without referrals, the score is its highest candidate score. A dash means no candidate was retrieved.</p>
+{% if rows %}<div class="table-scroll" tabindex="0" role="region" aria-label="Batch results"><table class="ledger"><thead><tr><th>Row</th><th>Submitted name</th><th>Listed name</th><th>Score</th><th>Referral</th><th>Topics</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/batches/{{ item.id }}/rows/{{ r.n }}" aria-label="Inspect row {{ r.n }}">{{ r.n }}</a></td><td dir="auto">{{ r.name }}</td><td>{{ r.listed or '—' }}</td><td>{{ r.score if r.score is not none else '—' }}</td><td>{{ 'Referred' if r.referred else 'Not referred' }}</td><td>{{ r.topics|join(', ') or '—' }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p>No results match these filters. <a href="/batches/{{ item.id }}">Clear filters</a></p>{% endif %}
+{% if p>1 %}<a href="?{{ querystring }}&amp;p={{ p-1 }}">Previous results</a>{% endif %} {% if more %}<a href="?{{ querystring }}&amp;p={{ p+1 }}">Next results</a>{% endif %}
+{% endif %}{% endif %}
+{% endblock %}

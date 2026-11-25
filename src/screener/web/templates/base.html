@@ -15,7 +15,9 @@
       <button type="button" id="theme" class="theme" hidden>Dark mode</button>
     </div></div>
     <nav class="wrap nav" aria-label="Main navigation">
-      <a href="/" {% if request.url.path != '/coverage' %}aria-current="{{ 'page' if request.url.path != '/search' else 'location' }}"{% endif %}>Screen a name</a>
+      <a href="/" {% if request.url.path in ['/', '/search','/search/edit'] %}aria-current="{{ 'page' if request.url.path != '/search' else 'location' }}"{% endif %}>Screen a name</a>
+      <a href="/batches" {% if request.url.path.startswith('/batches') %}aria-current="location"{% endif %}>Batch screening</a>
+      <a href="/policies" {% if request.url.path == '/policies' %}aria-current="page"{% endif %}>Threshold policies</a>
       <a href="/coverage" {% if request.url.path == '/coverage' %}aria-current="page"{% endif %}>Data coverage</a>
     </nav>
   </header>

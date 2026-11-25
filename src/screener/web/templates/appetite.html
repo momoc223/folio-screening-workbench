@@ -1,0 +1,7 @@
+<div class="field">
+  <label for="appetite">Referral policy</label>
+  <p class="hint" id="appetite-hint">Lower thresholds refer more potential matches.</p>
+  <select id="appetite" name="appetite" aria-describedby="appetite-hint">
+    {% for a in ['strict','standard','relaxed'] %}<option value="{{ a }}" {% if a == (values.get('appetite','standard') if values is defined else 'standard') %}selected{% endif %}>{{ a|capitalize }}</option>{% endfor %}
+  </select>
+</div>

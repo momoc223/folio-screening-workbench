@@ -49,3 +49,23 @@ if (form) {
   updateForm();
 }
 document.querySelector("#error-summary")?.focus();
+
+const progress = document.querySelector("#batch-progress");
+if (progress) {
+  async function updateProgress() {
+    try {
+      const response = await fetch("/api/v1/batches/" + progress.dataset.job);
+      if (response.ok) {
+        const state = await response.json();
+        progress.value = state.done;
+        document.querySelector("#processed").textContent = state.done;
+        if (state.status === "completed" || state.status === "failed") {
+          location.reload();
+          return;
+        }
+      }
+    } catch { /* A temporary disconnect can recover on the next poll. */ }
+    window.setTimeout(updateProgress, 1000);
+  }
+  updateProgress();
+}

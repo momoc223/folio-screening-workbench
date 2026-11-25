@@ -2,7 +2,11 @@ import sqlite3
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
+from typing import Literal
+from screener.storage import Store, active_policy, APPETITES
+from screener.batch.jobs import Worker
+from screener.web.batches import routes
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -21,14 +25,22 @@ templates = Jinja2Templates(directory=str(BASE / "templates"))
 def create_app(p=None):
     p = p or provider()
 
+    store=Store(p.directory)
+
     @asynccontextmanager
     async def lifespan(app):
         ensure_demo(p)
-        yield
+        store.initialize()
+        worker=Worker(store)
+        worker.thread.start()
+        try:
+            yield
+        finally:
+            worker.close()
 
     app = FastAPI(
         title="Folio Screening Workbench",
-        version="0.1.1",
+        version="0.2.0",
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,
@@ -60,9 +72,14 @@ def create_app(p=None):
     def dataset():
         return p.snapshot()
 
+    def run_search(query,appetite):
+        with store.connect() as db:
+            policy=active_policy(db,appetite)
+        return screen(p, query, policy)
+
     @app.post("/api/v1/search")
-    def api_search(query: Query):
-        return screen(p, query)
+    def api_search(query: Query, appetite: Literal["strict","standard","relaxed"]="standard"):
+        return run_search(query, appetite)
 
     def page(request, template, *, snapshot=None, status=200, **context):
         return templates.TemplateResponse(
@@ -85,7 +102,10 @@ def create_app(p=None):
         async with request.form(max_fields=10, max_files=0) as data:
             values = dict(data)
         try:
-            query = parse_form(values)
+            appetite=values.get("appetite","standard")
+            if appetite not in APPETITES:
+                raise HTTPException(422,"Choose a valid appetite")
+            query = parse_form({k:v for k,v in values.items() if k!="appetite"})
         except ValidationError as exc:
             return page(
                 request,
@@ -94,11 +114,11 @@ def create_app(p=None):
                 errors=field_errors(exc, values),
                 status=422,
             )
-        result = await run_in_threadpool(screen, p, query)
+        result = await run_in_threadpool(run_search, query, appetite)
         return page(
             request,
             "results.html",
-            values={field: values[field] for field in FIELDS if values.get(field)},
+            values={field: values[field] for field in (*FIELDS,"appetite") if values.get(field)},
             result=result,
             snapshot=result["snapshot"],
         )
@@ -106,9 +126,10 @@ def create_app(p=None):
     @app.post("/search/edit", include_in_schema=False)
     async def edit_search(request: Request):
         async with request.form(max_fields=10, max_files=0) as data:
-            values = {field: data[field] for field in FIELDS if data.get(field)}
+            values = {field: data[field] for field in (*FIELDS,"appetite") if data.get(field)}
         return page(request, "search.html", values=values, errors={})
 
+    app.include_router(routes(store,p,page))
     return app
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
-from .providers.local import LocalProvider, build
+from .providers.local import INDEX_VERSION, LocalProvider, build
 
 COLLECTIONS = ("sanctions", "default")
 FILES = {"json": "targets.nested.json", "csv": "targets.simple.csv"}
@@ -61,6 +61,7 @@ def refresh(p, collection, fmt="json"):
             raise ValueError("Unexpected artifact origin")
         snapshot = {
             "collection": collection,
+            "index_version": INDEX_VERSION,
             "version": meta["version"],
             "format": fmt,
             "source_date": meta["updated_at"],
@@ -71,9 +72,8 @@ def refresh(p, collection, fmt="json"):
         current = p.snapshot() if p.path.exists() else {}
         if all(current.get(k) == v for k, v in snapshot.items()):
             return current
-        digest = (
-            hashlib.sha1()
-        )  # Publisher's transfer checksum, not an identity/security token.
+        # The publisher supplies a SHA-1 transport checksum.
+        digest = hashlib.sha1()
         with tempfile.TemporaryDirectory(dir=p.directory) as tmp:
             path = Path(tmp) / FILES[fmt]
             with (

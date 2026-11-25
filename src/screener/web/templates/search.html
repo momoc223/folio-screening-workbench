@@ -90,11 +90,11 @@
               </dd>
             </div>
           </dl>
-          <a href="/coverage">View data coverage <span>↗</span></a>
+          <a href="/coverage">View data coverage <span>→</span></a>
         </section>
         {% if snap.demo %}<section class="card samples"><div class="eyebrow">Demo searches</div><h2>Try a sample</h2>
           {% for k,n,s in [('Person','Mohamed Ould El Nouri','Name variant'),('Organization','Sable Quay Logistics','Legal suffix'),('Vessel','Northglass Dawn','Former vessel name')] %}
-            <button type="button" class="sample" data-name="{{ n }}" data-kind="{{ k }}"><span class="sample-type">{{ s }}</span><strong>{{ n }}</strong><span class="arrow" aria-hidden="true">↗</span></button>{% endfor %}
+            <button type="button" class="sample" data-name="{{ n }}" data-kind="{{ k }}"><span class="sample-type">{{ s }}</span><strong>{{ n }}</strong><span class="arrow" aria-hidden="true">→</span></button>{% endfor %}
           </section>
         {% endif %}
       </aside>

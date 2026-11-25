@@ -109,3 +109,14 @@ def test_issuer_separation_and_weak_alias():
 def test_bad_input(fields):
     with pytest.raises(ValidationError):
         Query.model_validate({"name": "Example", **fields})
+
+
+def test_non_latin_identifiers_preserve_discriminating_letters():
+    from screener.matching.names import identifier_key
+
+    assert identifier_key("registration", "أ-١٢") != identifier_key(
+        "registration", "ب-١٢"
+    )
+    assert identifier_key("registration", "أ-١٢") == identifier_key(
+        "registration", "أ12"
+    )

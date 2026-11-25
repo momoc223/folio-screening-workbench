@@ -58,10 +58,16 @@
           <tbody>
           {% for k,v in hit.metrics.items() %}<tr><td>{{ k|replace('_', ' ')|title }}</td><td>{{ v }}</td><td>{{(100*hit.weights[k])|round|int}}%</td></tr>{% endfor %}</tbody></table>
           <p class="meta">Final score uses the name rule and secondary adjustments, bounded to 0–100. Engine {{ result.engine }}.</p>
-          <h4>Source evidence</h4>{% for item in r.listings %}<p class="source-row">{{ item.sources|join(", ") or 'Source unspecified' }}{% if item.programmes %} · {{ item.programmes|join(", ") }}{% endif %}{% if item.dates %} · {{ item.dates|join(", ") }}{% endif %}</p>{% endfor %}
+          <h4>Source evidence</h4>
+          <dl>
+            {% if r.dob %}<div><dt>Recorded birth dates</dt><dd>{{ r.dob|join(', ') }}</dd></div>{% endif %}
+            {% if r.countries %}<div><dt>{{ r.country_role|capitalize }}</dt><dd>{{ r.countries|join(', ')|upper }}</dd></div>{% endif %}
+            {% if r.genders %}<div><dt>Recorded gender</dt><dd>{{ r.genders|join(', ') }}</dd></div>{% endif %}
+            {% for id in r.identifiers %}<div><dt>{{ id.kind|upper }}</dt><dd>{{ id.value }} {{ id.issuer|upper }}</dd></div>{% endfor %}
+          </dl>{% for item in r.listings %}<p class="source-row">{{ item.sources|join(", ") or 'Source unspecified' }}{% if item.programmes %} · {{ item.programmes|join(", ") }}{% endif %}{% if item.dates %} · {{ item.dates|join(", ") }}{% endif %}</p>{% endfor %}
           {% if not snap.demo and r.url %}<a href="{{ r.url }}"
                                              rel="noreferrer"
-                                             target="_blank">Open source record ↗</a>{% endif %}
+                                             target="_blank">Open source record →</a>{% endif %}
         </details>
       </article>
     {% else %}<p>No retrieved record reached the referral threshold in this index.</p>{% endfor %}

@@ -34,7 +34,7 @@ VARIANTS = {
     **dict.fromkeys(
         [
             "mohammed",
-            "mohammed",
+            "muhamad",
             "muhammad",
             "mohamed",
             "mohamad",
@@ -108,5 +108,10 @@ def phonetics(name):
 
 
 def identifier_key(kind, value):
-    text = re.sub(r"[^A-Z0-9]", "", value.upper())
+    symbols = unicodedata.normalize("NFKC", value).upper()
+    text = "".join(
+        str(unicodedata.decimal(c)) if c.isdecimal() else c
+        for c in symbols
+        if c.isalnum()
+    )
     return text.removeprefix("IMO") if kind == "imo" else text

@@ -18,6 +18,7 @@ from screener.matching.names import form, identifier_key
 from .opensanctions import read_records
 
 LIMIT = 100
+INDEX_VERSION = 1
 
 
 def tokens(value):
@@ -53,6 +54,8 @@ def build(path, source, fmt, metadata):
                 if rec is None:
                     skipped[schema] += 1
                     continue
+                if metadata.get("demo"):
+                    rec.url = None
                 rid = db.execute(
                     "INSERT INTO record VALUES (?,?,?)",
                     (rec.id, rec.kind, rec.model_dump_json()),
@@ -94,6 +97,7 @@ def build(path, source, fmt, metadata):
             snapshot = dict(
                 metadata,
                 records=count,
+                index_version=INDEX_VERSION,
                 skipped=dict(skipped),
                 imported_at=datetime.now(UTC).isoformat(),
             )

@@ -14,9 +14,9 @@ from fastapi.templating import Jinja2Templates
 from pydantic import ValidationError
 
 from screener.datasets import configured_collection, ensure_demo, provider
-from screener.domain import Query
+from screener.domain import Query, query_from_fields
 from screener.matching.score import screen
-from screener.web.forms import FIELDS, field_errors, parse_form
+from screener.web.forms import FIELDS, field_errors
 
 BASE = Path(__file__).parent
 templates = Jinja2Templates(directory=str(BASE / "templates"))
@@ -50,10 +50,17 @@ def create_app(p=None):
     @app.middleware("http")
     async def protect(request, call_next):
         origin = request.headers.get("origin")
-        if (
-            request.method == "POST"
-            and origin
-            and origin != str(request.base_url).rstrip("/")
+        fetch_site = request.headers.get("sec-fetch-site")
+        # Browsers can send Origin: null on same-origin forms under no-referrer.
+        # Fetch Metadata distinguishes these forms from cross-site submissions.
+        local_form = origin == "null" and fetch_site == "same-origin"
+        if request.method == "POST" and (
+            fetch_site == "cross-site"
+            or (
+                origin
+                and origin != str(request.base_url).rstrip("/")
+                and not local_form
+            )
         ):
             return JSONResponse(
                 {"detail": "Submit the form from this workbench."}, status_code=403
@@ -116,7 +123,9 @@ def create_app(p=None):
             appetite = values.get("appetite", "standard")
             if appetite not in APPETITES:
                 raise HTTPException(422, "Choose a valid appetite")
-            query = parse_form({k: v for k, v in values.items() if k != "appetite"})
+            query = query_from_fields(
+                {k: v for k, v in values.items() if k != "appetite"}
+            )
         except ValidationError as exc:
             return page(
                 request,

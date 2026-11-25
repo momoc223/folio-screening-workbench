@@ -12,11 +12,10 @@ from filelock import FileLock, Timeout
 from pydantic import ValidationError
 
 from screener.batch.files import FIELDS
-from screener.domain import Query
+from screener.domain import Query, query_from_fields
 from screener.matching.score import screen
 from screener.providers.local import LocalProvider
 from screener.storage import active_policy, now
-from screener.web.forms import parse_form
 
 
 def draft(store, filename, headers, rows):
@@ -73,7 +72,7 @@ def map_rows(store, job, mapping):
                     }.get(value, values["kind"])
                 if "gender" in values:
                     values["gender"] = values["gender"].lower()
-                query = parse_form(values).model_dump_json()
+                query = query_from_fields(values).model_dump_json()
                 error = None
             except ValidationError as exc:
                 query = None

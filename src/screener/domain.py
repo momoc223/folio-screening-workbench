@@ -81,6 +81,21 @@ class Query(BaseModel):
         return self
 
 
+IDENTIFIERS = {"Person": "passport", "Organization": "registration", "Vessel": "imo"}
+
+
+def query_from_fields(values):
+    """Infer the typed identifier used by both spreadsheet and interactive forms."""
+    submitted = values.copy()
+    if submitted.get("id_value", "").strip():
+        submitted.setdefault(
+            "id_kind", IDENTIFIERS.get(submitted.get("kind", "Person"))
+        )
+    else:
+        submitted["id_kind"] = None
+    return Query.model_validate(submitted)
+
+
 class Identifier(BaseModel):
     kind: IdKind
     value: str

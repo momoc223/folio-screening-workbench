@@ -2,9 +2,7 @@
 
 from pydantic import ValidationError
 
-from screener.domain import Query
 
-IDENTIFIERS = {"Person": "passport", "Organization": "registration", "Vessel": "imo"}
 FIELDS = ("kind", "name", "dob", "country", "id_value", "issuer", "gender")
 
 MESSAGES = {
@@ -16,17 +14,6 @@ MESSAGES = {
     "gender": "Choose a gender from the list or leave it unspecified.",
     "id_value": "Enter an identifier containing letters or digits.",
 }
-
-
-def parse_form(values):
-    submitted = values.copy()
-    if submitted.get("id_value", "").strip():
-        submitted.setdefault(
-            "id_kind", IDENTIFIERS.get(submitted.get("kind", "Person"))
-        )
-    else:
-        submitted["id_kind"] = None
-    return Query.model_validate(submitted)
 
 
 def field_errors(exc: ValidationError, values):

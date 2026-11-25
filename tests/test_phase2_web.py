@@ -1,6 +1,5 @@
 import csv
 import io
-import json
 import time
 from html import unescape
 from re import search
@@ -78,6 +77,27 @@ def test_admin_writes_and_single_search_policy(provider, monkeypatch):
         assert (
             client.post(
                 "/policies", headers={"origin": "https://example.invalid"}, data=values
+            ).status_code
+            == 403
+        )
+
+
+def test_browser_form_with_referrer_suppression(provider):
+    with TestClient(create_app(provider)) as client:
+        route = "/search"
+        assert (
+            client.post(
+                route,
+                data={"name": "Sample"},
+                headers={"Origin": "null", "Sec-Fetch-Site": "same-origin"},
+            ).status_code
+            == 200
+        )
+        assert (
+            client.post(
+                route,
+                data={"name": "Sample"},
+                headers={"Origin": "null", "Sec-Fetch-Site": "cross-site"},
             ).status_code
             == 403
         )

@@ -1,0 +1,103 @@
+# Folio Screening Workbench
+
+A local-first sanctions screening desk for individuals, organisations and vessels. Search in Arabic or Latin script, review the winning alias, inspect corroborating identifiers and trace a result to the exact dataset release and scoring policy. Phase 1 runs on one machine. The public demo contains twelve fictional records.
+
+![Screening desk with individual, organisation and vessel search, dataset date and example searches](docs/media/screening-desk.png)
+
+## Run the demo
+
+Install Python 3.11+ with pip, venv and SQLite FTS5. Git is optional when using the release ZIP. From the extracted repository directory run:
+
+```shell
+python demo.py
+```
+
+On Windows, `py -3 demo.py` also works. On macOS/Linux, use `python3 demo.py` if needed. Open **http://127.0.0.1:8000**. The launcher creates a project-local virtual environment and installs dependencies on first use, which requires internet access. Subsequent launches use the installed dependencies. Only the first launch with an empty data directory seeds the fictional index. Press Ctrl+C to stop.
+
+**Try the 30-second demonstration.** Select **Mohamed Ould El Nouri**, change the last word to `Neri` to simulate a spelling discrepancy, add `MR` as nationality, run screening, and expand **Match explanation**. Try `محمد ولد النوري` to repeat the search in Arabic. For a vessel, select **Northglass Dawn** and inspect the former-name match to **Cobalt Meridian**. The Data coverage page identifies the active collection, source timestamp, checksum and excluded records.
+
+![Short animation showing a sample search, evidence and source coverage](docs/media/screening-demo.gif)
+
+## Switch to real sanctions data
+
+After first launch, activate the environment in another terminal opened in the same directory. On PowerShell use `.\.venv\Scripts\Activate.ps1`. On macOS/Linux use `source .venv/bin/activate`. You can also call the environment's Python or screening executable directly.
+
+| Command | Effect |
+|---|---|
+| `screening refresh` | Download the **sanctions** release manifest and nested JSON export. Verify file size and checksum, build a private index, then switch the active generation. |
+| `screening refresh --format csv` | Use the smaller simplified CSV. It carries less evidence. |
+| `screening refresh --collection default` | Switch to the broader default collection, including PEPs. Allow additional disk space and import time. |
+| `screening watch --hours 24` | Refresh immediately and then every 24 hours while this process is running. Use the same collection and format arguments as for refresh. |
+| `screening import targets.nested.json --source-date 2026-11-25` | Import an already downloaded file with an operator-supplied publication date. Omit the date if unknown. Specify `--format csv` for CSV. |
+| `screening serve --port 8001` | Start a second local instance on a different port. |
+
+`SCREENING_COLLECTION` sets the refresh/watch default to `sanctions` or `default`. Passing a command-line collection overrides it. Changing the variable alone does not change the active index. `SCREENING_HOME` sets the index directory and defaults to `.screening` in the current working directory. Point it at a new empty directory to start a separate fictional demo. A scheduled worker and web process must share the same directory. Downloads contain only a public dataset request. Analyst queries and uploaded identifiers stay on the machine.
+
+**Licensing.** OpenSanctions bulk data is free for non-commercial use. Commercial use requires a licence from OpenSanctions. The repository includes independently fabricated fixtures and no real provider records. [Bulk data documentation](https://www.opensanctions.org/docs/bulk/) · [Licensing](https://www.opensanctions.org/docs/commercial/exemption/)
+
+## Matching and data flow
+
+```mermaid
+flowchart TD
+    Desk["Analyst desk"] --> S["Screening service"]
+    API["REST client"] --> S
+    S --> P["ScreeningProvider"]
+    P --> I["Local SQLite index"]
+    R["Verified bulk refresh"] --> I
+    I --> M["Alias and identifier scoring"]
+    M --> E["Ranked hits and evidence"]
+```
+
+The provider retrieves candidate records. The matching engine owns scoring and referral. Exact identifiers, order-independent exact names, token/phonetic terms and rare trigrams give different ways to retrieve the same record. Each query pins one index generation. The same service handles UI and API requests.
+
+![Expanded fictional match showing the winning name, normalized forms, metrics, secondary evidence and listing](docs/media/match-evidence.png)
+
+## Verification
+
+```shell
+python -m pip install -e ".[test]"
+python -m pytest -q
+python evaluation/evaluate.py
+python evaluation/benchmark.py .screening
+```
+
+Run the benchmark after loading real sanctions data for a representative latency result. See **[Phase 1 acceptance results](docs/verification.md)** for the measured latency, threshold sweep, test counts and failure examples. The evaluation uses labelled synthetic query/record pairs. It measures the behaviour of these rules on known examples and cannot establish real-world operating accuracy.
+
+## API and repository
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/v1/search` | Accept a typed subject and return ranked referrals, explanations, candidate coverage and source version. |
+| GET | `/api/v1/dataset` | Active index metadata and exclusions. |
+| GET | `/health` | Index readiness and version. |
+| GET | `/openapi.json` | Machine-readable OpenAPI specification. |
+
+Example request body:
+
+```json
+{"kind":"Vessel","name":"Northglass Dawn","id_kind":"imo","id_value":"9876543","country":"PA"}
+```
+
+| Location | Contents |
+|---|---|
+| `src/screener/domain.py` | Shared query, record, evidence input and provider contract. |
+| `src/screener/providers/` | OpenSanctions mappings, versioned local index and candidate retrieval. |
+| `src/screener/matching/` | Comparison forms, phonetic encoding, alias scoring and secondary evidence. |
+| `src/screener/web/` | FastAPI routes, server-rendered templates, CSS and local JavaScript. |
+| `src/screener/fixtures/`, `evaluation/`, `tests/` | Fictional records, labelled cases, HTTP benchmark and automated checks. |
+| `docs/`, `scripts/` | Analyst and engineering notes, measurements and reproducible README media. |
+
+## Design decisions and release scope
+
+FastAPI and server-rendered Jinja keep the local application small. Basic search and evidence expansion work without JavaScript. Lightweight JavaScript supports theme selection, sample searches and contextual form fields. SQLite FTS5 provides local retrieval without a separate database service. Generic legal entities appear in both person and organisation screening with their original source type.
+
+Phase 1 is a **loopback-only, single-user portfolio demonstration**. Its index is ordinary SQLite. The application does not persist search histories or decisions. Role-based access, append-only audit, case management and corporate deployment controls are later deliverables. Treat the index directory, including previous generations, as local data subject to the operator's controls.
+
+- **Phase 2** adds batch mapping, exports and versioned admin thresholds.
+- **Phase 3** adds cases, roles, decisions, four-eyes review, basic append-only audit and evidence reports.
+- **Phase 4** adds remote and mock commercial providers, multi-provider attribution, trade screening and monitoring.
+- **Phase 5** covers corporate deployment and hardening. Hash chaining, legal hold, SAML brokerage and retention-locked storage are stretch items.
+
+See [matching and coverage notes](docs/matching.md), [analyst guide](docs/analyst-guide.md), and [phase changelog](CHANGELOG.md).
+
+**Disclaimer.** This independent portfolio/demo tool is not a certified production screening system. It is unaffiliated with LSEG, Dow Jones, LexisNexis and OpenSanctions.

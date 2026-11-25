@@ -1,0 +1,29 @@
+{
+  "dataset": {
+    "collection": "sanctions",
+    "index_version": 1,
+    "version": "20261125134705-dui",
+    "format": "json",
+    "source_date": "2026-11-25T13:47:05",
+    "demo": false,
+    "provider": "OpenSanctions local",
+    "checksum": "a128af2fadcf13e362892571fb4b68ee29c03c65",
+    "records": 68651,
+    "skipped": {
+      "Airplane": 342,
+      "Security": 2371,
+      "CryptoWallet": 2603,
+      "Address": 19,
+      "Asset": 36
+    },
+    "imported_at": "2026-11-25T15:32:09.736424+00:00"
+  },
+  "python": "3.12.14",
+  "concurrency": 1,
+  "requests": 160,
+  "first_request_ms": 70.05,
+  "p50_ms": 71.2,
+  "p95_ms": 108.15,
+  "p99_ms": 140.15,
+  "max_ms": 147.79
+}

@@ -1,0 +1,157 @@
+"""Draft, preview and processing transitions. A committed row is the recovery checkpoint."""
+import json
+import logging
+import os
+import shutil
+from threading import Event, Thread
+from uuid import uuid4
+
+from filelock import FileLock, Timeout
+from pydantic import ValidationError
+
+from screener.batch.files import FIELDS
+from screener.domain import Query
+from screener.matching.score import screen
+from screener.providers.local import LocalProvider
+from screener.storage import active_policy, now
+from screener.web.forms import parse_form
+
+
+def draft(store, filename, headers, rows):
+    job=uuid4().hex
+    with store.connect(write=True) as db:
+        db.execute("INSERT INTO jobs(id,filename,created,status,headers) VALUES (?,?,?,?,?)",
+                   (job,filename,now(),"draft",json.dumps(headers)))
+        db.executemany("INSERT INTO rows(job,n,raw) VALUES (?,?,?)",
+                       ((job,n,json.dumps(cells)) for n,cells in rows))
+    return job
+
+
+def get_job(db, job):
+    row=db.execute("SELECT * FROM jobs WHERE id=?",(job,)).fetchone()
+    if row is None:
+        raise KeyError("Unknown batch")
+    return dict(row)
+
+
+def map_rows(store,job,mapping):
+    with store.connect(write=True) as db:
+        item=get_job(db,job)
+        if item["status"] not in ("draft","preview"):
+            raise ValueError("This batch has already started.")
+        width=len(json.loads(item["headers"]))
+        if ("name" not in mapping or not set(mapping)<=set(FIELDS)
+                or len(set(mapping.values()))!=len(mapping)
+                or any(type(i) is not int or not 0<=i<width for i in mapping.values())):
+            raise ValueError("Map a name column and use each source column at most once.")
+        for row in db.execute("SELECT n,raw FROM rows WHERE job=?",(job,)):
+            cells=json.loads(row["raw"])
+            values={k:cells[i].strip() for k,i in mapping.items() if cells[i].strip()}
+            try:
+                if "kind" in values:
+                    value=values["kind"].casefold()
+                    values["kind"]={"individual":"Person","person":"Person","vessel":"Vessel",
+                        "organisation":"Organization","organization":"Organization","company":"Organization"}.get(value,values["kind"])
+                if "gender" in values:
+                    values["gender"]=values["gender"].lower()
+                query=parse_form(values).model_dump_json()
+                error=None
+            except ValidationError as exc:
+                query=None
+                error="; ".join(f"{'.'.join(map(str,e['loc'])) or 'Row'}: {e['msg']}" for e in exc.errors())
+            db.execute("UPDATE rows SET query=?,error=? WHERE job=? AND n=?",(query,error,job,row["n"]))
+        db.execute("UPDATE jobs SET status='preview',mapping=? WHERE id=?",(json.dumps(mapping),job))
+
+
+def enqueue(store,provider,job,appetite):
+    # Pin the source before allowing the worker to see this job. A hard link is
+    # cheap and survives generation cleanup; copying also supports other filesystems.
+    with provider.lock, store.connect(write=True) as db:
+        item=get_job(db,job)
+        if item["status"] in ("queued","running","completed"):
+            return
+        if item["status"]!="preview" or not db.execute(
+                "SELECT 1 FROM rows WHERE job=? AND query IS NOT NULL LIMIT 1",(job,)).fetchone():
+            raise ValueError("Preview at least one valid row before starting.")
+        policy=active_policy(db,appetite)
+        source=provider.directory/provider.path.read_text().strip()
+        directory=store.directory/"batch-indexes"
+        directory.mkdir(exist_ok=True)
+        target=directory/source.name
+        if not target.exists():
+            try:
+                os.link(source,target)
+            except OSError:
+                tmp=target.with_suffix(".copy")
+                shutil.copyfile(source,tmp)
+                os.replace(tmp,target)
+        db.execute("UPDATE jobs SET status='queued',policy=?,snapshot=?,generation=? WHERE id=?",
+                   (json.dumps(policy),json.dumps(provider.snapshot()),source.name,job))
+
+
+class PinnedProvider(LocalProvider):
+    def __init__(self,directory,generation):
+        import sqlite3
+        self.uri=(directory/"batch-indexes"/generation).resolve().as_uri()+"?mode=ro&immutable=1"
+        self.driver=sqlite3
+
+    def connect(self):
+        return self.driver.connect(self.uri,uri=True)
+
+
+def process_chunk(store,limit=32,observe=None):
+    # Only one worker processes a chunk, including across multiple web processes.
+    # The OS releases this lock if the process dies. Pending rows remain in SQLite.
+    try:
+        with FileLock(str(store.directory/"batch-worker.lock"),timeout=0):
+            with store.connect(write=True) as db:
+                row=db.execute("SELECT * FROM jobs WHERE status IN ('running','queued') ORDER BY created LIMIT 1").fetchone()
+                if row is None:
+                    return False
+                job=row["id"]
+                db.execute("UPDATE jobs SET status='running' WHERE id=?",(job,))
+                pending=db.execute("SELECT n,query FROM rows WHERE job=? AND query IS NOT NULL AND result IS NULL ORDER BY n LIMIT ?",
+                                   (job,limit)).fetchall()
+            provider=PinnedProvider(store.directory,row["generation"])
+            policy=json.loads(row["policy"])
+            try:
+                for task in pending:
+                    q=Query.model_validate_json(task["query"])
+                    result=screen(provider,q,policy,observe=observe)
+                    hits=result["matches"]
+                    outcomes=[(job,task["n"],i,q.kind,q.name,h["record"]["name"],h["record"]["id"],
+                               json.dumps(h["record"]["topics"]),h["score"],1) for i,h in enumerate(hits)]
+                    if not outcomes:
+                        outcomes=[(job,task["n"],0,q.kind,q.name,None,None,"[]",result["highest_score"],0)]
+                    # Shared snapshot is stored once on the job. Every result retains
+                    # its policy version, threshold, algorithm evidence and source key.
+                    result["snapshot"]=result["snapshot"]["version"]
+                    with store.connect(write=True) as db:
+                        db.executemany("INSERT INTO outcomes VALUES (?,?,?,?,?,?,?,?,?,?)",outcomes)
+                        db.execute("UPDATE rows SET result=? WHERE job=? AND n=?",(json.dumps(result),job,task["n"]))
+                with store.connect(write=True) as db:
+                    db.execute("""UPDATE jobs SET status='completed' WHERE id=? AND NOT EXISTS
+                        (SELECT 1 FROM rows WHERE job=? AND query IS NOT NULL AND result IS NULL)""",(job,job))
+            except Exception:
+                logging.exception("Batch worker stopped for job %s", job)
+                with store.connect(write=True) as db:
+                    db.execute("UPDATE jobs SET status='failed',message='Processing stopped. Check the local worker log and retry.' WHERE id=?",(job,))
+            return True
+    except Timeout:
+        return False
+
+
+class Worker:
+    def __init__(self,store):
+        self.store=store
+        self.stop=Event()
+        self.thread=Thread(target=self.run,name="screening-batches",daemon=True)
+
+    def run(self):
+        while not self.stop.is_set():
+            if not process_chunk(self.store):
+                self.stop.wait(.4)
+
+    def close(self):
+        self.stop.set()
+        self.thread.join()

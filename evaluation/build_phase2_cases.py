@@ -87,10 +87,10 @@ def main():
 
         name=f"{stem} Sound"
         former=f"{stem} Light"
-        identifier=imo(f"77900{i}1")
+        identifier=imo(f"7790{i}1")
         add("Vessel former names and IMO",i,"Vessel",name,{"previousName":[former],"imoNumber":[identifier]},
             [former,{"name":"Voyage "+stem,"id_kind":"imo","id_value":identifier},f"{stem} Sond"],
-            [f"{stem} Coastal",{"name":former,"id_kind":"imo","id_value":imo(f"77900{i}2")},f"{stem[:-1]}n Sound"])
+            [f"{stem} Coastal",{"name":former,"id_kind":"imo","id_value":imo(f"7790{i}2")},f"{stem[:-1]}n Sound"])
 
     write(ROOT/"phase2_targets.jsonl",records)
     write(ROOT/"phase2_pairs.jsonl",cases)

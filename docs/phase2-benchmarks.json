@@ -1,0 +1,38 @@
+{
+  "hardware": {
+    "cpu": "AMD EPYC 9V74",
+    "visible_memory_kib": 10206472
+  },
+  "runs": [
+    {
+      "dataset": "20261125134705-dui",
+      "indexed": 68651,
+      "rows": 10000,
+      "elapsed_seconds": 180.842,
+      "prepare_seconds": 0.156,
+      "rows_per_second": 55.3,
+      "retrieved_expected": 1988,
+      "known_queries": 2000,
+      "retrieval_recall": 0.994,
+      "workers": 1,
+      "python": "3.12.14",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "logical_cpus": 9
+    },
+    {
+      "dataset": "20261126134706-ofq",
+      "indexed": 68671,
+      "rows": 10000,
+      "elapsed_seconds": 179.18,
+      "prepare_seconds": 0.243,
+      "rows_per_second": 55.81,
+      "retrieved_expected": 1993,
+      "known_queries": 2000,
+      "retrieval_recall": 0.9965,
+      "workers": 1,
+      "python": "3.12.14",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "logical_cpus": 9
+    }
+  ]
+}

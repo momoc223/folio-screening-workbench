@@ -1,8 +1,8 @@
 # Folio Screening Workbench
 
-A local-first sanctions screening desk for individuals, organisations and vessels. Search in Arabic or Latin script, review the winning alias, inspect corroborating identifiers and trace a result to the exact dataset release and scoring policy. Phase 1 runs on one machine. The demo contains twelve fictional records.
+Screen individual names or customer files against a local sanctions index. Each referral shows the source record, score breakdown and threshold policy. The demo starts with twelve fictional records and works on one machine.
 
-![Screen a name form with optional identity details and fictional demo searches](docs/media/screening-desk.png)
+![Completed batch showing file rows, scores, referrals and a former vessel name match](docs/media/batch-results.png)
 
 ## What this is / What it is not
 
@@ -22,9 +22,11 @@ On Windows, `py -3 demo.py` also works. On macOS/Linux, use `python3 demo.py` if
 
 **Try a search.** Enter `محمد ولد النوري` and press Enter. The results page shows the listed name, score, decision status and list type. Select **Show match explanation** for the comparison and source evidence. On the search page, **Northglass Dawn** in the demo list runs a former-name vessel search in one action.
 
-**Review this revision.** [Before and after screenshots, task walkthrough and accessibility results](docs/ui-review.md).
+**Try a batch.** Open **Batch screening**, download either template, upload it and select **Preview rows**. Confirm which valid rows to screen. Once complete, filter on the vessel type and open the source-row link to inspect the former-name evidence.
 
-![Short animation showing a sample search, evidence and source coverage](docs/media/screening-demo.gif)
+![Batch upload, mapping, invalid-row preview, results and policy history](docs/media/batch-demo.gif)
+
+[Batch and policy guide](docs/batch-and-policy.md) · [Phase 2 measurements and limitations](docs/phase2-verification.md) · [Evaluation by entity and name family](docs/phase2-evaluation.md) · [Earlier UI review](docs/ui-review.md)
 
 ## Switch to real sanctions data
 
@@ -66,16 +68,18 @@ The provider retrieves candidate records. The matching engine owns scoring and r
 python -m pip install -e ".[test]"
 python -m pytest -q
 python evaluation/evaluate.py
-python evaluation/benchmark.py .screening
+python evaluation/evaluate_phase2.py
+python evaluation/batch_benchmark.py .screening
 ```
 
-Run the benchmark after loading real sanctions data for a representative latency result. See **[Phase 1 acceptance results](docs/verification.md)** for the measured latency, threshold sweep, test counts and failure examples. The evaluation uses labelled synthetic query/record pairs. It measures the behaviour of these rules on known examples and cannot establish real-world operating accuracy.
+Run the batch benchmark after loading the real sanctions collection. It screens 10,000 unique rows and reports elapsed time, throughput and retrieval recall. See **[Phase 1 acceptance results](docs/verification.md)** for the measured latency, threshold sweep, test counts and failure examples. The evaluation uses labelled synthetic query/record pairs. It measures the behaviour of these rules on known examples and cannot establish real-world operating accuracy.
 
 ## API and repository
 
 | Method | Path | Purpose |
 |---|---|---|
 | POST | `/api/v1/search` | Accept a typed subject and return ranked referrals, explanations, candidate coverage and source version. |
+| GET | `/api/v1/batches/{id}` | Batch status, total, valid, invalid and completed counts. |
 | GET | `/api/v1/dataset` | Active index metadata and exclusions. |
 | GET | `/health` | Index readiness and version. |
 | GET | `/openapi.json` | Machine-readable OpenAPI specification. |
@@ -91,6 +95,7 @@ Example request body:
 | `src/screener/domain.py` | Shared query, record, evidence input and provider contract. |
 | `src/screener/providers/` | OpenSanctions mappings, versioned local index and candidate retrieval. |
 | `src/screener/matching/` | Comparison forms, phonetic encoding, alias scoring and secondary evidence. |
+| `src/screener/batch/`, `storage.py` | Input validation, immutable policies, checkpointed jobs, filtering and spreadsheet exports. |
 | `src/screener/web/` | FastAPI routes, server-rendered templates, CSS and local JavaScript. |
 | `src/screener/fixtures/`, `evaluation/`, `tests/` | Fictional records, labelled cases, HTTP benchmark and automated checks. |
 | `docs/`, `scripts/` | Analyst and engineering notes, measurements and reproducible README media. |
@@ -99,9 +104,8 @@ Example request body:
 
 FastAPI and server-rendered Jinja keep the local application small. Basic search and evidence expansion work without JavaScript. Lightweight JavaScript supports theme selection, contextual form fields and validation focus. SQLite FTS5 provides local retrieval without a separate database service. Generic legal entities appear in both person and organisation screening with their original source type.
 
-Phase 1 is a **loopback-only, single-user portfolio demonstration**. Its index is ordinary SQLite. The application does not persist search histories or decisions. Role-based access, append-only audit, case management and corporate deployment controls are later deliverables. Treat the index directory, including previous generations, as local data subject to the operator's controls.
+Phase 2 runs on loopback as a single-user portfolio demo. Batch input, row evidence and policy history persist in ordinary SQLite under `SCREENING_HOME`. Anyone with local filesystem access can read the data. The operator controls access and data removal. The administrator token protects policy writes in this release. Named accounts, case decisions and production deployment controls are later phases.
 
-- **Phase 2** adds batch mapping, exports and versioned admin thresholds.
 - **Phase 3** adds cases, roles, decisions, four-eyes review, basic append-only audit and evidence reports.
 - **Phase 4** adds remote and mock commercial providers, multi-provider attribution, trade screening and monitoring.
 - **Phase 5** covers corporate deployment and hardening. Hash chaining, legal hold, SAML brokerage and retention-locked storage are stretch items.

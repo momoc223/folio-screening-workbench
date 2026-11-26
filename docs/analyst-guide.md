@@ -14,3 +14,5 @@
 | Individual · محمد ولد النوري | Controlled transliteration to the listed name. |
 | Organisation · Sable Quay Logistics LLC | Corporate name comparison against a listed SARL. |
 | Vessel · Any invented name · IMO 9876543 | Independent identifier retrieval and the IMO adjustment. |
+
+For spreadsheets and policy history, use the [batch and policy guide](batch-and-policy.md).

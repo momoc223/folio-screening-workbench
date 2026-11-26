@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 · Phase 2 · 2026-11-26
+
+- Added CSV/XLSX templates, column mapping, invalid-row preview and explicit screening of valid rows.
+- Added a persistent background queue, per-row transactions, generation pinning, progress, filtered result exports and historical row explanations.
+- Added credential-protected, immutable policy versions with authored reasons and effective times. Single and batch searches use the same effective policy resolver.
+- Expanded evaluation to 392 labelled pairs with identity-grouped development and held-out splits. Added per-family/type metrics and a descriptive cutoff sweep.
+- Added a reproducible 10,000-row real-index benchmark, process-crash recovery tests, export safety checks and a browser walkthrough with updated screenshots and GIF.
+
 ## 0.1.1 · Phase 1 UI review
 
 - Licensed the code under MIT and clarified the independent project and dataset terms.

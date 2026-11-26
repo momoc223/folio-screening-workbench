@@ -33,7 +33,7 @@ Identical multisets of comparison tokens score 100, including a reordered name. 
 | IMO / issuer-qualified ID | Exact IMO or same typed number and confirmed same issuer raises the score to at least 97. Issuer-unconfirmed exact number adds 12. Comparable conflicting identifiers subtract 27. Different known issuers are excluded from comparison. |
 | Missing values | Neutral. Displayed evidence identifies fields actually compared. |
 
-Final scores are bounded to 0–100 and rounded to one decimal. The fixed Phase 1 policy refers individuals at 82, organisations at 85 and vessels at 85. Values are identity-similarity scores. They do not quantify legal exposure, sanctions severity, or the probability that two people are identical. Listings and PEP topics come from source evidence. The project does not derive sanctions status from a name or nationality.
+Final scores are bounded to 0–100 and rounded to one decimal. The initial standard-1 policy refers individuals at 82, organisations at 85 and vessels at 85. Values are identity-similarity scores. They do not quantify legal exposure, sanctions severity, or the probability that two people are identical. Listings and PEP topics come from source evidence. The project does not derive sanctions status from a name or nationality.
 
 The project retains provider source and dataset identifiers. An operator performing a real review needs current source information, adequate source coverage and institution-specific policy. Corpus language mix, customer population and referral costs affect appropriate thresholds.
 

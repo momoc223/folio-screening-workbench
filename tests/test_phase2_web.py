@@ -101,3 +101,34 @@ def test_browser_form_with_referrer_suppression(provider):
             ).status_code
             == 403
         )
+
+
+def test_progress_page_reports_committed_rows_while_worker_is_busy(provider, monkeypatch):
+    from threading import Event
+    from screener.batch import jobs
+
+    second_row = Event()
+    finish = Event()
+    actual_screen = jobs.screen
+
+    def pause_second(provider, query, policy, **kwargs):
+        if query.name == "Second customer":
+            second_row.set()
+            assert finish.wait(10)
+        return actual_screen(provider, query, policy, **kwargs)
+
+    monkeypatch.setattr(jobs, "screen", pause_second)
+    with TestClient(create_app(provider)) as client:
+        upload = client.post("/batches", files={"file": ("two.csv", b"name\nFirst customer\nSecond customer")})
+        path = upload.url.path.removesuffix("/mapping")
+        preview = client.post(path+"/mapping", data={"name":"0"})
+        mapping = unescape(search('name="preview" value="([^"]+)"', preview.text)[1])
+        try:
+            client.post(path+"/start", data={"preview":mapping}, follow_redirects=False)
+            assert second_row.wait(5)
+            state = client.get("/api/v1"+path).json()
+            assert (state["status"], state["done"], state["valid"]) == ("running",1,2)
+            assert 'id="batch-progress" value="1" max="2"' in client.get(path).text
+            assert client.get(path+"/export/csv").status_code == 409
+        finally:
+            finish.set()

@@ -2,7 +2,7 @@
 {% block body %}
 <h1>Batch screening</h1>
 {% if error %}<section class="error-summary" id="error-summary" tabindex="-1" aria-label="Upload error"><h2>There is a problem</h2><a href="#file">{{ error }}</a></section>{% endif %}
-<div class="measure">
+{% if user.role!="Auditor" %}<div class="measure">
 <form method="post" enctype="multipart/form-data" action="/batches">
   <div class="field"><label for="file">Customer file</label>
     <p id="file-hint" class="hint">Use UTF-8 CSV or a single-sheet XLSX workbook. Include a header row and up to 25,000 data rows. Maximum 12 MiB.</p>
@@ -11,9 +11,9 @@
     <input id="file" name="file" type="file" required accept=".csv,.xlsx" aria-describedby="file-hint{% if error %} file-error{% endif %}">
   </div>
   <button class="primary">Upload and map columns</button>
-</form>
+</form></div>{% endif %}
 <h2 class="section-start">Previous batches</h2>
 {% if jobs %}<table><caption class="sr">Local batches, newest first</caption><thead><tr><th>File</th><th>Created (UTC)</th><th>Status</th></tr></thead>
 <tbody>{% for job in jobs %}<tr><td><a href="/batches/{{ job.id }}">{{ job.filename }}</a></td><td>{{ job.created[:19]|replace('T',' ') }}</td><td>{{ job.status|capitalize }}</td></tr>{% endfor %}</tbody></table>
 {% else %}<p>No files have been uploaded.</p>{% endif %}
-</div>{% endblock %}
+{% endblock %}

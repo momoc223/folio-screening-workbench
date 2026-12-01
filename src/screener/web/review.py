@@ -18,7 +18,7 @@ class Change(BaseModel):
     reason:str=Field(default="",max_length=1000)
     expires:str=Field(default="",max_length=50)
 
-Operation=Literal["open","assign","decision","approve","suppress"]
+Operation=Literal["open","assign","decision","approve","return","suppress"]
 STATES=("Open","In review","Pending approval","Final","Suppressed")
 
 def queue_data(db,params):
@@ -131,7 +131,8 @@ def review_routes(store,page):
         result=json.loads(s["result"])
         c=db.execute("SELECT * FROM cases WHERE id=?",(aid,)).fetchone()
         rules=[dict(r) for r in db.execute("""SELECT id,reason,expires,ended FROM suppressions WHERE case_id=? OR id=? ORDER BY id""",(aid,a["suppression_id"]))]
-        return dict(a=a,c=dict(c) if c else None,hit=result["matches"][a["position"]],result=result,
+        returns=[dict(r) for r in db.execute("SELECT actor,at,json_extract(detail,'$.reason') AS reason FROM audit WHERE action='decision.returned' AND subject=? ORDER BY id",(str(aid),))]
+        return dict(returns=returns,a=a,c=dict(c) if c else None,hit=result["matches"][a["position"]],result=result,
                     analyst=s["actor"],created=s["created"],team=team(db),rules=rules,decisions=workflow.DECISIONS)
     @router.get("/api/v1/alerts/{aid}")
     def api_alert(aid:int):
@@ -144,13 +145,14 @@ def review_routes(store,page):
 
     def apply(request,aid,op,change):
         actor=person(request)
-        if op=="approve" and request.state.user["role"] not in accounts.APPROVERS:
+        if op in {"approve","return"} and request.state.user["role"] not in accounts.APPROVERS:
             raise HTTPException(403,"An authorised reviewer must approve.")
         with store.connect(write=True) as db:
             if op=="open": workflow.open_case(db,aid,actor)
             elif op=="assign": workflow.assign(db,aid,actor,change.assignee)
             elif op=="decision": workflow.decide(db,aid,actor,change.decision,change.comment)
             elif op=="approve": workflow.approve(db,aid,actor)
+            elif op=="return": workflow.return_for_review(db,aid,actor,change.comment)
             elif op=="suppress": workflow.suppress(db,aid,actor,change.reason,change.expires)
             return workflow.alert(db,aid)
     @router.post("/api/v1/alerts/{aid}/{op}")

@@ -125,3 +125,12 @@ def import_legacy_results(db):
         result["snapshot"]=json.loads(r["snapshot"])
         save_search(db,r["actor"],result,json.loads(r["policy"]),job=r["job"],row_number=r["n"],legacy=True)
     db.execute("INSERT INTO migrations VALUES ('phase3-evidence')")
+
+def return_for_review(db,aid,user,comment):
+    a=alert(db,aid); c=case(db,aid)
+    if a["state"]!="Pending approval": raise HTTPException(409,"This case is not awaiting approval.")
+    if c["decided_by"]==user: raise HTTPException(403,"A different reviewer must return the proposal.")
+    if not comment.strip() or len(comment)>2000: raise HTTPException(422,"Explain what the analyst needs to review.")
+    event(db,user,"decision.returned",aid,reason=comment.strip(),decision=c["decision"],proposer=c["decided_by"])
+    db.execute("UPDATE alerts SET state='In review',assignee=? WHERE id=?",(c["decided_by"],aid))
+    db.execute("UPDATE cases SET decision=NULL,comment=NULL,proposed=NULL,decided_by=NULL WHERE id=?",(aid,))

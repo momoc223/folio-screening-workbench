@@ -64,5 +64,5 @@
     {% endif %}
     <p class="context">Referral threshold {{ result.threshold|score_text }} · {{ result.candidate_count }} candidates evaluated · Policy {{ result.policy }} · Engine {{ result.engine }} · Release {{ snap.version }}</p>
   </section>
-  <a class="primary" href="/">Screen another name</a>
+  {% if user.role!="Auditor" %}<a class="primary" href="/">Screen another name</a>{% endif %}
 {% endblock %}

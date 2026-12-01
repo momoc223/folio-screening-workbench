@@ -31,7 +31,10 @@ def evidence(db,kind,ident):
         if kind=="case" and a["id"]!=ident: continue
         item={"Alert":a["id"],"Review status":a["state"],"Evidence":saved["matches"][a["position"]]}
         c=db.execute("SELECT * FROM cases WHERE id=?",(a["id"],)).fetchone()
-        if c: item["Case"]=dict(c)
+        if c:
+            item["Case"]=dict(c)
+            item["Decision history"]=[{"At":r["at"],"Actor":r["actor"],"Event":r["action"],**json.loads(r["detail"])}
+                for r in db.execute("SELECT * FROM audit WHERE subject=? AND action LIKE 'decision.%' ORDER BY id",(str(a["id"]),))]
         if a["suppression_id"]:
             rule=db.execute("SELECT id,actor,reason,created,expires,case_id FROM suppressions WHERE id=?",(a["suppression_id"],)).fetchone()
             item["Suppression"]=dict(rule)

@@ -1,25 +1,25 @@
 import sqlite3
 from contextlib import asynccontextmanager
 from pathlib import Path
-
-from screener.review.accounts import authorize
-from screener.review.workflow import save_search
-from screener.web.review import review_routes
-from fastapi import Depends, FastAPI, Request, HTTPException
 from typing import Literal
-from screener.storage import Store, active_policy, APPETITES
-from screener.batch.jobs import Worker
-from screener.web.batches import routes
+
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import ValidationError
 
+from screener.batch.jobs import Worker
 from screener.datasets import configured_collection, ensure_demo, provider
 from screener.domain import Query, query_from_fields
 from screener.matching.score import screen
+from screener.review.accounts import authorize
+from screener.review.workflow import save_search
+from screener.storage import APPETITES, Store, active_policy
+from screener.web.batches import routes
 from screener.web.forms import FIELDS, field_errors
+from screener.web.review import review_routes
 
 BASE = Path(__file__).parent
 templates = Jinja2Templates(directory=str(BASE / "templates"))
@@ -43,7 +43,7 @@ def create_app(p=None):
     async def lifespan(app):
         ensure_demo(p)
         store.initialize()
-        worker = Worker(store,p)
+        worker = Worker(store, p)
         worker.thread.start()
         try:
             yield
@@ -58,7 +58,7 @@ def create_app(p=None):
         docs_url=None,
         redoc_url=None,
     )
-    app.state.store=store
+    app.state.store = store
     app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 
     @app.middleware("http")
@@ -105,34 +105,51 @@ def create_app(p=None):
     def run_search(query, appetite, actor):
         with store.connect() as db:
             policy = active_policy(db, appetite)
-        result = screen(p,query,policy)
+        result = screen(p, query, policy)
         with store.connect(write=True) as db:
-            result["search_id"]=save_search(db,actor,result,policy)
+            result["search_id"] = save_search(db, actor, result, policy)
         return result
 
     @app.post("/api/v1/search")
     def api_search(
-        request: Request, query: Query, appetite: Literal["strict", "standard", "relaxed"] = "standard"
+        request: Request,
+        query: Query,
+        appetite: Literal["strict", "standard", "relaxed"] = "standard",
     ):
-        return run_search(query, appetite,request.state.user["username"])
+        return run_search(query, appetite, request.state.user["username"])
 
     def page(request, template, *, snapshot=None, status=200, **context):
-        result=context.get("result",{})
-        if template=="results.html" and result.get("search_id"):
+        result = context.get("result", {})
+        if template == "results.html" and result.get("search_id"):
             with store.connect() as db:
-                context["linked_alerts"]={r["position"]:dict(r) for r in db.execute("SELECT id,position,state FROM alerts WHERE search_id=?",(result["search_id"],))}
+                context["report_versions"] = db.execute(
+                    "SELECT id,fmt,created FROM report_files WHERE kind='search' AND subject=? ORDER BY id DESC",
+                    (result["search_id"],),
+                ).fetchall()
+                context["linked_alerts"] = {
+                    r["position"]: dict(r)
+                    for r in db.execute(
+                        "SELECT id,position,state FROM alerts WHERE search_id=?",
+                        (result["search_id"],),
+                    )
+                }
         return templates.TemplateResponse(
             request=request,
             name=template,
-            context=dict(snap=snapshot or p.snapshot(),user=getattr(request.state,"user",None), **context),
+            context=dict(
+                snap=snapshot or p.snapshot(),
+                user=getattr(request.state, "user", None),
+                **context,
+            ),
             status_code=status,
         )
 
     @app.get("/")
     def home(request: Request):
-        if request.state.user["role"]=="Auditor":
+        if request.state.user["role"] == "Auditor":
             from fastapi.responses import RedirectResponse
-            return RedirectResponse("/queue",303)
+
+            return RedirectResponse("/queue", 303)
         return page(request, "search.html", values={"kind": "Person"}, errors={})
 
     @app.get("/coverage")
@@ -158,7 +175,9 @@ def create_app(p=None):
                 errors=field_errors(exc, values),
                 status=422,
             )
-        result = await run_in_threadpool(run_search, query, appetite,request.state.user["username"])
+        result = await run_in_threadpool(
+            run_search, query, appetite, request.state.user["username"]
+        )
         return page(
             request,
             "results.html",
@@ -179,7 +198,7 @@ def create_app(p=None):
             }
         return page(request, "search.html", values=values, errors={})
 
-    app.include_router(review_routes(store,page))
+    app.include_router(review_routes(store, page))
     app.include_router(routes(store, p, page))
     return app
 

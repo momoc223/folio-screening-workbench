@@ -92,7 +92,9 @@ def map_rows(store, job, mapping):
         )
 
 
-def enqueue(store, provider, job, appetite, expected_mapping=None, actor="Local worker"):
+def enqueue(
+    store, provider, job, appetite, expected_mapping=None, actor="Local worker"
+):
     # Pin the source before allowing the worker to see this job. A hard link is
     # cheap and survives generation cleanup; copying also supports other filesystems.
     with provider.lock, store.connect(write=True) as db:
@@ -124,7 +126,13 @@ def enqueue(store, provider, job, appetite, expected_mapping=None, actor="Local 
                 os.replace(tmp, target)
         db.execute(
             "UPDATE jobs SET status='queued',policy=?,snapshot=?,generation=?,actor=? WHERE id=?",
-            (json.dumps(policy), json.dumps(provider.snapshot()), source.name, actor, job),
+            (
+                json.dumps(policy),
+                json.dumps(provider.snapshot()),
+                source.name,
+                actor,
+                job,
+            ),
         )
 
 
@@ -206,7 +214,14 @@ def process_chunk(store, limit=32, observe=None):
                     # Shared snapshot is stored once on the job. Every result retains
                     # its policy version, threshold, algorithm evidence and source key.
                     with store.connect(write=True) as db:
-                        result["search_id"] = save_search(db,row["actor"],result,policy,job=job,row_number=task["n"])
+                        result["search_id"] = save_search(
+                            db,
+                            row["actor"],
+                            result,
+                            policy,
+                            job=job,
+                            row_number=task["n"],
+                        )
                         result["snapshot"] = result["snapshot"]["version"]
                         db.executemany(
                             "INSERT INTO outcomes VALUES (?,?,?,?,?,?,?,?,?,?)",
@@ -243,14 +258,17 @@ class Worker:
 
     def run(self):
         from screener.review.recheck import recheck
+
         next_check = 0
         while not self.stop.is_set():
             if time.monotonic() >= next_check:
                 try:
-                    recheck(self.store,self.provider)
+                    recheck(self.store, self.provider)
+                except Timeout:
+                    pass  # Refresh owns the generation. Check after it publishes.
                 except Exception:
                     logging.exception("Suppression recheck failed; will retry")
-                next_check=time.monotonic()+15
+                next_check = time.monotonic() + 15
             if not process_chunk(self.store):
                 self.stop.wait(0.4)
 

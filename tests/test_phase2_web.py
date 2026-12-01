@@ -6,8 +6,6 @@ from re import search
 
 from conftest import signed_client
 
-from screener.web.app import create_app
-
 
 def test_batch_ui_to_filtered_export(provider):
     with signed_client(provider) as client:
@@ -96,6 +94,7 @@ def test_browser_form_with_referrer_suppression(provider):
 
 def test_progress_page_reports_committed_rows_while_worker_is_busy(provider, monkeypatch):
     from threading import Event
+
     from screener.batch import jobs
 
     second_row = Event()

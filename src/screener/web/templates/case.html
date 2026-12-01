@@ -17,4 +17,4 @@
 {% if a.state in ['Open','In review','Pending approval'] %}<details><summary>Change assignment</summary><form method="post" action="/alerts/{{ a.id }}/assign" class="measure"><label for="assignee">Assignee</label><select id="assignee" name="assignee"><option value="">Unassigned</option>{% for u in team %}<option {% if a.assignee==u %}selected{% endif %}>{{ u }}</option>{% endfor %}</select><button class="primary">Save assignment</button></form></details>{% endif %}{% endif %}
 {% for r in rules %}<p>Suppression {{ r.id }} · {{ r.reason }} · expires {{ r.expires }}{% if r.ended %} · ended {{ r.ended }}{% endif %}</p>{% endfor %}
 {% if c %}<h2>Case reports</h2><p><a href="/reports/case/{{ a.id }}/pdf">Download case PDF</a> · <a href="/reports/case/{{ a.id }}/xlsx">Download case Excel</a></p>{% endif %}
-{% endblock %}
+{% include "report_versions.html" %}{% endblock %}

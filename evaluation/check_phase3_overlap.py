@@ -1,9 +1,11 @@
 """Check identifiers and fuzzy full-name linkage without running the screening engine."""
+
 import hashlib
 import json
 
-from rapidfuzz import fuzz, process
 from check_phase21_overlap import ROOT, inventory, key, read_lines
+from rapidfuzz import fuzz, process
+
 from screener.providers.opensanctions import nested
 
 folder = ROOT / "phase3"
@@ -25,8 +27,20 @@ for split in ("development", "test", "phase21"):
         used = {r["candidate"] for r in pairs}
         selected = [r for r in records if r["id"] in used]
     older, _ = inventory(selected, pairs)
-    pool = sorted(n for k,n in older if k=="Person")
-    links = [(n,other,round(sim,1)) for n in sorted(names)
-             for other,sim,_ in process.extract(n,pool,scorer=fuzz.ratio,score_cutoff=86,limit=None)]
-    print(json.dumps({"split":split,"shared_ids":sorted(ids & {r["id"] for r in selected}),
-                      "full_name_flags":links}))
+    pool = sorted(n for k, n in older if k == "Person")
+    links = [
+        (n, other, round(sim, 1))
+        for n in sorted(names)
+        for other, sim, _ in process.extract(
+            n, pool, scorer=fuzz.ratio, score_cutoff=86, limit=None
+        )
+    ]
+    print(
+        json.dumps(
+            {
+                "split": split,
+                "shared_ids": sorted(ids & {r["id"] for r in selected}),
+                "full_name_flags": links,
+            }
+        )
+    )

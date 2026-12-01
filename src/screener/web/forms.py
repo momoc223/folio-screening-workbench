@@ -3,7 +3,16 @@
 from pydantic import ValidationError
 
 
-FIELDS = ("kind", "name", "dob", "country", "id_value", "issuer", "gender", "customer_ref")
+FIELDS = (
+    "kind",
+    "name",
+    "dob",
+    "country",
+    "id_value",
+    "issuer",
+    "gender",
+    "customer_ref",
+)
 
 MESSAGES = {
     "customer_ref": "Enter a customer reference of up to 80 characters.",
@@ -27,7 +36,10 @@ def field_errors(exc: ValidationError, values):
                 message = f"Enter {issue['ctx']['max_length']} characters or fewer."
         elif field in {None, "id_kind"}:
             if "Enter a name or screen a vessel" in issue["msg"]:
-                field, message = "name", "Enter a name or supply an IMO number for a vessel."
+                field, message = (
+                    "name",
+                    "Enter a name or supply an IMO number for a vessel.",
+                )
             elif values.get("kind") != "Person" and (
                 values.get("dob") or values.get("gender")
             ):

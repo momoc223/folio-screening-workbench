@@ -11,6 +11,7 @@
     {% for key,value in values.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
     <button class="text-button">Edit search details</button>
   </form>{% endif %}
+  {% include "report_versions.html" %}
   <section id="results" aria-labelledby="results-heading">
     <h2 id="results-heading">{{ result.matches|length }} potential {{ 'match' if result.matches|length == 1 else 'matches' }}</h2>
     {% if result.limited %}<p class="notice">Candidate limit reached. Add an identifier to narrow the search. Some records may be outside these results.</p>{% endif %}

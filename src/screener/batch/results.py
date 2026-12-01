@@ -70,7 +70,9 @@ def export_rows(db, item, options):
         "threshold",
         "provider",
         "data_version",
-        "data_as_of", "alert_id", "review_state",
+        "data_as_of",
+        "alert_id",
+        "review_state",
     )
     for r in result_rows(db, item["id"], options):
         yield (
@@ -86,5 +88,7 @@ def export_rows(db, item, options):
             policy["thresholds"][r["kind"]],
             snap["provider"],
             snap["version"],
-            snap["source_date"], r["alert_id"], r["review_state"],
+            snap["source_date"],
+            r["alert_id"],
+            r["review_state"],
         )

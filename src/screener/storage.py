@@ -73,9 +73,14 @@ class Store:
             schema = Path(__file__).with_name("review") / "schema.sql"
             db.executescript(schema.read_text(encoding="utf-8"))
             db.execute("BEGIN IMMEDIATE")
-            if "actor" not in {r["name"] for r in db.execute("PRAGMA table_info(jobs)")}:
-                db.execute("ALTER TABLE jobs ADD COLUMN actor TEXT NOT NULL DEFAULT 'Legacy (unknown)'")
+            if "actor" not in {
+                r["name"] for r in db.execute("PRAGMA table_info(jobs)")
+            }:
+                db.execute(
+                    "ALTER TABLE jobs ADD COLUMN actor TEXT NOT NULL DEFAULT 'Legacy (unknown)'"
+                )
             from screener.review.workflow import import_legacy_results
+
             import_legacy_results(db)
             for appetite, delta in (("strict", -6), ("standard", 0), ("relaxed", 6)):
                 thresholds = {k: v + delta for k, v in THRESHOLDS.items()}
@@ -96,7 +101,13 @@ class Store:
                         json.dumps(thresholds),
                     ),
                 )
-                event(db,"Folio","policy.initialised",f"{appetite}-1",thresholds=thresholds)
+                event(
+                    db,
+                    "Folio",
+                    "policy.initialised",
+                    f"{appetite}-1",
+                    thresholds=thresholds,
+                )
 
 
 def policy_dict(row):
@@ -159,5 +170,13 @@ def create_policy(store, appetite, thresholds, author, reason, effective=None):
         except sqlite3.IntegrityError as exc:
             raise ValueError("A version already takes effect at that instant.") from exc
         version = f"{appetite}-{revision}"
-        event(db, author, "policy.created", version, thresholds=thresholds, effective=effective, reason=reason)
+        event(
+            db,
+            author,
+            "policy.created",
+            version,
+            thresholds=thresholds,
+            effective=effective,
+            reason=reason,
+        )
         return version

@@ -1,15 +1,14 @@
 """Local batch routes. Uploaded subjects stay in POST bodies and the workflow database."""
 
 import json
-from screener.review.audit import event
-from tempfile import NamedTemporaryFile
-from starlette.background import BackgroundTask
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, RedirectResponse, Response
+from starlette.background import BackgroundTask
 
 from screener.batch.files import (
     FIELDS,
@@ -28,6 +27,7 @@ from screener.batch.results import (
     filters,
     result_rows,
 )
+from screener.review.audit import event
 from screener.storage import APPETITES, active_policy, create_policy, policy_dict
 
 MIMES = {
@@ -201,8 +201,11 @@ def routes(store, provider, page):
                 raise HTTPException(404, "Completed row not found")
             result = json.loads(row[0])
             snap = json.loads(item["snapshot"])
-            historical=db.execute("SELECT id FROM searches WHERE job=? AND row_number=?",(job,n)).fetchone()
-            if historical: result["search_id"]=historical[0]
+            historical = db.execute(
+                "SELECT id FROM searches WHERE job=? AND row_number=?", (job, n)
+            ).fetchone()
+            if historical:
+                result["search_id"] = historical[0]
         return page(
             request,
             "results.html",
@@ -235,7 +238,14 @@ def routes(store, provider, page):
                         raise
                 try:
                     with store.connect(write=True) as write:
-                        event(write,request.state.user["username"],"batch.export",job,format=fmt,filters=options)
+                        event(
+                            write,
+                            request.state.user["username"],
+                            "batch.export",
+                            job,
+                            format=fmt,
+                            filters=options,
+                        )
                 except BaseException:
                     path.unlink(missing_ok=True)
                     raise
@@ -315,7 +325,7 @@ def routes(store, provider, page):
             "policies.html",
             versions=versions,
             active=active,
-            configured=request.state.user["role"]=="Admin",
+            configured=request.state.user["role"] == "Admin",
             author=request.state.user["username"],
             error=error,
             status=status,

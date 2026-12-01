@@ -1,7 +1,5 @@
 from conftest import signed_client
 
-from screener.web.app import create_app
-
 
 def test_analyst_and_api_share_evidence(provider):
     with signed_client(provider) as client:

@@ -12,7 +12,7 @@ from .providers.local import build
 def main():
     parser = argparse.ArgumentParser(description="Local sanctions screening workbench")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("bootstrap",help="Create the first local administrator")
+    commands.add_parser("bootstrap", help="Create the first local administrator")
     serve = commands.add_parser("serve", help="Start the loopback-only demo")
     serve.add_argument("--port", type=int, default=8000)
     for name in ("refresh", "watch", "import"):
@@ -33,6 +33,7 @@ def main():
     if args.command == "bootstrap":
         from .review.accounts import bootstrap
         from .storage import Store
+
         bootstrap(Store(p.directory))
     elif args.command == "serve":
         import uvicorn

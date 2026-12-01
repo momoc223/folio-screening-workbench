@@ -1,7 +1,7 @@
 import pytest
 from conftest import signed_client
 
-from screener.web.app import create_app, templates
+from screener.web.app import templates
 
 
 def test_imo_only_single_and_api(provider):

@@ -1,0 +1,48 @@
+{"candidate": "AR3-01", "name": "Mohamed Ould Sarhan", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-01", "name": "Mohamed Ould Marhan", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-02", "name": "مها البستاني", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-02", "name": "مها الدستاني", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-03", "name": "Abdul Karim Al Nahhas", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-03", "name": "Abdul Hakim Al Nahhas", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-04", "name": "سلمى بن مرزوق", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-04", "name": "سلوى بن مرزوق", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-05", "name": "Anas El Qamashi", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-05", "name": "Anas El Hamashi", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-06", "name": "ليلى بنت سلمان", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-06", "name": "ليلى بنت سلطان", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-07", "name": "Muhammad Naguib Al Jawhari", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-07", "name": "Muhammad Najib Al Jawbari", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-08", "name": "ريم ولد شداد", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-08", "name": "ريم بن شداد", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-09", "name": "Abdelkader El Naddaf", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-09", "name": "Abdelkader El Haddad", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-10", "name": "مروان ابن سلامة", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-10", "name": "مروان ابن كرامة", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-11", "name": "Houda Al Fayyadi", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-11", "name": "Houda Al Bayadi", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-12", "name": "نور الدين البحيري", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-12", "name": "نور الدين الجهيري", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-13", "name": "Mohammed Fawaz Al Attar", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-13", "name": "Mohammed Firas Al Attar", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-14", "name": "بشرى بن مسعود", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-14", "name": "بشرى بن مبروك", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-15", "name": "Yahya Ould Ghazal", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-15", "name": "Yahya Ould Hilal", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-16", "name": "عبد العزيز السراج", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-16", "name": "عبد العزيز الفراج", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-17", "name": "Sanaa Al Dabbagh", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-17", "name": "Sanaa Al Sabbagh", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-18", "name": "طارق بن زهوان", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-18", "name": "طارق بن زهران", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-19", "name": "Mariam El Khouzai", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-19", "name": "Mariam El Rouzai", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-20", "name": "نجيب ولد بركات", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-20", "name": "نجيب ولد حركات", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-21", "name": "Abdelhamid El Zayyati", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-21", "name": "Abdelmajid El Zayyati", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-22", "name": "فاطمة الركابي", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-22", "name": "فاطمة الريحاني", "expected": false, "direction": "Arabic to Latin"}
+{"candidate": "AR3-23", "name": "Mustapha Ben Qirtas", "expected": true, "direction": "Latin to Arabic"}
+{"candidate": "AR3-23", "name": "Mustapha Ben Qarnas", "expected": false, "direction": "Latin to Arabic"}
+{"candidate": "AR3-24", "name": "محمد الهادي الصفري", "expected": true, "direction": "Arabic to Latin"}
+{"candidate": "AR3-24", "name": "محمد الهادي الصبري", "expected": false, "direction": "Arabic to Latin"}

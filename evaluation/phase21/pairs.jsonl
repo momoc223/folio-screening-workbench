@@ -1,0 +1,168 @@
+{"candidate": "H21-001", "expected": true, "family": "abbreviations", "group": "H21-001", "pair_id": "H21-001-A", "query": {"kind": "Person", "name": "M. O. Abdallahi"}}
+{"candidate": "H21-001", "expected": false, "family": "abbreviations", "group": "H21-001", "pair_id": "H21-001-B", "query": {"kind": "Person", "name": "Mariam Ag Abdallahi"}}
+{"candidate": "H21-002", "expected": true, "family": "abbreviations", "group": "H21-002", "pair_id": "H21-002-A", "query": {"kind": "Person", "name": "A. N. Kamissoko"}}
+{"candidate": "H21-002", "expected": false, "family": "abbreviations", "group": "H21-002", "pair_id": "H21-002-B", "query": {"kind": "Person", "name": "A. B. Kamissoko"}}
+{"candidate": "H21-003", "expected": true, "family": "abbreviations", "group": "H21-003", "pair_id": "H21-003-A", "query": {"kind": "Person", "name": "Mohd I. Tandina"}}
+{"candidate": "H21-003", "expected": false, "family": "abbreviations", "group": "H21-003", "pair_id": "H21-003-B", "query": {"kind": "Person", "name": "Mohd I. Tangara"}}
+{"candidate": "H21-004", "expected": true, "family": "abbreviations", "group": "H21-004", "pair_id": "H21-004-A", "query": {"kind": "Person", "name": "Abd. Sire Niare"}}
+{"candidate": "H21-004", "expected": false, "family": "abbreviations", "group": "H21-004", "pair_id": "H21-004-B", "query": {"kind": "Person", "name": "Abd. Salif Niare"}}
+{"candidate": "H21-005", "expected": true, "family": "abbreviations", "group": "H21-005", "pair_id": "H21-005-A", "query": {"kind": "Person", "name": "Abd. F. Tabari"}}
+{"candidate": "H21-005", "expected": false, "family": "abbreviations", "group": "H21-005", "pair_id": "H21-005-B", "query": {"kind": "Person", "name": "Abd. R. Tabari"}}
+{"candidate": "H21-006", "expected": true, "family": "abbreviations", "group": "H21-006", "pair_id": "H21-006-A", "query": {"kind": "Person", "name": "K A Kone"}}
+{"candidate": "H21-006", "expected": false, "family": "abbreviations", "group": "H21-006", "pair_id": "H21-006-B", "query": {"kind": "Person", "name": "K S Kone"}}
+{"candidate": "H21-007", "expected": true, "family": "abbreviations", "group": "H21-007", "pair_id": "H21-007-A", "query": {"kind": "Person", "name": "Mohd el Hacen Sabar"}}
+{"candidate": "H21-007", "expected": false, "family": "abbreviations", "group": "H21-007", "pair_id": "H21-007-B", "query": {"kind": "Person", "name": "Mohd el Habib Sabar"}}
+{"candidate": "H21-008", "expected": true, "family": "abbreviations", "group": "H21-008", "pair_id": "H21-008-A", "query": {"kind": "Person", "name": "S.B. Guirassy"}}
+{"candidate": "H21-008", "expected": false, "family": "abbreviations", "group": "H21-008", "pair_id": "H21-008-B", "query": {"kind": "Person", "name": "S.D. Guirassy"}}
+{"candidate": "H21-009", "expected": true, "family": "abbreviations", "group": "H21-009", "pair_id": "H21-009-A", "query": {"kind": "Person", "name": "M O Lassana"}}
+{"candidate": "H21-009", "expected": false, "family": "abbreviations", "group": "H21-009", "pair_id": "H21-009-B", "query": {"kind": "Person", "name": "O M Lassane"}}
+{"candidate": "H21-010", "expected": true, "family": "abbreviations", "group": "H21-010", "pair_id": "H21-010-A", "query": {"kind": "Person", "name": "Abd. Karim Niono"}}
+{"candidate": "H21-010", "expected": false, "family": "abbreviations", "group": "H21-010", "pair_id": "H21-010-B", "query": {"kind": "Person", "name": "Abd. Kassim Niono"}}
+{"candidate": "H21-011", "expected": true, "family": "lineage", "group": "H21-011", "pair_id": "H21-011-A", "query": {"kind": "Person", "name": "Seydou Wuld Kinte"}}
+{"candidate": "H21-011", "expected": false, "family": "lineage", "group": "H21-011", "pair_id": "H21-011-B", "query": {"kind": "Person", "name": "Seydou Ag Kinte"}}
+{"candidate": "H21-012", "expected": true, "family": "lineage", "group": "H21-012", "pair_id": "H21-012-A", "query": {"kind": "Person", "name": "Fadimata, Lamine Ag"}}
+{"candidate": "H21-012", "expected": false, "family": "lineage", "group": "H21-012", "pair_id": "H21-012-B", "query": {"kind": "Person", "name": "Lamine Ould Fadimata"}}
+{"candidate": "H21-013", "expected": true, "family": "lineage", "group": "H21-013", "pair_id": "H21-013-A", "query": {"kind": "Person", "name": "Ibrahim ben Yaliya"}}
+{"candidate": "H21-013", "expected": false, "family": "lineage", "group": "H21-013", "pair_id": "H21-013-B", "query": {"kind": "Person", "name": "Ibrahim bin Yalima"}}
+{"candidate": "H21-014", "expected": true, "family": "lineage", "group": "H21-014", "pair_id": "H21-014-A", "query": {"kind": "Person", "name": "Adama wuld Vallin"}}
+{"candidate": "H21-014", "expected": false, "family": "lineage", "group": "H21-014", "pair_id": "H21-014-B", "query": {"kind": "Person", "name": "Adama Vallin"}}
+{"candidate": "H21-015", "expected": true, "family": "lineage", "group": "H21-015", "pair_id": "H21-015-A", "query": {"kind": "Person", "name": "Ag Telmes Amadou"}}
+{"candidate": "H21-015", "expected": false, "family": "lineage", "group": "H21-015", "pair_id": "H21-015-B", "query": {"kind": "Person", "name": "Amadou Ag Telmet"}}
+{"candidate": "H21-016", "expected": true, "family": "lineage", "group": "H21-016", "pair_id": "H21-016-A", "query": {"kind": "Person", "name": "Moktar ibn Rouahi"}}
+{"candidate": "H21-016", "expected": false, "family": "lineage", "group": "H21-016", "pair_id": "H21-016-B", "query": {"kind": "Person", "name": "Moktar Ould Rouahi"}}
+{"candidate": "H21-017", "expected": true, "family": "lineage", "group": "H21-017", "pair_id": "H21-017-A", "query": {"kind": "Person", "name": "Rehane Yassine ibn"}}
+{"candidate": "H21-017", "expected": false, "family": "lineage", "group": "H21-017", "pair_id": "H21-017-B", "query": {"kind": "Person", "name": "Yassine ben Redane"}}
+{"candidate": "H21-018", "expected": true, "family": "lineage", "group": "H21-018", "pair_id": "H21-018-A", "query": {"kind": "Person", "name": "Wuld Embarék Idriss"}}
+{"candidate": "H21-018", "expected": false, "family": "lineage", "group": "H21-018", "pair_id": "H21-018-B", "query": {"kind": "Person", "name": "Idriss Ag Embarek"}}
+{"candidate": "H21-019", "expected": true, "family": "west_african_surnames", "group": "H21-019", "pair_id": "H21-019-A", "query": {"kind": "Person", "name": "Kadidia Mariam Jallow"}}
+{"candidate": "H21-019", "expected": false, "family": "west_african_surnames", "group": "H21-019", "pair_id": "H21-019-B", "query": {"kind": "Person", "name": "Kadidia Mariam Dallo"}}
+{"candidate": "H21-020", "expected": true, "family": "west_african_surnames", "group": "H21-020", "pair_id": "H21-020-A", "query": {"kind": "Person", "name": "Bocar Yero Djalo"}}
+{"candidate": "H21-020", "expected": false, "family": "west_african_surnames", "group": "H21-020", "pair_id": "H21-020-B", "query": {"kind": "Person", "name": "Bocar Sory Djalo"}}
+{"candidate": "H21-021", "expected": true, "family": "west_african_surnames", "group": "H21-021", "pair_id": "H21-021-A", "query": {"kind": "Person", "name": "Kumba Sadio Kulibali"}}
+{"candidate": "H21-021", "expected": false, "family": "west_african_surnames", "group": "H21-021", "pair_id": "H21-021-B", "query": {"kind": "Person", "name": "Coumba Sadia Kouliba"}}
+{"candidate": "H21-022", "expected": true, "family": "west_african_surnames", "group": "H21-022", "pair_id": "H21-022-A", "query": {"kind": "Person", "name": "Brahima Dramane Kamara"}}
+{"candidate": "H21-022", "expected": false, "family": "west_african_surnames", "group": "H21-022", "pair_id": "H21-022-B", "query": {"kind": "Person", "name": "Brahima Drissa Kamara"}}
+{"candidate": "H21-023", "expected": true, "family": "west_african_surnames", "group": "H21-023", "pair_id": "H21-023-A", "query": {"kind": "Person", "name": "Keita, Nafi Sarata"}}
+{"candidate": "H21-023", "expected": false, "family": "west_african_surnames", "group": "H21-023", "pair_id": "H21-023-B", "query": {"kind": "Person", "name": "Nafi Saran Keta"}}
+{"candidate": "H21-024", "expected": true, "family": "west_african_surnames", "group": "H21-024", "pair_id": "H21-024-A", "query": {"kind": "Person", "name": "Demba Samba Traore"}}
+{"candidate": "H21-024", "expected": false, "family": "west_african_surnames", "group": "H21-024", "pair_id": "H21-024-B", "query": {"kind": "Person", "name": "Samba Demba Traoreh"}}
+{"candidate": "H21-025", "expected": true, "family": "west_african_surnames", "group": "H21-025", "pair_id": "H21-025-A", "query": {"kind": "Person", "name": "Toure Bintou Nafissa"}}
+{"candidate": "H21-025", "expected": false, "family": "west_african_surnames", "group": "H21-025", "pair_id": "H21-025-B", "query": {"kind": "Person", "name": "Bintou Nafisa Traore"}}
+{"candidate": "H21-026", "expected": true, "family": "west_african_surnames", "group": "H21-026", "pair_id": "H21-026-A", "query": {"kind": "Person", "name": "Kadi Nene Diarra"}}
+{"candidate": "H21-026", "expected": false, "family": "west_african_surnames", "group": "H21-026", "pair_id": "H21-026-B", "query": {"kind": "Person", "name": "Nene Kadi Diakara"}}
+{"candidate": "H21-027", "expected": true, "family": "west_african_surnames", "group": "H21-027", "pair_id": "H21-027-A", "query": {"kind": "Person", "name": "Baba Sine Diallo"}}
+{"candidate": "H21-027", "expected": false, "family": "west_african_surnames", "group": "H21-027", "pair_id": "H21-027-B", "query": {"kind": "Person", "name": "Baba Sali Diallo"}}
+{"candidate": "H21-028", "expected": true, "family": "west_african_surnames", "group": "H21-028", "pair_id": "H21-028-A", "query": {"kind": "Person", "name": "Fanta Naba Jallow"}}
+{"candidate": "H21-028", "expected": false, "family": "west_african_surnames", "group": "H21-028", "pair_id": "H21-028-B", "query": {"kind": "Person", "name": "Fanta Naba Dabo"}}
+{"candidate": "H21-029", "expected": true, "family": "arabic_script", "group": "H21-029", "pair_id": "H21-029-A", "query": {"kind": "Person", "name": "Mohamed El Amine El Wardi"}}
+{"candidate": "H21-029", "expected": false, "family": "arabic_script", "group": "H21-029", "pair_id": "H21-029-B", "query": {"kind": "Person", "name": "Mohamed el Amine el Wadi"}}
+{"candidate": "H21-030", "expected": true, "family": "arabic_script", "group": "H21-030", "pair_id": "H21-030-A", "query": {"kind": "Person", "name": "Salma Bint Yasser"}}
+{"candidate": "H21-030", "expected": false, "family": "arabic_script", "group": "H21-030", "pair_id": "H21-030-B", "query": {"kind": "Person", "name": "Salwa bint Yasser"}}
+{"candidate": "H21-031", "expected": true, "family": "arabic_script", "group": "H21-031", "pair_id": "H21-031-A", "query": {"kind": "Person", "name": "Maryam Ould Siraj"}}
+{"candidate": "H21-031", "expected": false, "family": "arabic_script", "group": "H21-031", "pair_id": "H21-031-B", "query": {"kind": "Person", "name": "Maryam Ag Siraj"}}
+{"candidate": "H21-032", "expected": true, "family": "arabic_script", "group": "H21-032", "pair_id": "H21-032-A", "query": {"kind": "Person", "name": "Ahmed Ben Taher"}}
+{"candidate": "H21-032", "expected": false, "family": "arabic_script", "group": "H21-032", "pair_id": "H21-032-B", "query": {"kind": "Person", "name": "Ahmed ben Maher"}}
+{"candidate": "H21-033", "expected": true, "family": "arabic_script", "group": "H21-033", "pair_id": "H21-033-A", "query": {"kind": "Person", "name": "Abd al Rahman el Bakri"}}
+{"candidate": "H21-033", "expected": false, "family": "arabic_script", "group": "H21-033", "pair_id": "H21-033-B", "query": {"kind": "Person", "name": "Abdel Rahman el Badri"}}
+{"candidate": "H21-034", "expected": true, "family": "arabic_script", "group": "H21-034", "pair_id": "H21-034-A", "query": {"kind": "Person", "name": "Zeinab Al Harthi"}}
+{"candidate": "H21-034", "expected": false, "family": "arabic_script", "group": "H21-034", "pair_id": "H21-034-B", "query": {"kind": "Person", "name": "Zeinab al Harbi"}}
+{"candidate": "H21-035", "expected": true, "family": "arabic_script", "group": "H21-035", "pair_id": "H21-035-A", "query": {"kind": "Person", "name": "Moussa Ibn Rafiq"}}
+{"candidate": "H21-035", "expected": false, "family": "arabic_script", "group": "H21-035", "pair_id": "H21-035-B", "query": {"kind": "Person", "name": "Moussa bin Rafikou"}}
+{"candidate": "H21-036", "expected": true, "family": "arabic_script", "group": "H21-036", "pair_id": "H21-036-A", "query": {"kind": "Person", "name": "Youssef El Fairouzi"}}
+{"candidate": "H21-036", "expected": false, "family": "arabic_script", "group": "H21-036", "pair_id": "H21-036-B", "query": {"kind": "Person", "name": "Youssef el Marouzi"}}
+{"candidate": "H21-037", "expected": true, "family": "common_given_surname", "group": "H21-037", "pair_id": "H21-037-A", "query": {"dob": "1980-06-12", "kind": "Person", "name": "Mohamed Camara"}}
+{"candidate": "H21-037", "expected": false, "family": "common_given_surname", "group": "H21-037", "pair_id": "H21-037-B", "query": {"dob": "1960-03-07", "kind": "Person", "name": "Mohamed Camara"}}
+{"candidate": "H21-038", "expected": true, "family": "common_given_surname", "group": "H21-038", "pair_id": "H21-038-A", "query": {"kind": "Person", "name": "Mohd Kalifa Jallow"}}
+{"candidate": "H21-038", "expected": false, "family": "common_given_surname", "group": "H21-038", "pair_id": "H21-038-B", "query": {"kind": "Person", "name": "Mohamed Diallo"}}
+{"candidate": "H21-039", "expected": true, "family": "common_given_surname", "group": "H21-039", "pair_id": "H21-039-A", "query": {"kind": "Person", "name": "Mohd Faouzi Diarra"}}
+{"candidate": "H21-039", "expected": false, "family": "common_given_surname", "group": "H21-039", "pair_id": "H21-039-B", "query": {"kind": "Person", "name": "Mohamed Fadel Diarra"}}
+{"candidate": "H21-040", "expected": true, "family": "common_given_surname", "group": "H21-040", "pair_id": "H21-040-A", "query": {"dob": "1983-06-12", "kind": "Person", "name": "Mohamed Keïta"}}
+{"candidate": "H21-040", "expected": false, "family": "common_given_surname", "group": "H21-040", "pair_id": "H21-040-B", "query": {"dob": "1963-03-07", "kind": "Person", "name": "Mohamed Keïta"}}
+{"candidate": "H21-041", "expected": true, "family": "common_given_surname", "group": "H21-041", "pair_id": "H21-041-A", "query": {"kind": "Person", "name": "Mohd Fousseny Traore"}}
+{"candidate": "H21-041", "expected": false, "family": "common_given_surname", "group": "H21-041", "pair_id": "H21-041-B", "query": {"kind": "Person", "name": "Mohamed Traoré"}}
+{"candidate": "H21-042", "expected": true, "family": "common_given_surname", "group": "H21-042", "pair_id": "H21-042-A", "query": {"kind": "Person", "name": "Mohd Tahirou Toure"}}
+{"candidate": "H21-042", "expected": false, "family": "common_given_surname", "group": "H21-042", "pair_id": "H21-042-B", "query": {"kind": "Person", "name": "Mohamed Tahamou Touré"}}
+{"candidate": "H21-043", "expected": true, "family": "common_given_surname", "group": "H21-043", "pair_id": "H21-043-A", "query": {"dob": "1986-06-12", "kind": "Person", "name": "Mohamed Coulibaly"}}
+{"candidate": "H21-043", "expected": false, "family": "common_given_surname", "group": "H21-043", "pair_id": "H21-043-B", "query": {"dob": "1966-03-07", "kind": "Person", "name": "Mohamed Coulibaly"}}
+{"candidate": "H21-044", "expected": true, "family": "common_given_surname", "group": "H21-044", "pair_id": "H21-044-A", "query": {"kind": "Person", "name": "Mohd Elimane Diallo"}}
+{"candidate": "H21-044", "expected": false, "family": "common_given_surname", "group": "H21-044", "pair_id": "H21-044-B", "query": {"kind": "Person", "name": "Mohamed Djalo"}}
+{"candidate": "H21-045", "expected": true, "family": "arabic_legal_forms", "group": "H21-045", "pair_id": "H21-045-A", "query": {"kind": "Organization", "name": "سديم الياقوت"}}
+{"candidate": "H21-045", "expected": false, "family": "arabic_legal_forms", "group": "H21-045", "pair_id": "H21-045-B", "query": {"kind": "Organization", "name": "شركة سديم الزمرد ذ.م.م"}}
+{"candidate": "H21-046", "expected": true, "family": "arabic_legal_forms", "group": "H21-046", "pair_id": "H21-046-A", "query": {"kind": "Organization", "name": "مدار النخيل"}}
+{"candidate": "H21-046", "expected": false, "family": "arabic_legal_forms", "group": "H21-046", "pair_id": "H21-046-B", "query": {"kind": "Organization", "name": "مؤسسة مدار الخيل"}}
+{"candidate": "H21-047", "expected": true, "family": "arabic_legal_forms", "group": "H21-047", "pair_id": "H21-047-A", "query": {"kind": "Organization", "name": "شركة شذى المرجان"}}
+{"candidate": "H21-047", "expected": false, "family": "arabic_legal_forms", "group": "H21-047", "pair_id": "H21-047-B", "query": {"kind": "Organization", "name": "شذى الريحان ش.م.م"}}
+{"candidate": "H21-048", "expected": true, "family": "arabic_legal_forms", "group": "H21-048", "pair_id": "H21-048-A", "query": {"kind": "Organization", "name": "أطلس الغيم"}}
+{"candidate": "H21-048", "expected": false, "family": "arabic_legal_forms", "group": "H21-048", "pair_id": "H21-048-B", "query": {"kind": "Organization", "name": "أطلس النجم"}}
+{"candidate": "H21-049", "expected": true, "family": "arabic_legal_forms", "group": "H21-049", "pair_id": "H21-049-A", "query": {"kind": "Organization", "name": "Lamis River SARL"}}
+{"candidate": "H21-049", "expected": false, "family": "arabic_legal_forms", "group": "H21-049", "pair_id": "H21-049-B", "query": {"kind": "Organization", "name": "Lamis Ridge LLC"}}
+{"candidate": "H21-050", "expected": true, "family": "arabic_legal_forms", "group": "H21-050", "pair_id": "H21-050-A", "query": {"kind": "Organization", "name": "Dafina Loom Ltd"}}
+{"candidate": "H21-050", "expected": false, "family": "arabic_legal_forms", "group": "H21-050", "pair_id": "H21-050-B", "query": {"kind": "Organization", "name": "Dafina Bloom Ltd"}}
+{"candidate": "H21-051", "expected": true, "family": "arabic_legal_forms", "group": "H21-051", "pair_id": "H21-051-A", "query": {"kind": "Organization", "name": "Prism Dune Joint Stock Company"}}
+{"candidate": "H21-051", "expected": false, "family": "arabic_legal_forms", "group": "H21-051", "pair_id": "H21-051-B", "query": {"kind": "Organization", "name": "Prism Duke Ltd"}}
+{"candidate": "H21-052", "expected": true, "family": "arabic_legal_forms", "group": "H21-052", "pair_id": "H21-052-A", "query": {"kind": "Organization", "name": "Sirocco Vale LLC"}}
+{"candidate": "H21-052", "expected": false, "family": "arabic_legal_forms", "group": "H21-052", "pair_id": "H21-052-B", "query": {"kind": "Organization", "name": "Sirocco Valley LLC"}}
+{"candidate": "H21-053", "expected": true, "family": "arabic_legal_forms", "group": "H21-053", "pair_id": "H21-053-A", "query": {"kind": "Organization", "name": "Sharikat Nacre Juniper"}}
+{"candidate": "H21-053", "expected": false, "family": "arabic_legal_forms", "group": "H21-053", "pair_id": "H21-053-B", "query": {"kind": "Organization", "name": "Nacre Jupiter LLC"}}
+{"candidate": "H21-054", "expected": true, "family": "arabic_legal_forms", "group": "H21-054", "pair_id": "H21-054-A", "query": {"kind": "Organization", "name": "Qamar Finch ذ.م.م"}}
+{"candidate": "H21-054", "expected": false, "family": "arabic_legal_forms", "group": "H21-054", "pair_id": "H21-054-B", "query": {"kind": "Organization", "name": "Qamar Filch LLC"}}
+{"candidate": "H21-055", "expected": true, "family": "latin_legal_forms", "group": "H21-055", "pair_id": "H21-055-A", "query": {"kind": "Organization", "name": "Sahel Viridian Logistics Ltd"}}
+{"candidate": "H21-055", "expected": false, "family": "latin_legal_forms", "group": "H21-055", "pair_id": "H21-055-B", "query": {"kind": "Organization", "name": "Sahel Vermilion Logistics LLC"}}
+{"candidate": "H21-056", "expected": true, "family": "latin_legal_forms", "group": "H21-056", "pair_id": "H21-056-A", "query": {"kind": "Organization", "name": "Delta Fir Ceramics Co."}}
+{"candidate": "H21-056", "expected": false, "family": "latin_legal_forms", "group": "H21-056", "pair_id": "H21-056-B", "query": {"kind": "Organization", "name": "Delta Fur Ceramics SA"}}
+{"candidate": "H21-057", "expected": true, "family": "latin_legal_forms", "group": "H21-057", "pair_id": "H21-057-A", "query": {"kind": "Organization", "name": "Noro Flax Textiles SA"}}
+{"candidate": "H21-057", "expected": false, "family": "latin_legal_forms", "group": "H21-057", "pair_id": "H21-057-B", "query": {"kind": "Organization", "name": "Noro Flux Textiles Limited"}}
+{"candidate": "H21-058", "expected": true, "family": "latin_legal_forms", "group": "H21-058", "pair_id": "H21-058-A", "query": {"kind": "Organization", "name": "Atelier Koba Dyers LLC"}}
+{"candidate": "H21-058", "expected": false, "family": "latin_legal_forms", "group": "H21-058", "pair_id": "H21-058-B", "query": {"kind": "Organization", "name": "Atelier Koba Divers LLC"}}
+{"candidate": "H21-059", "expected": true, "family": "latin_legal_forms", "group": "H21-059", "pair_id": "H21-059-A", "query": {"kind": "Organization", "name": "Tisserins Ochre SARL"}}
+{"candidate": "H21-059", "expected": false, "family": "latin_legal_forms", "group": "H21-059", "pair_id": "H21-059-B", "query": {"kind": "Organization", "name": "Tisserins Ocreux Group"}}
+{"candidate": "H21-060", "expected": true, "family": "latin_legal_forms", "group": "H21-060", "pair_id": "H21-060-A", "query": {"kind": "Organization", "name": "Bambara Slate Mills Ltd"}}
+{"candidate": "H21-060", "expected": false, "family": "latin_legal_forms", "group": "H21-060", "pair_id": "H21-060-B", "query": {"kind": "Organization", "name": "Bambara Silk Mills SARL"}}
+{"candidate": "H21-061", "expected": true, "family": "vessel_former_name", "group": "H21-061", "pair_id": "H21-061-A", "query": {"kind": "Vessel", "name": "Bronze Petrel"}}
+{"candidate": "H21-061", "expected": false, "family": "vessel_former_name", "group": "H21-061", "pair_id": "H21-061-B", "query": {"kind": "Vessel", "name": "Bronze Kestrel"}}
+{"candidate": "H21-062", "expected": true, "family": "vessel_former_name", "group": "H21-062", "pair_id": "H21-062-A", "query": {"kind": "Vessel", "name": "Ochre Mallow"}}
+{"candidate": "H21-062", "expected": false, "family": "vessel_former_name", "group": "H21-062", "pair_id": "H21-062-B", "query": {"kind": "Vessel", "name": "Ochre Marlow"}}
+{"candidate": "H21-063", "expected": true, "family": "vessel_former_name", "group": "H21-063", "pair_id": "H21-063-A", "query": {"kind": "Vessel", "name": "Opaline Reed"}}
+{"candidate": "H21-063", "expected": false, "family": "vessel_former_name", "group": "H21-063", "pair_id": "H21-063-B", "query": {"kind": "Vessel", "name": "Opaline Reef"}}
+{"candidate": "H21-064", "expected": true, "family": "vessel_former_name", "group": "H21-064", "pair_id": "H21-064-A", "query": {"kind": "Vessel", "name": "Marsh Tern"}}
+{"candidate": "H21-064", "expected": false, "family": "vessel_former_name", "group": "H21-064", "pair_id": "H21-064-B", "query": {"kind": "Vessel", "name": "March Tern"}}
+{"candidate": "H21-065", "expected": true, "family": "vessel_former_name", "group": "H21-065", "pair_id": "H21-065-A", "query": {"kind": "Vessel", "name": "Azure Button"}}
+{"candidate": "H21-065", "expected": false, "family": "vessel_former_name", "group": "H21-065", "pair_id": "H21-065-B", "query": {"kind": "Vessel", "name": "Azure Bittern"}}
+{"candidate": "H21-066", "expected": true, "family": "vessel_former_name", "group": "H21-066", "pair_id": "H21-066-A", "query": {"kind": "Vessel", "name": "Linen Plume"}}
+{"candidate": "H21-066", "expected": false, "family": "vessel_former_name", "group": "H21-066", "pair_id": "H21-066-B", "query": {"kind": "Vessel", "name": "Linen Flume"}}
+{"candidate": "H21-067", "expected": true, "family": "imo_only", "group": "H21-067", "pair_id": "H21-067-A", "query": {"id_kind": "imo", "id_value": "9814868", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-067", "expected": false, "family": "imo_only", "group": "H21-067", "pair_id": "H21-067-B", "query": {"id_kind": "imo", "id_value": "9785861", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-068", "expected": true, "family": "imo_only", "group": "H21-068", "pair_id": "H21-068-A", "query": {"id_kind": "imo", "id_value": "9814870", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-068", "expected": false, "family": "imo_only", "group": "H21-068", "pair_id": "H21-068-B", "query": {"id_kind": "imo", "id_value": "9785873", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-069", "expected": true, "family": "imo_only", "group": "H21-069", "pair_id": "H21-069-A", "query": {"id_kind": "imo", "id_value": "9814882", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-069", "expected": false, "family": "imo_only", "group": "H21-069", "pair_id": "H21-069-B", "query": {"id_kind": "imo", "id_value": "9785885", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-070", "expected": true, "family": "imo_only", "group": "H21-070", "pair_id": "H21-070-A", "query": {"id_kind": "imo", "id_value": "9814894", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-070", "expected": false, "family": "imo_only", "group": "H21-070", "pair_id": "H21-070-B", "query": {"id_kind": "imo", "id_value": "9785897", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-071", "expected": true, "family": "imo_only", "group": "H21-071", "pair_id": "H21-071-A", "query": {"id_kind": "imo", "id_value": "9814909", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-071", "expected": false, "family": "imo_only", "group": "H21-071", "pair_id": "H21-071-B", "query": {"id_kind": "imo", "id_value": "9785902", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-072", "expected": true, "family": "imo_only", "group": "H21-072", "pair_id": "H21-072-A", "query": {"id_kind": "imo", "id_value": "9814911", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-072", "expected": false, "family": "imo_only", "group": "H21-072", "pair_id": "H21-072-B", "query": {"id_kind": "imo", "id_value": "9785914", "kind": "Vessel", "name": ""}}
+{"candidate": "H21-073", "expected": true, "family": "passport_corroboration", "group": "H21-073", "pair_id": "H21-073-A", "query": {"id_kind": "passport", "id_value": "HOLD21X0Q", "issuer": "sn", "kind": "Person", "name": "Mariam F. Sissako"}}
+{"candidate": "H21-073", "expected": false, "family": "passport_corroboration", "group": "H21-073", "pair_id": "H21-073-B", "query": {"id_kind": "passport", "id_value": "HOLD21X0QB", "issuer": "sn", "kind": "Person", "name": "Mariam Fanta Sissako"}}
+{"candidate": "H21-074", "expected": true, "family": "passport_corroboration", "group": "H21-074", "pair_id": "H21-074-A", "query": {"id_kind": "passport", "id_value": "HOLD21X1Q", "issuer": "sn", "kind": "Person", "name": "B. Tin Arou"}}
+{"candidate": "H21-074", "expected": false, "family": "passport_corroboration", "group": "H21-074", "pair_id": "H21-074-B", "query": {"id_kind": "passport", "id_value": "HOLD21X1QB", "issuer": "sn", "kind": "Person", "name": "Bela Tin Arou"}}
+{"candidate": "H21-075", "expected": true, "family": "passport_corroboration", "group": "H21-075", "pair_id": "H21-075-A", "query": {"id_kind": "passport", "id_value": "HOLD21X2Q", "issuer": "sn", "kind": "Person", "name": "Eliane Z Marot"}}
+{"candidate": "H21-075", "expected": false, "family": "passport_corroboration", "group": "H21-075", "pair_id": "H21-075-B", "query": {"id_kind": "passport", "id_value": "HOLD21X2QB", "issuer": "sn", "kind": "Person", "name": "Eliane Zita Marot"}}
+{"candidate": "H21-076", "expected": true, "family": "passport_corroboration", "group": "H21-076", "pair_id": "H21-076-A", "query": {"id_kind": "passport", "id_value": "HOLD21X3Q", "issuer": "sn", "kind": "Person", "name": "Remi F Caron"}}
+{"candidate": "H21-076", "expected": false, "family": "passport_corroboration", "group": "H21-076", "pair_id": "H21-076-B", "query": {"id_kind": "passport", "id_value": "HOLD21X3QB", "issuer": "sn", "kind": "Person", "name": "Remi Farid Caron"}}
+{"candidate": "H21-077", "expected": true, "family": "passport_corroboration", "group": "H21-077", "pair_id": "H21-077-A", "query": {"id_kind": "passport", "id_value": "HOLD21X4Q", "issuer": "sn", "kind": "Person", "name": "Issa D Ndaye"}}
+{"candidate": "H21-077", "expected": false, "family": "passport_corroboration", "group": "H21-077", "pair_id": "H21-077-B", "query": {"id_kind": "passport", "id_value": "HOLD21X4QB", "issuer": "sn", "kind": "Person", "name": "Issa Diara Ndaye"}}
+{"candidate": "H21-078", "expected": true, "family": "passport_corroboration", "group": "H21-078", "pair_id": "H21-078-A", "query": {"id_kind": "passport", "id_value": "HOLD21X5Q", "issuer": "sn", "kind": "Person", "name": "Salimata L Dabo"}}
+{"candidate": "H21-078", "expected": false, "family": "passport_corroboration", "group": "H21-078", "pair_id": "H21-078-B", "query": {"id_kind": "passport", "id_value": "HOLD21X5QB", "issuer": "sn", "kind": "Person", "name": "Salimata Lila Dabo"}}
+{"candidate": "H21-079", "expected": true, "family": "punctuation_compounds", "group": "H21-079", "pair_id": "H21-079-A", "query": {"kind": "Organization", "name": "Ardoise Rivage Atelier"}}
+{"candidate": "H21-079", "expected": false, "family": "punctuation_compounds", "group": "H21-079", "pair_id": "H21-079-B", "query": {"kind": "Organization", "name": "Ardoise Village Atelier"}}
+{"candidate": "H21-080", "expected": true, "family": "punctuation_compounds", "group": "H21-080", "pair_id": "H21-080-A", "query": {"kind": "Organization", "name": "Filature Quatre-Feuilles"}}
+{"candidate": "H21-080", "expected": false, "family": "punctuation_compounds", "group": "H21-080", "pair_id": "H21-080-B", "query": {"kind": "Organization", "name": "Quatre Fouilles Filature"}}
+{"candidate": "H21-081", "expected": true, "family": "punctuation_compounds", "group": "H21-081", "pair_id": "H21-081-A", "query": {"kind": "Organization", "name": "Ombre et Ajonc Studio"}}
+{"candidate": "H21-081", "expected": false, "family": "punctuation_compounds", "group": "H21-081", "pair_id": "H21-081-B", "query": {"kind": "Organization", "name": "Ambre et Ajonc Studio"}}
+{"candidate": "H21-082", "expected": true, "family": "punctuation_compounds", "group": "H21-082", "pair_id": "H21-082-A", "query": {"kind": "Organization", "name": "Brin d'Orge Conseil"}}
+{"candidate": "H21-082", "expected": false, "family": "punctuation_compounds", "group": "H21-082", "pair_id": "H21-082-B", "query": {"kind": "Organization", "name": "Brin d'Orme Conseil"}}
+{"candidate": "H21-083", "expected": true, "family": "punctuation_compounds", "group": "H21-083", "pair_id": "H21-083-A", "query": {"kind": "Organization", "name": "Metaux Roche Lavande"}}
+{"candidate": "H21-083", "expected": false, "family": "punctuation_compounds", "group": "H21-083", "pair_id": "H21-083-B", "query": {"kind": "Organization", "name": "Roche Lavande Motels"}}
+{"candidate": "H21-084", "expected": true, "family": "punctuation_compounds", "group": "H21-084", "pair_id": "H21-084-A", "query": {"kind": "Organization", "name": "Trellis and Thimble"}}
+{"candidate": "H21-084", "expected": false, "family": "punctuation_compounds", "group": "H21-084", "pair_id": "H21-084-B", "query": {"kind": "Organization", "name": "Trellis and Timber"}}

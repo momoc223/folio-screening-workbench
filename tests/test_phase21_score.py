@@ -1,10 +1,10 @@
 import json
-from pathlib import Path
+
 import pytest
 
 from screener.datasets import ensure_demo
 from screener.domain import Query, Record
-from screener.matching.score import match, screen
+from screener.matching.score import match
 from screener.providers.local import LocalProvider, build
 
 

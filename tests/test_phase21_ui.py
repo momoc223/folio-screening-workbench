@@ -1,5 +1,6 @@
 import pytest
 from fastapi.testclient import TestClient
+
 from screener.web.app import create_app, templates
 
 
@@ -28,7 +29,7 @@ def test_result_format(number, score, word):
 
 
 def test_imo_only_batch(tmp_path, provider):
-    from screener.batch.jobs import draft, map_rows, enqueue, process_chunk
+    from screener.batch.jobs import draft, enqueue, map_rows, process_chunk
     from screener.storage import Store
 
     store = Store(tmp_path)

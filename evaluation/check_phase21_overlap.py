@@ -29,7 +29,9 @@ def key(name):
     # This deliberately generous linkage key is used only to flag items for review.
     name = unidecode(unicodedata.normalize("NFKC", name)).lower()
     words = re.findall(r"[a-z0-9]+", name)
-    equivalents = dict.fromkeys("mohamed mohammed mohamad mohammad".split(), "muhammad")
+    equivalents = dict.fromkeys(
+        ["mohamed", "mohammed", "mohamad", "mohammad"], "muhammad"
+    )
     equivalents.update(
         ben="bin",
         ibn="bin",
@@ -89,12 +91,12 @@ def audit():
                 name, pool, scorer=fuzz.ratio, score_cutoff=88, limit=None
             ):
                 close.append([kind, name, other, round(similarity, 1)])
-        report[split] = dict(
-            shared_record_ids=sorted(ids & {r["id"] for r in fresh}),
-            shared_identifier_keys=sorted(fi.keys() & oi.keys()),
-            shared_name_keys=sorted(fn.keys() & on.keys()),
-            near_name_pairs=close,
-        )
+        report[split] = {
+            "shared_record_ids": sorted(ids & {r["id"] for r in fresh}),
+            "shared_identifier_keys": sorted(fi.keys() & oi.keys()),
+            "shared_name_keys": sorted(fn.keys() & on.keys()),
+            "near_name_pairs": close,
+        }
     return report
 
 

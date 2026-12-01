@@ -9,7 +9,6 @@ import subprocess
 import sys
 import tempfile
 import zipfile
-from collections import defaultdict
 from pathlib import Path
 
 from check_phase21_overlap import FROZEN, ROOT, read_lines, verify_freeze
@@ -47,10 +46,11 @@ def to_nested(record):
 
 def collect():
     from pydantic import ValidationError
-    from screener.domain import Query, THRESHOLDS
+
+    import screener
+    from screener.domain import THRESHOLDS, Query
     from screener.matching.score import screen
     from screener.providers.local import LocalProvider, build
-    import screener
 
     assert (
         Path(screener.__file__).resolve().is_relative_to(Path(os.environ["PYTHONPATH"]))
@@ -76,7 +76,7 @@ def collect():
                 q = row["query"]
                 try:
                     query = Query(**q)
-                except ValidationError as exc:
+                except ValidationError:
                     if q["name"] or q.get("id_kind") != "imo":
                         raise
                     status, score = "input rejected", None
@@ -221,10 +221,12 @@ def report(cache):
             print(
                 f"- {phase.capitalize()}: {misses} positive retrieval misses among accepted inputs, {rejected} input rejections."
             )
-        print()
+        if split != "frozen":
+            print()
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collect", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument(

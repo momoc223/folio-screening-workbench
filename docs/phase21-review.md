@@ -41,7 +41,7 @@ The last command renders the report from the saved scores. An independent review
 
 ## Verification scope
 
-The accepted archive's HEAD and tag resolve to 1c32d0d. All 55 original tests passed on that checkout. The accepted seen counts reproduced exactly. The updated suite exercises company designators, variant mappings, initials, lineage, rarity, corroboration, index upgrade, input errors, IMO-only batches and score display. A separate upgrade exercise started a batch on v0.2.0, committed one row, restarted under the new engine, and verified the old row byte-for-byte and the source and policy on the resumed row.
+The accepted archive's HEAD and tag resolve to 1c32d0d. All 55 original tests passed on that checkout. The accepted seen counts reproduced exactly. All 90 release tests passed. The updated suite exercises company designators, variant mappings, initials, lineage, rarity, corroboration, index upgrade, input errors, IMO-only batches and score display. A separate upgrade exercise started a batch on v0.2.0, committed one row, restarted under the new engine, and verified the old row byte-for-byte and the source and policy on the resumed row.
 
 The screenshots and both GIFs come from the running fictional demo. The batch walkthrough exercised upload, mapping, preview, completion, filtering, export, row inspection and policy creation. Automated accessibility scans reported zero violations in the seven states tested. [Scan output](phase21-accessibility.json)
 

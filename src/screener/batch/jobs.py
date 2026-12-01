@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from screener.batch.files import FIELDS
 from screener.domain import Query, query_from_fields
 from screener.matching.score import screen
-from screener.providers.local import LocalProvider
+from screener.providers.local import INDEX_VERSION, LocalProvider
 from screener.storage import active_policy, now
 
 
@@ -156,6 +156,14 @@ def process_chunk(store, limit=32, observe=None):
             provider = PinnedProvider(store.directory, row["generation"])
             policy = json.loads(row["policy"])
             try:
+                if json.loads(row["snapshot"]).get("index_version", 1) < INDEX_VERSION:
+                    # Keep the old job's exact source records, even after a live refresh.
+                    upgraded = LocalProvider(store.directory / "batch-indexes" /
+                                             (row["generation"] + f"-v{INDEX_VERSION}"))
+                    with upgraded.lock:
+                        if not upgraded.path.exists():
+                            provider.rebuild_into(upgraded.path, provider.snapshot())
+                    provider = upgraded
                 for task in pending:
                     q = Query.model_validate_json(task["query"])
                     result = screen(provider, q, policy, observe=observe)

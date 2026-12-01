@@ -3,6 +3,7 @@ from rapidfuzz.distance import DamerauLevenshtein, JaroWinkler
 
 from screener.domain import ENGINE, POLICY, THRESHOLDS, Query, Record, ScreeningProvider
 
+from .token_evidence import LINEAGE, distinctive_evidence, initials_agree
 from .names import PARTICLES, form, identifier_key, phonetics
 
 WEIGHTS = {
@@ -15,7 +16,7 @@ WEIGHTS = {
 }
 
 
-def name_evidence(a, b):
+def name_evidence(a, b, kind, counts, total):
     if not a or not b:
         return 0, {}, "No comparable name"
     metrics = {
@@ -33,25 +34,32 @@ def name_evidence(a, b):
         score, rule = 100, "Same comparison tokens"
     elif min(len(left), len(right)) == 1 and len(left) != len(right):
         score, rule = min(68, score), "Partial single-token name cap"
-    elif (set(left) & PARTICLES) != (set(right) & PARTICLES):
-        score, rule = min(87, score), "Different name particles"
-    elif len(left) == len(right) and all(
-        x == y or (min(len(x), len(y)) == 1 and x[0] == y[0])
-        for x, y in zip(left, right)
+    elif kind == "Person" and (set(left) & LINEAGE) and (set(right) & LINEAGE) and (
+        set(left) & LINEAGE != set(right) & LINEAGE
     ):
-        score, rule = max(score, 73), "Compatible initials"
+        score, rule = min(score, 76), "Different explicit lineage particles (cap 76)"
+    elif kind in {"Person", "Organization"} and initials_agree(left, right):
+        score, rule = max(score, 86), "Compatible initials or abbreviation with a full matching token (floor 86)"
+    elif kind == "Person":
+        left_core, right_core = ([t for t in side if t not in LINEAGE] for side in (left, right))
+        if sorted(left_core) == sorted(right_core) and len(left_core) >= 2 and left != right:
+            score, rule = min(90, max(score, 84)), "Same remaining names with a lineage particle omitted (84–90)"
+        else:
+            score, detail = distinctive_evidence(left, right, score, counts, total)
+            if detail:
+                rule = detail
     return score, {k: round(v, 2) for k, v in metrics.items()}, rule
 
 
-def match(query: Query, rec: Record):
+def match(query: Query, rec: Record, *, token_counts=None, corpus_size=0):
     normalized = form(query.name, query.kind)
     best = None
     reliable = {rec.name, *rec.aliases}
     for alias in [rec.name, *rec.aliases, *rec.weak_aliases]:
         candidate = form(alias, query.kind)
-        score, metrics, rule = name_evidence(normalized, candidate)
+        score, metrics, rule = name_evidence(normalized, candidate, query.kind, token_counts or {}, corpus_size)
         if alias not in reliable:
-            score, rule = min(75, score), "Source-designated weak alias cap"
+            score, rule = min(75, score), rule + "; source-designated weak alias (cap 75)"
         if best is None or score > best[0]:
             best = (score, alias, candidate, metrics, rule)
         if score == 100:
@@ -75,7 +83,7 @@ def match(query: Query, rec: Record):
             add(
                 "Date of birth",
                 "Exact date" if full else "Compatible partial date",
-                9 if full else 4,
+                12 if full else 6,
             )
         else:
             add("Date of birth", "Conflicting date", -20)
@@ -135,6 +143,11 @@ def match(query: Query, rec: Record):
     }
 
 
+def match_candidate(query, record, page):
+    return match(query, record, token_counts=page.token_counts,
+                 corpus_size=page.snapshot.get("records", 0))
+
+
 def screen(provider: ScreeningProvider, query: Query, policy=None, *, observe=None):
     page = provider.candidates(query)
     if observe is not None:
@@ -142,7 +155,7 @@ def screen(provider: ScreeningProvider, query: Query, policy=None, *, observe=No
     thresholds = THRESHOLDS if policy is None else policy["thresholds"]
     threshold = thresholds[query.kind]
     ranked = sorted(
-        (match(query, r) for r in page.records),
+        (match_candidate(query, r, page) for r in page.records),
         key=lambda m: (-m["score"], m["record"]["id"]),
     )
     return {

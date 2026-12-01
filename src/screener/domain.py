@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 Kind = Literal["Person", "Organization", "Vessel"]
 IdKind = Literal["imo", "registration", "passport"]
-ENGINE = "1.0"
+ENGINE = "1.1"
 POLICY = "standard-1"
 THRESHOLDS = {"Person": 82, "Organization": 85, "Vessel": 85}
 
@@ -130,6 +130,7 @@ class CandidatePage(BaseModel):
     records: list[Record]
     snapshot: dict
     limited: bool
+    token_counts: dict[str, int] = Field(default_factory=dict)
 
 
 class ScreeningProvider(Protocol):

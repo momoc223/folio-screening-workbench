@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from screener.domain import THRESHOLDS, Query
-from screener.matching.score import match
+from screener.matching.score import match_candidate
 from screener.providers.local import LocalProvider, build
 
 ROOT = Path(__file__).resolve().parent
@@ -48,7 +48,7 @@ def measure(pairs):
             yield {
                 **pair,
                 "kind": q.kind,
-                "score": None if record is None else match(q, record)["score"],
+                "score": None if record is None else match_candidate(q, record, page)["score"],
             }
 
 

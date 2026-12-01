@@ -6,7 +6,7 @@ from pathlib import Path
 
 from screener.datasets import ensure_demo
 from screener.domain import THRESHOLDS, Query
-from screener.matching.score import match
+from screener.matching.score import match_candidate
 from screener.providers.local import LocalProvider
 
 CASES = Path(__file__).with_name("cases.jsonl")
@@ -25,7 +25,7 @@ def evaluate():
             pairs.append(
                 (
                     case["expected"],
-                    match(query, record)["score"] if record else None,
+                    match_candidate(query, record, page)["score"] if record else None,
                     query.kind,
                 )
             )

@@ -18,7 +18,7 @@ from screener.matching.names import form, identifier_key
 from .opensanctions import read_records
 
 LIMIT = 100
-INDEX_VERSION = 1
+INDEX_VERSION = 2
 
 
 def tokens(value):
@@ -33,11 +33,15 @@ def tokens(value):
 
 def build(path, source, fmt, metadata):
     """The caller owns the writer lock. Any exception leaves the active index untouched."""
+    return build_records(path, read_records(source, fmt), metadata)
+
+
+def build_records(path, records, metadata):
     path = Path(path)
     fd, work = tempfile.mkstemp(dir=path.parent, prefix="index-", suffix=".building")
     os.close(fd)
     work = Path(work)
-    skipped = Counter()
+    skipped = Counter(metadata.get("skipped", {}))
     count = 0
     try:
         with closing(sqlite3.connect(work)) as db:
@@ -50,7 +54,7 @@ def build(path, source, fmt, metadata):
                 CREATE VIRTUAL TABLE vocabulary USING fts5vocab(terms, 'row');
                 CREATE TABLE metadata (payload TEXT NOT NULL);
             """)
-            for schema, rec in read_records(source, fmt):
+            for schema, rec in records:
                 if rec is None:
                     skipped[schema] += 1
                     continue
@@ -153,6 +157,13 @@ class LocalProvider:
         with closing(self.connect()) as db:
             return json.loads(db.execute("SELECT payload FROM metadata").fetchone()[0])
 
+    def rebuild_into(self, path, snapshot):
+        """Recompute keys from stored provider records, preserving the source vintage."""
+        with closing(self.connect()) as db:
+            rows = db.execute("SELECT kind,payload FROM record ORDER BY rowid")
+            build_records(path, ((kind, Record.model_validate_json(payload))
+                                 for kind, payload in rows), snapshot)
+
     def candidates(self, query: Query):
         keys = sorted(tokens(form(query.name, query.kind)))
         compatible = (
@@ -199,6 +210,14 @@ class LocalProvider:
                 ).fetchall()
                 limited |= len(rows) > LIMIT
                 rids.update(r[0] for r in rows[:LIMIT])
+            # The contentless index contains a term at most once per source record.
+            # Looking up submitted tokens once avoids a corpus scan per comparison.
+            terms = [k for k in keys if k.startswith("t")]
+            counts = {}
+            if terms and query.kind == "Person":
+                marks = ",".join("?" for _ in terms)
+                counts = {term[1:]: count for term, count in db.execute(
+                    f"SELECT term,doc FROM vocabulary WHERE term IN ({marks})", terms)}
             records = []
             ordered = sorted(rids)
             for start in range(0, len(ordered), 400):
@@ -209,4 +228,4 @@ class LocalProvider:
                     (*compatible, *group),
                 )
                 records.extend(Record.model_validate_json(r[0]) for r in rows)
-        return CandidatePage(records=records, snapshot=snapshot, limited=limited)
+        return CandidatePage(records=records, snapshot=snapshot, limited=limited, token_counts=counts)

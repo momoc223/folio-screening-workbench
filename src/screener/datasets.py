@@ -27,7 +27,7 @@ def configured_collection():
 
 
 def ensure_demo(p):
-    if not p.path.exists():
+    if not p.path.exists() or p.snapshot().get("index_version", 1) < INDEX_VERSION:
         with p.lock:
             if not p.path.exists():
                 build(
@@ -44,6 +44,11 @@ def ensure_demo(p):
                         "checksum": hashlib.sha256(SEED.read_bytes()).hexdigest(),
                     },
                 )
+            else:
+                snapshot = p.snapshot()
+                if snapshot.get("index_version", 1) < INDEX_VERSION:
+                    p.rebuild_into(p.path, snapshot)
+
 
 
 def refresh(p, collection, fmt="json"):

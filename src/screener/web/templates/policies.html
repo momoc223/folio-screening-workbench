@@ -16,7 +16,7 @@
 <div class="field-grid">{% for k,label,n in [('Person','Individual',82),('Organization','Organisation',85),('Vessel','Vessel',85)] %}<div class="field"><label for="policy-{{ k }}">{{ label }} threshold</label>{{ issue("policy-"+k) }}<input {{ invalid("policy-"+k) }} type="number" id="policy-{{ k }}" name="{{ k }}" min="0" max="100" required value="{{ entered.get(k,current.standard.thresholds[k]) }}"></div>{% endfor %}</div>
 <div class="field"><label for="effective">Effective time</label><p id="effective-hint" class="hint">Leave blank for immediate use, or enter a future ISO time with an offset, such as 2030-01-01T09:00:00-05:00.</p>{{ issue("effective") }}<input {{ invalid("effective") }} type="text" id="effective" name="effective" value="{{ entered.get('effective','') }}" aria-describedby="effective-hint"></div>
 <div class="field"><label for="reason">Reason for change</label>{{ issue("reason") }}<input {{ invalid("reason") }} type="text" value="{{ entered.get('reason','') }}" name="reason" id="reason" required maxlength="500"></div>
-<div class="field"><label for="token">Administrator token</label><p class="hint" id="author-hint">This change will be recorded under {{ author }}.</p>{{ issue("token") }}<input {{ invalid("token") }} type="password" name="token" id="token" required autocomplete="off" aria-describedby="author-hint"></div>
+<p>This change will be recorded under {{ author }}.</p>
 <button class="primary">Create policy version</button></form>
-{% else %}<p>Read-only. To enable changes, configure the local administrator credential and restart the app. See the setup guide.</p>{% endif %}
+{% else %}<p>An administrator can create a new version.</p>{% endif %}
 {% endblock %}

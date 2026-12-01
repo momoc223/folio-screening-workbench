@@ -1,10 +1,10 @@
-from fastapi.testclient import TestClient
+from conftest import signed_client
 
 from screener.web.app import create_app
 
 
 def test_analyst_and_api_share_evidence(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         q = {"name": "محمد ولد النوري", "kind": "Person"}
         hit = client.post("/api/v1/search", json=q).json()["matches"][0]
         page = client.post("/search", data=q)
@@ -21,7 +21,7 @@ def test_analyst_and_api_share_evidence(provider):
 
 
 def test_invalid_forms_and_empty_result(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         assert (
             client.post(
                 "/search", data={"name": "Example", "dob": "2025-13"}
@@ -42,7 +42,7 @@ def test_invalid_forms_and_empty_result(provider):
 
 
 def test_field_errors_have_summary_links_and_preserve_input(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         response = client.post(
             "/search",
             data={"name": "Test name", "dob": "2023-02-30", "country": "Invalidland"},
@@ -57,7 +57,7 @@ def test_field_errors_have_summary_links_and_preserve_input(provider):
 
 
 def test_inferred_imo_and_model_level_error_links(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         payload = {"name": "Another vessel", "kind": "Vessel", "id_value": "9876543"}
         response = client.post("/search", data=payload)
         assert response.status_code == 200 and "Cobalt Meridian" in response.text
@@ -67,7 +67,7 @@ def test_inferred_imo_and_model_level_error_links(provider):
 
 
 def test_correct_issuer_error_and_refine_without_query_string(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         response = client.post("/search", data={"name": "Example", "issuer": "MR"})
         assert response.status_code == 422 and 'href="#id_value"' in response.text
         response = client.post(

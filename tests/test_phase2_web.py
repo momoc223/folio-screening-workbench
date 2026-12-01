@@ -4,13 +4,13 @@ import time
 from html import unescape
 from re import search
 
-from fastapi.testclient import TestClient
+from conftest import signed_client
 
 from screener.web.app import create_app
 
 
 def test_batch_ui_to_filtered_export(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         assert client.get("/batches/template/xlsx").content[:2] == b"PK"
         bad = client.post("/batches", files={"file": ("test.xlsx", b"oops")})
         assert bad.status_code == 422
@@ -46,7 +46,7 @@ def test_batch_ui_to_filtered_export(provider):
 
 def test_admin_writes_and_single_search_policy(provider, monkeypatch):
     monkeypatch.delenv("FOLIO_ADMIN_TOKEN", raising=False)
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         values = {
             "appetite": "standard",
             "Person": "84",
@@ -55,18 +55,9 @@ def test_admin_writes_and_single_search_policy(provider, monkeypatch):
             "reason": "Review thresholds",
         }
         assert client.post("/policies", data=values).status_code == 403
-        monkeypatch.setenv("FOLIO_ADMIN_TOKEN", "testing-only")
-        monkeypatch.setenv("FOLIO_ADMIN_AUTHOR", "Fictional administrator")
-        assert (
-            client.post("/policies", data={**values, "token": "incorrect"}).status_code
-            == 403
-        )
-        response = client.post("/policies", data={**values, "token": "testing-only"})
-        assert (
-            "standard-2 (active)" in response.text
-            and "Fictional administrator" in response.text
-        )
-        assert "testing-only" not in response.text
+    with signed_client(provider, "Admin","author") as client:
+        response = client.post("/policies",data=values)
+        assert "standard-2 (active)" in response.text and "author" in response.text
         query = {"name": "Northglass Dawn", "kind": "Vessel"}
         result = client.post("/api/v1/search", json=query).json()
         assert result["policy"] == "standard-2" and result["threshold"] == 87
@@ -83,7 +74,7 @@ def test_admin_writes_and_single_search_policy(provider, monkeypatch):
 
 
 def test_browser_form_with_referrer_suppression(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         route = "/search"
         assert (
             client.post(
@@ -118,7 +109,7 @@ def test_progress_page_reports_committed_rows_while_worker_is_busy(provider, mon
         return actual_screen(provider, query, policy, **kwargs)
 
     monkeypatch.setattr(jobs, "screen", pause_second)
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         upload = client.post("/batches", files={"file": ("two.csv", b"name\nFirst customer\nSecond customer")})
         path = upload.url.path.removesuffix("/mapping")
         preview = client.post(path+"/mapping", data={"name":"0"})

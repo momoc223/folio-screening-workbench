@@ -1,11 +1,11 @@
 import pytest
-from fastapi.testclient import TestClient
+from conftest import signed_client
 
 from screener.web.app import create_app, templates
 
 
 def test_imo_only_single_and_api(provider):
-    with TestClient(create_app(provider)) as client:
+    with signed_client(provider) as client:
         values = {"kind": "Vessel", "id_value": "9876543"}
         response = client.post("/search", data=values)
         assert response.status_code == 200

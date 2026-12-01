@@ -38,6 +38,7 @@
       </fieldset>
       {{ field('name','Name','Enter the full name or a known alias, in its original script or transliteration. For a vessel, an IMO number alone is enough.',180) }}
       <h2 class="section-start">Optional details</h2>
+      {{ field('customer_ref','Customer reference','Use the stable ID from your customer system to enable a specific false-positive suppression.',80) }}
       <div class="field-grid">
         {{ field('dob','Date of birth','Use YYYY, YYYY-MM or YYYY-MM-DD.',10) }}
         {{ field('country','Country','Use a country name or ISO code.') }}

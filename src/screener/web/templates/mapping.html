@@ -2,7 +2,7 @@
 <h1>Map columns</h1><p>{{ item.filename }} · Match each screening field to a file column. Unmapped entity types default to Individual. For an IMO-only search, map the vessel type and identifier columns.</p>
 {% if error %}<div class="error-summary" id="error-summary" tabindex="-1" role="alert"><h2>There is a problem</h2><a href="#map-name">{{ error }}</a></div>{% endif %}
 <form method="post" class="measure">
-{% set labels={'name':'Name','kind':'Entity type','dob':'Date of birth','country':'Country','gender':'Gender','id_value':'Identifier number','issuer':'Issuing country'} %}
+{% set labels={'name':'Name','kind':'Entity type','dob':'Date of birth','country':'Country','gender':'Gender','id_value':'Identifier number','issuer':'Issuing country','customer_ref':'Customer reference'} %}
 <div class="field-grid">
 {% for field in fields %}<div class="field"><label for="map-{{ field }}">{{ labels[field] }}</label>
 <select id="map-{{ field }}" name="{{ field }}"><option value="">Choose a column</option>

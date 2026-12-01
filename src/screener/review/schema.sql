@@ -38,3 +38,6 @@ CREATE INDEX IF NOT EXISTS list_source_index ON alert_sources(source,alert_id);
 CREATE TABLE IF NOT EXISTS suppression_checks(rule_id INTEGER PRIMARY KEY REFERENCES suppressions, generation TEXT NOT NULL);
 CREATE TRIGGER IF NOT EXISTS report_no_update BEFORE UPDATE ON report_files BEGIN SELECT RAISE(ABORT,'Archived report'); END;
 CREATE TRIGGER IF NOT EXISTS report_no_delete BEFORE DELETE ON report_files BEGIN SELECT RAISE(ABORT,'Archived report'); END;
+CREATE TRIGGER IF NOT EXISTS search_no_replace BEFORE INSERT ON searches
+ WHEN EXISTS(SELECT 1 FROM searches WHERE id=NEW.id OR (job=NEW.job AND row_number=NEW.row_number))
+ BEGIN SELECT RAISE(ABORT,'Historical evidence'); END;

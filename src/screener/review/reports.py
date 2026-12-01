@@ -1,11 +1,14 @@
 """Render saved evidence and persist each exported revision for exact retrieval."""
+import io
+import re
 import hashlib
 import json
 from pathlib import Path
 from fastapi import HTTPException
 from fpdf import FPDF
 from fpdf.enums import XPos,YPos
-from screener.batch.files import spreadsheet
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
 from screener.review.audit import event
 from screener.review.workflow import case,alert
 from screener.storage import now
@@ -24,7 +27,7 @@ def evidence(db,kind,ident):
     body={"Report":f"{kind.capitalize()} {ident}","Search":sid,"Captured (UTC)":s["created"],
           "Screened by":s["actor"],"Submitted details":saved["query"],"Data release":saved["snapshot"],
           "Policy":json.loads(s["policy"]),"Threshold":saved["threshold"],"Engine":saved["engine"],
-          "Candidate count":saved["candidate_count"],"Candidate limit reached":saved["limited"],
+          "Referral count":len(saved["matches"]), "Candidate count":saved["candidate_count"],"Candidate limit reached":saved["limited"],
           "Highest score":saved["highest_score"],"Matches":[]}
     if s["job"]: body.update({"Batch":s["job"],"File row":s["row_number"]})
     for a in db.execute("SELECT * FROM alerts WHERE search_id=? ORDER BY position",(sid,)):
@@ -51,9 +54,60 @@ def fields(value,label=""):
     elif value not in (None,"",[]):
         yield label,value
 
+def summary(body):
+    query = body["Submitted details"]
+    yield "Report",body["Report"]
+    yield "Submitted name or IMO",query.get("name") or query.get("id_value","")
+    yield "Screened by",body["Screened by"]
+    yield "Captured (UTC)",body["Captured (UTC)"]
+    yield "Provider",body["Data release"].get("provider","Local index")
+    yield "Data version",body["Data release"]["version"]
+    yield "Policy",body["Policy"]["version"]
+    yield "Referral threshold",body["Threshold"]
+    yield "Referrals",body["Referral count"]
+    for item in body["Matches"]:
+        hit=item["Evidence"]
+        yield "Listed name",hit["record"]["name"]
+        yield "Score",hit["score"]
+        yield "Review status",item["Review status"]
+        for field, label in (("decision","Decision"),("comment","Reason"),("decided_by","Decision by"),
+                             ("proposed","Decision time (UTC)"),("approved_by","Approved by"),("approved","Approval time (UTC)")):
+            if item.get("Case",{}).get(field):
+                yield label,item["Case"][field]
+
+
+def report_book(body):
+    book=Workbook()
+    book.remove(book.active)
+    for title,rows in (("Summary",summary(body)),("Evidence",fields(body))):
+        sheet=book.create_sheet(title)
+        sheet.append(["Evidence field","Historical value"])
+        for label,value in rows:
+            # Make nonprinting input visible and retain long source values across cells.
+            if isinstance(value,str):
+                value=re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]",lambda m:f"U+{ord(m[0]):04X}",value)
+                parts=[value[n:n+30000] for n in range(0,len(value),30000)] or [""]
+            else:
+                parts=[value]
+            for n,part in enumerate(parts):
+                sheet.append([label if not n else label+" (continued)",part])
+                cell=sheet.cell(sheet.max_row,2)
+                if isinstance(part,str): cell.data_type="s"
+                cell.alignment=Alignment(wrap_text=True,vertical="top")
+        sheet.freeze_panes="A2"
+        sheet.auto_filter.ref=sheet.dimensions
+        sheet.column_dimensions["A"].width=52
+        sheet.column_dimensions["B"].width=76
+        for cell in sheet[1]:
+            cell.font=Font(color="FFFFFF",bold=True)
+            cell.fill=PatternFill("solid",fgColor="243440")
+    stream=io.BytesIO()
+    book.save(stream)
+    return stream.getvalue()
+
+
 def render(body,fmt):
-    rows=list(fields(body))
-    if fmt=="xlsx": return spreadsheet("xlsx",[("Evidence field","Historical value"),*rows])
+    if fmt=="xlsx": return report_book(body)
     pdf=FPDF()
     pdf.add_font("Evidence",fname=str(Path(__file__).parent/"fonts/DejaVuSans.ttf"))
     pdf.set_text_shaping(True)
@@ -61,7 +115,13 @@ def render(body,fmt):
     pdf.add_page()
     pdf.set_font("Evidence",size=16)
     pdf.cell(text="Folio screening evidence",new_x=XPos.LMARGIN,new_y=YPos.NEXT)
-    for label,value in rows:
+    pdf.set_font("Evidence",size=10)
+    for label,value in summary(body):
+        pdf.multi_cell(0,6,f"{label}: {value}",new_x=XPos.LMARGIN,new_y=YPos.NEXT)
+    pdf.add_page()
+    pdf.set_font("Evidence",size=14)
+    pdf.cell(text="Historical evidence",new_x=XPos.LMARGIN,new_y=YPos.NEXT)
+    for label,value in fields(body):
         pdf.set_font("Evidence",size=8)
         pdf.set_text_color(65,65,65)
         pdf.multi_cell(0,4,label,new_x=XPos.LMARGIN,new_y=YPos.NEXT)

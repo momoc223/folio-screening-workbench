@@ -1,6 +1,5 @@
 """Named local accounts, server-side sessions and role checks on matched routes."""
 import hashlib
-import os
 import re
 import secrets
 import sqlite3
@@ -44,7 +43,8 @@ def digest(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
 def login(store,username,password):
-    username=username.strip().lower()[:48]
+    username=username.strip().lower()
+    if len(username)>48: return None
     with store.connect(write=True) as db:
         user=db.execute("SELECT * FROM users WHERE username=?",(username,)).fetchone()
         if user and user["locked_until"]>now(): return None
@@ -82,11 +82,19 @@ def authorize(request:Request):
     allowed=set(ROLES)
     if route.startswith("/admin") or (route=="/policies" and request.method=="POST"):
         allowed={"Admin"}
-    elif route.endswith("/approve"):
-        allowed=APPROVERS
     elif route in ("/audit","/api/v1/audit"):
         allowed={"Auditor","Admin"}
     elif request.method!="GET" and route!="/logout":
         allowed=STAFF
     if role not in allowed:
         raise HTTPException(403,"Your role cannot perform this action.")
+
+def change_access(db,actor,username,role,active):
+    if role not in ROLES: raise ValueError("Choose a local role.")
+    if username==actor and (role!="Admin" or not active):
+        raise ValueError("Keep your own administrator account active.")
+    prior=db.execute("SELECT role,active FROM users WHERE username=?",(username,)).fetchone()
+    if not prior: raise ValueError("Unknown account.")
+    db.execute("UPDATE users SET role=?,active=? WHERE username=?",(role,int(active),username))
+    db.execute("DELETE FROM sessions WHERE username=?",(username,))
+    event(db,actor,"user.access",username,old_role=prior["role"],role=role,active=active)

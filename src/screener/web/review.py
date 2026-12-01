@@ -66,7 +66,9 @@ def review_routes(store,page):
             name=str(f.get("username","")); pw=str(f.get("password",""))
         token=await run_in_threadpool(accounts.login,store,name,pw)
         if not token: return page(request,"login.html",error="Sign-in failed. Check your details or try again in five minutes.",status=401)
-        response=redirect("/")
+        with store.connect() as db:
+            role=db.execute("SELECT role FROM users WHERE username=?",(name.strip().lower(),)).fetchone()[0]
+        response=redirect({"Reviewer":"/queue?state=Pending+approval","Auditor":"/audit","Admin":"/admin"}.get(role,"/"))
         response.set_cookie(accounts.COOKIE,token,httponly=True,samesite="strict",max_age=28800,secure=os.getenv("FOLIO_SECURE_COOKIE")=="1")
         return response
     @router.post("/logout")
@@ -91,6 +93,15 @@ def review_routes(store,page):
                     accounts.add_user(db,person(request),str(f.get("username","")),str(f.get("role","")),str(f.get("password","")))
             except ValueError as exc: return admin(request,str(exc))
         return redirect("/admin")
+    @router.post("/admin/access")
+    async def access(request:Request):
+        async with request.form(max_fields=3,max_files=0) as f:
+            try:
+                with store.connect(write=True) as db:
+                    accounts.change_access(db,person(request),str(f.get("username","")),str(f.get("role","")),f.get("active")=="yes")
+            except ValueError as exc: return admin(request,str(exc))
+        return redirect("/admin")
+
     @router.post("/admin/four-eyes")
     async def configure(request:Request):
         async with request.form() as f:
@@ -139,7 +150,7 @@ def review_routes(store,page):
         with store.connect() as db: return details(db,aid)
     def case_page(request,aid,error=None,status=200,entered=None):
         with store.connect() as db: data=details(db,aid)
-        return page(request,"case.html",**data,error=error,status=status,entered=entered or {})
+        return page(request,"case.html",snapshot=data["result"]["snapshot"],**data,error=error,status=status,entered=entered or {})
     @router.get("/alerts/{aid}")
     def show(request:Request,aid:int): return case_page(request,aid)
 

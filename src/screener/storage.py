@@ -96,6 +96,7 @@ class Store:
                         json.dumps(thresholds),
                     ),
                 )
+                event(db,"Folio","policy.initialised",f"{appetite}-1",thresholds=thresholds)
 
 
 def policy_dict(row):

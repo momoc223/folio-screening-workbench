@@ -52,7 +52,7 @@ VARIANTS = {
     "youssef": "yusuf",
     "yousef": "yusuf",
 }
-TITLES = {"mr", "mrs", "ms", "dr", "prof", "mme", "m", "sheikh"}
+TITLES = {"mr", "mrs", "ms", "dr", "prof", "mme", "sheikh"}
 SUFFIXES = {
     "limited",
     "ltd",
@@ -70,13 +70,54 @@ PARTICLES = {"bin", "al", "ould", "ag", "abd"}
 STOP = {"the", "of", "and"}
 
 
+# Legal designators are meaningful only at an organisation name boundary.
+def fold(value):
+    return "".join(c for c in unicodedata.normalize("NFKD", value.casefold())
+                   if not unicodedata.combining(c) and c != "ـ")
+
+
+_ARABIC_FORMS = (
+    r"شركة|الشركة|مؤسسة|المؤسسة|شركه|ذات\s+مسؤولية\s+محدودة|"
+    r"ذات\s+المسؤولية\s+المحدودة|محدودة\s+المسؤولية|"
+    r"(?:ال)?مساهمة(?:\s+(?:عامة|خاصة|مقفلة))?|"
+    r"(?:ذ|ش)\s*[.٫]\s*م\s*[.٫]\s*م\.?"
+)
+_LATIN_FORMS = (
+    r"(?:al\s+)?(?:sharik(?:a|ah|at)|sherikat|charikat|mu['’]?assas(?:a|ah|at))|"
+    r"joint[ -]+stock(?: company)?|limited liability company|"
+    r"societe (?:anonyme|a responsabilite limitee)|"
+    r"(?:al[ -])?musahama(?:h)?|"
+    r"s\.a\.r\.l\.?|l\.l\.c\.?|s\.a\.?|"
+    + "|".join(sorted(SUFFIXES | {"sas"}, key=len, reverse=True))
+)
+_LEGAL = fold(_ARABIC_FORMS) + "|" + _LATIN_FORMS
+_PREFIX = re.compile(r"^(?:" + _LEGAL + r")(?!\w)")
+_SUFFIX = re.compile(r"(?<!\w)(?:" + _LEGAL + r")$")
+_EDGE = " .,،-–()"
+
+
+def business_core(value):
+    while value:
+        reduced = _SUFFIX.sub("", _PREFIX.sub("", value.strip(_EDGE))).strip(_EDGE)
+        if reduced == value:
+            break
+        value = reduced
+    return value
+
+
+PERSON_VARIANTS = {
+    "mohd": "muhammad", "mhd": "muhammad",
+    "jallow": "diallo", "djalo": "diallo",
+    "kulibali": "coulibaly", "koulibaly": "coulibaly",
+    "kamara": "camara", "diara": "diarra",
+}
+
+
 @lru_cache(maxsize=24000)
 def form(name, kind):
-    folded = "".join(
-        c
-        for c in unicodedata.normalize("NFKD", name.casefold())
-        if not unicodedata.combining(c) and c != "ـ"
-    )
+    folded = fold(name)
+    if kind == "Organization":
+        folded = business_core(folded)
     folded = re.sub(r"[\u0621-\u064a]+", lambda m: ARABIC.get(m[0], m[0]), folded)
     latin = unidecode(folded).casefold()
     latin = re.sub(
@@ -90,6 +131,7 @@ def form(name, kind):
         meaningful = [w for w in words if w not in STOP]
         words = meaningful or words
     if kind == "Person":
+        words = [PERSON_VARIANTS.get(w, w) for w in words]
         while len(words) > 1 and words[0] in TITLES:
             words.pop(0)
     return " ".join(words)

@@ -9,7 +9,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse
 from pydantic import ValidationError
 
-from screener.domain import Query, query_from_fields
+from screener.domain import query_from_fields
 from screener.monitoring import enrol
 from screener.providers.adapters import NAMES, ProviderError, check, registry, selected
 from screener.review.audit import event

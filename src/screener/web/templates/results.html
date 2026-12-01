@@ -5,6 +5,8 @@
   <h1>Search results</h1>
   <p class="lead">Results for <strong dir="auto">{{ result.query.name or ('IMO ' ~ result.query.id_value|replace('IMO ', '')) }}</strong></p>
   <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · Data as of {{ snap.source_date|display_time }}</p>
+  {% if result.trade %}<p><a href="/trade/{{ result.trade.id }}">Transaction {{ result.trade.reference }}</a> · {{ result.trade.party }}</p>{% endif %}
+  {% if result.monitoring %}<p>Monitoring list · {{ result.monitoring.list }}</p>{% endif %}
   {% include "provider_outcomes.html" %}
   {% if result.search_id %}<p>Search {{ result.search_id }} · <a href="/reports/search/{{ result.search_id }}/pdf">Download search PDF</a> · <a href="/reports/search/{{ result.search_id }}/xlsx">Download search Excel</a></p>{% endif %}
   {% if batch %}<p>Batch row {{ row_number }} · <a href="/batches/{{ batch.id }}">Back to batch results</a></p>{% elif not historical %}
@@ -27,7 +29,7 @@
             <tr class="match">
               <th scope="row" dir="auto">{{ r.name }}{% if hit.provider %}<br><small>{{ hit.provider }}</small>{% endif %}</th>
               <td><span class="mobile-label" aria-hidden="true">Score</span>{{ hit.score|score_text }}</td>
-              <td><span class="mobile-label" aria-hidden="true">Decision status</span>{% set alert=linked_alerts[loop.index0] if linked_alerts else none %}{% if alert %}<a href="/alerts/{{ alert.id }}">{{ alert.state }} · {{ 'Alert' if alert.state in ['Open','Suppressed'] else 'Case' }} {{ alert.id }}</a>{% else %}Historical referral{% endif %}</td>
+              <td><span class="mobile-label" aria-hidden="true">Decision status</span>{% set alert=linked_alerts[loop.index0] if linked_alerts else none %}{% if alert %}<a href="/alerts/{{ alert.id }}">{{ alert.state }} · {{ 'Alert' if alert.state in ['Open','Suppressed'] else 'Case' }} {{ alert.id }}</a>{% elif hit.existing_alert_id %}<a href="/alerts/{{ hit.existing_alert_id }}">Existing alert {{ hit.existing_alert_id }}</a>{% else %}Historical referral{% endif %}</td>
               <td><span class="mobile-label" aria-hidden="true">List type</span>{% for t in r.topics %}{{ {'sanction':'Sanctions','role.pep':'Politically exposed person'}.get(t,t) }}{{ ', ' if not loop.last }}{% else %}Unspecified{% endfor %}</td>
             </tr>
             <tr><td colspan="4" class="explanation">

@@ -8,7 +8,8 @@ PAGE_SIZE = 50
 def counts(db, job):
     r = db.execute(
         """SELECT count(*) AS total,count(query) AS valid,count(error) AS invalid,
-                       count(result) AS done FROM rows WHERE job=?""",
+                       count(result) AS done,
+                       count(CASE WHEN json_extract(result,'$.completed')<json_extract(result,'$.requested') THEN 1 END) AS incomplete FROM rows WHERE job=?""",
         (job,),
     ).fetchone()
     return dict(r)
@@ -19,7 +20,7 @@ def filters(params):
     if (
         values["band"] not in ("", *BANDS)
         or values["kind"] not in ("", "Person", "Organization", "Vessel")
-        or values["decision"] not in ("", "yes", "no")
+        or values["decision"] not in ("", "yes", "no", "incomplete")
         or len(values["topic"]) > 150
     ):
         raise ValueError("Choose a supported results filter.")
@@ -40,8 +41,14 @@ def result_rows(db, job, options, page=None):
         terms.append("EXISTS(SELECT 1 FROM json_each(o.topics) WHERE value=?)")
         args.append(options["topic"])
     if options["decision"]:
-        terms.append("referred=?")
-        args.append(int(options["decision"] == "yes"))
+        complete = "coalesce(json_extract(s.result,'$.completed'),1)=coalesce(json_extract(s.result,'$.requested'),1)"
+        if options["decision"] == "incomplete":
+            terms.append("NOT (" + complete + ")")
+        else:
+            terms.append("referred=?")
+            args.append(int(options["decision"] == "yes"))
+            if options["decision"] == "no":
+                terms.append(complete)
     where = " AND ".join(terms)
     statement = f"""SELECT o.*,a.id AS alert_id,a.state AS review_state,a.source AS provider,
         json_extract(s.result,'$.matches['||o.pos||'].data_version') AS data_version,

@@ -71,7 +71,7 @@ def create_app(p=None):
 
     app = FastAPI(
         title="Folio Screening Workbench",
-        version="0.3.0",
+        version="0.4.0",
         dependencies=[Depends(authorize)],
         lifespan=lifespan,
         docs_url=None,

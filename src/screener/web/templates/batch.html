@@ -13,7 +13,7 @@
 {% if count.valid %}<form method="post" action="/batches/{{ item.id }}/start" class="measure section-start"><input type="hidden" name="preview" value="{{ item.mapping }}">{% include "provider_choices.html" %}{% include "appetite.html" %}<button class="primary">Screen {{ count.valid }} valid {{ count.valid|row_word }}</button></form>{% endif %}
 {% else %}
 <p id="batch-status"><span id="job-state">{{ item.status|capitalize }}</span> · <span id="processed">{{ count.done }}</span> of {{ count.valid }} valid {{ count.valid|row_word }} screened · {{ count.invalid }} invalid {{ count.invalid|row_word }} skipped</p>
-{% if policy %}<p class="context">Policy {{ policy.version }} · Individual {{ policy.thresholds.Person|score_text }} · Organisation {{ policy.thresholds.Organization|score_text }} · Vessel {{ policy.thresholds.Vessel|score_text }}</p>{% endif %}
+{% if count.incomplete %}<p class="notice">{{ count.incomplete }} {{ count.incomplete|row_word }} with incomplete provider coverage. <a href="?decision=incomplete">See incomplete rows</a></p>{% endif %}{% if policy %}<p class="context">Policy {{ policy.version }} · Individual {{ policy.thresholds.Person|score_text }} · Organisation {{ policy.thresholds.Organization|score_text }} · Vessel {{ policy.thresholds.Vessel|score_text }}</p>{% endif %}
 {% if item.status in ['queued','running'] %}
 <label for="batch-progress">Screening progress</label>
 <progress id="batch-progress" value="{{ count.done }}" max="{{ count.valid }}" data-job="{{ item.id }}"></progress>
@@ -24,7 +24,7 @@
   <div><label for="band">Score band</label><select name="band" id="band"><option value="">All scores</option>{% for b in bands %}<option {% if options.band==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></div>
   <div><label for="kind">Entity type</label><select name="kind" id="kind"><option value="">All types</option>{% for k in ['Person','Organization','Vessel'] %}<option {% if options.kind==k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></div>
   <div><label for="topic">Topic</label><select name="topic" id="topic"><option value="">All topics</option>{% for t in topics %}<option {% if options.topic==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
-  <div><label for="decision">Referral</label><select name="decision" id="decision"><option value="">All outcomes</option><option value="yes" {% if options.decision=='yes' %}selected{% endif %}>Referred</option><option value="no" {% if options.decision=='no' %}selected{% endif %}>Not referred</option></select></div>
+  <div><label for="decision">Referral</label><select name="decision" id="decision"><option value="">All outcomes</option><option value="yes" {% if options.decision=='yes' %}selected{% endif %}>Referred</option><option value="no" {% if options.decision=='no' %}selected{% endif %}>Not referred</option><option value="incomplete" {% if options.decision=='incomplete' %}selected{% endif %}>Incomplete coverage</option></select></div>
   <button class="primary">Apply filters</button>
 </form>
 <p><a href="/batches/{{ item.id }}/export/csv?{{ querystring }}">Export filtered CSV</a> · <a href="/batches/{{ item.id }}/export/xlsx?{{ querystring }}">Export filtered Excel</a></p>

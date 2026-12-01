@@ -11,6 +11,8 @@ jobs:
         python: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -18,3 +20,4 @@ jobs:
       - run: python -m pytest -q
       - run: python evaluation/evaluate.py
       - run: python evaluation/evaluate_phase2.py
+      - run: python evaluation/regression_guard.py --baseline v0.3.0

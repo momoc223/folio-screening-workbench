@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 · Providers, trade and monitoring · 2026-12-01
+
+- Formatted analyst-facing timestamps in UTC and added the customer reference and submitted name to the queue. Historical reports, exports and audit details retain their timestamp precision.
+- Added yente and three explicit commercial mock adapters, provider checks, per-provider scoring and strong-identifier groups. Partial outcomes remain visible in single search, batch, exports and evidence reports.
+- Added transaction screening for seven roles with sourced jurisdiction and goods rules, linked party alerts and immutable search snapshots.
+- Added customer lists, automatic re-screening on local refresh, durable per-customer checkpoints and duplicate suppression for unchanged hits.
+- Added a regression guard for all prior labelled datasets, adapter contract tests, browser walkthroughs and the [Phase 4 verification report](docs/phase4-verification.md).
+
 ## 0.3.0 · Review and evidence · 2026-12-01
 
 - Added a separately frozen Arabic–Latin challenge, identity overlap review and indexed cross-script consonant comparison for personal names.

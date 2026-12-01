@@ -1,6 +1,14 @@
 # Folio Screening Workbench
 
-Screen individual names or customer files against a local sanctions index. Each referral shows the source record, score breakdown and threshold policy. The demo starts with twelve fictional records and works on one machine.
+Screen names, batches and trade parties against selected providers. Monitor saved customers after data refreshes. Each referral shows the source record, score breakdown and threshold policy. The demo starts with twelve fictional records and works on one machine.
+
+## Phase 4 providers, trade and monitoring
+
+Try **Trade screening** with applicant **Sable Quay Logistics**, vessel IMO **9876543**, and a transaction reference. Submit once to see each party's referrals. In **Monitoring**, save a customer under a stable reference to track new or changed hits after refresh.
+
+![Trade outcomes and a sourced fictional jurisdiction flag](docs/media/trade-outcomes.png)
+
+[Provider setup and analyst guide](docs/providers-trade-monitoring.md) · [Verification and regression counts](docs/phase4-verification.md) · [Trade GIF](docs/media/trade-demo.gif) · [Monitoring GIF](docs/media/monitoring-demo.gif) · [Trade and monitoring video](docs/media/phase4-walkthrough.mp4)
 
 ## Phase 3 review and evidence
 
@@ -55,7 +63,7 @@ After first launch, activate the environment in another terminal opened in the s
 | `screening import targets.nested.json --source-date 2026-11-25` | Import an already downloaded file with an operator-supplied publication date. Omit the date if unknown. Specify `--format csv` for CSV. |
 | `screening serve --port 8001` | Start a second local instance on a different port. |
 
-`SCREENING_COLLECTION` sets the refresh/watch default to `sanctions` or `default`. Passing a command-line collection overrides it. Changing the variable alone does not change the active index. `SCREENING_HOME` sets the index directory and defaults to `.screening` in the current working directory. Point it at a new empty directory to start a separate fictional demo. A scheduled worker and web process must share the same directory. Downloads contain only a public dataset request. Analyst queries and uploaded identifiers stay on the machine.
+`SCREENING_COLLECTION` sets the refresh/watch default to `sanctions` or `default`. Passing a command-line collection overrides it. Changing the variable alone does not change the active index. `SCREENING_HOME` sets the index directory and defaults to `.screening` in the current working directory. Point it at a new empty directory to start a separate fictional demo. A scheduled worker and web process must share the same directory. Downloads contain only a public dataset request. Local and commercial mock screening keep queries on the machine. Selecting yente sends the relevant screening fields to that configured service.
 
 For release formats and source documentation, see the [OpenSanctions bulk data guide](https://www.opensanctions.org/docs/bulk/).
 
@@ -67,8 +75,14 @@ flowchart TD
     API["REST client"] --> S
     S --> P["ScreeningProvider"]
     P --> I["Local SQLite index"]
+    P --> Y["Selected yente service"]
+    P --> F["Selected mock fixtures"]
+    T["Saved customer lists"] --> S
     R["Verified bulk refresh"] --> I
+    R --> T
     I --> M["Alias and identifier scoring"]
+    F --> M
+    Y --> M
     M --> E["Ranked hits and evidence"]
 ```
 
@@ -81,6 +95,7 @@ The provider retrieves candidate records. The matching engine owns scoring and r
 ```shell
 python -m pip install -e ".[test]"
 python -m pytest -q
+python evaluation/regression_guard.py --baseline v0.3.0
 python evaluation/evaluate.py
 python evaluation/evaluate_phase2.py
 python evaluation/evaluate_phase21.py
@@ -95,6 +110,8 @@ Run the batch benchmark after loading the real sanctions collection. It screens 
 |---|---|---|
 | POST | `/api/v1/search` | Accept a typed subject and return ranked referrals, explanations, candidate coverage and source version. |
 | GET | `/api/v1/batches/{id}` | Batch status, total, valid, invalid and completed counts. |
+| POST / GET | `/api/v1/trades` / `/api/v1/trades/{id}` | Screen a transaction and read its historical evidence. |
+| POST | `/api/v1/monitoring` | Enrol or update a customer. |
 | GET | `/api/v1/dataset` | Active index metadata and exclusions. |
 | GET | `/health` | Index readiness and version. |
 | GET | `/openapi.json` | Machine-readable OpenAPI specification. |
@@ -119,9 +136,9 @@ Example request body:
 
 FastAPI and server-rendered Jinja keep the local application small. Basic search and evidence expansion work without JavaScript. Lightweight JavaScript supports theme selection, contextual form fields and validation focus. SQLite FTS5 provides local retrieval without a separate database service. Generic legal entities appear in both person and organisation screening with their original source type.
 
-Phase 3 runs on loopback with named local accounts. SQLite holds the customer data, case history, audit events and archived reports in the data directory. The application uses ordinary local storage. An operator with direct database access can modify it. See [local controls and migration](docs/review-and-evidence.md).
+The local edition runs on loopback with named local accounts. SQLite holds the customer data, case history, audit events and archived reports in the data directory. The application uses ordinary local storage. An operator with direct database access can modify it. See [local controls and migration](docs/review-and-evidence.md).
 
-- **Phase 4** adds remote and mock commercial providers, multi-provider attribution, trade screening and monitoring.
+- **Phase 4** includes local and yente screening, three commercial mock adapters, multi-provider coverage, trade screening and monitoring.
 - **Phase 5** covers corporate deployment and hardening. Hash chaining, legal hold, SAML brokerage and retention-locked storage are stretch items.
 
 See [matching and coverage notes](docs/matching.md), [analyst guide](docs/analyst-guide.md), and [phase changelog](CHANGELOG.md).

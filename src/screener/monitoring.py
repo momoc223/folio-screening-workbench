@@ -75,7 +75,8 @@ def apply_result(db, row, result, policy, generation):
     previous = json.loads(row["active_hits"])
     failed = {p["key"] for p in result["providers"] if not p["completed"]}
     # Keep failed providers' last known hits until a successful comparison is possible.
-    active = {k: v for k, v in previous.items() if v["provider_key"] in failed}
+    uncertain = failed | {p["key"] for p in result["providers"] if p.get("limited")}
+    active = {k: v for k, v in previous.items() if v["provider_key"] in uncertain}
     seen = {}
     subject = customer_fingerprint(result["query"])
     for hit in result["matches"]:

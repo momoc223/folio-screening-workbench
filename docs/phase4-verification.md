@@ -16,7 +16,8 @@ The early fixtures record retrieved scores, including below-threshold candidates
 
 ## Local verification
 
-- All 131 tests passed on Linux with Python 3.12. Two installed test dependencies emitted deprecation warnings. Windows commands appear below; this run did not use Windows.
+- All 133 tests passed on Linux with Python 3.12. Two installed test dependencies emitted deprecation warnings. Windows commands appear below; this run did not use Windows.
+- A database created by v0.3.0 retained its saved search bytes, alert count and report evidence after opening it with v0.4.0.
 - Each of the five adapters passed the same candidate-schema, attributed-referral and secondary-evidence test. The yente tests exercised its HTTP client with a real loopback server and controlled HTTP responses, including unauthorised, redirected and incomplete responses. No hosted yente instance or licensed vendor account was exercised.
 - A three-provider search returned two successful outcomes, an explicit failure, and a shared IMO group. Identical names, numbers without issuers and conflicting issuers stayed separate. Partial batch coverage survived a worker restart. The exported rows identified their sources and incomplete outcomes.
 - A localhost Chromium walkthrough screened seven roles in one transaction. The buyer and vessel referred; five parties had zero referrals. A fictional rule flagged the loading country with a source. The generic goods text produced no goods flag. Automated tests also exercised all three jurisdiction categories, explicit goods rules and historical flags after a rule was retired.

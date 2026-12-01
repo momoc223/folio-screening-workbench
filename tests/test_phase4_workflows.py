@@ -254,3 +254,46 @@ def test_trade_api_monitoring_role_boundaries(provider):
         assert auditor.post("/api/v1/trades", json=payload).status_code == 403
         assert auditor.post("/admin/providers/check").status_code == 403
         assert auditor.post("/monitoring/1/remove").status_code == 403
+
+
+def test_mock_only_batch_needs_no_local_index(provider):
+    store = Store(provider.directory)
+    store.initialize()
+    job = draft(store, "people.csv", ["name"], [(2, ["Nadia Kelvar"])])
+    map_rows(store, job, {"name": 0})
+    provider.path.unlink()
+    enqueue(store, provider, job, "standard", keys=["dj"])
+    assert process_chunk(store)
+    with store.connect() as db:
+        job_row = db.execute("SELECT * FROM jobs WHERE id=?", (job,)).fetchone()
+        assert job_row["generation"] is None and job_row["status"] == "completed"
+        assert list(result_rows(db, job, filters({})))[0]["provider"].endswith("(Mock)")
+
+
+def test_candidate_limit_preserves_last_known_hit(provider, monkeypatch):
+    from screener import monitoring
+
+    store = Store(provider.directory)
+    store.initialize()
+    q = Query(name="Petra Veldrun", customer_ref="PAGED")
+    with store.connect(write=True) as db:
+        enrol(db, "Tester", "Clients", q, ["local"])
+    add_fixture(provider, q.name)
+    run_pending(store, provider)
+    original = monitoring.screen_selected
+
+    def capped(*args, **kwargs):
+        result = original(*args, **kwargs)
+        result["matches"] = []
+        result["limited"] = True
+        result["providers"][0]["limited"] = True
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(monitoring, "screen_selected", capped)
+        add_fixture(provider, q.name)
+        run_pending(store, provider)
+    add_fixture(provider, q.name)
+    run_pending(store, provider)
+    with store.connect() as db:
+        assert db.execute("SELECT count(*) FROM alerts").fetchone()[0] == 1

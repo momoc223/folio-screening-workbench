@@ -6,6 +6,7 @@ import os
 import shutil
 import sqlite3
 import time
+from contextlib import nullcontext
 from threading import Event, Thread
 from uuid import uuid4
 
@@ -105,7 +106,10 @@ def enqueue(
     keys = selected(keys)
     # Pin the source before allowing the worker to see this job. A hard link is
     # cheap and survives generation cleanup; copying also supports other filesystems.
-    with provider.lock, store.connect(write=True) as db:
+    with (
+        provider.lock if "local" in keys else nullcontext(),
+        store.connect(write=True) as db,
+    ):
         item = get_job(db, job)
         if item["status"] in ("queued", "running", "completed"):
             return
@@ -121,23 +125,28 @@ def enqueue(
                 "The mapping has changed. Review the latest preview before starting."
             )
         policy = active_policy(db, appetite)
-        source = provider.directory / provider.path.read_text().strip()
-        directory = store.directory / "batch-indexes"
-        directory.mkdir(exist_ok=True)
-        target = directory / source.name
-        if not target.exists():
-            try:
-                os.link(source, target)
-            except OSError:
-                tmp = target.with_suffix(".copy")
-                shutil.copyfile(source, tmp)
-                os.replace(tmp, target)
+        generation = None
+        snapshot = {"selected_providers": keys}
+        if "local" in keys:
+            source = provider.directory / provider.path.read_text().strip()
+            directory = store.directory / "batch-indexes"
+            directory.mkdir(exist_ok=True)
+            target = directory / source.name
+            if not target.exists():
+                try:
+                    os.link(source, target)
+                except OSError:
+                    tmp = target.with_suffix(".copy")
+                    shutil.copyfile(source, tmp)
+                    os.replace(tmp, target)
+            generation = source.name
+            snapshot.update(provider.snapshot())
         db.execute(
             "UPDATE jobs SET status='queued',policy=?,snapshot=?,generation=?,actor=? WHERE id=?",
             (
                 json.dumps(policy),
-                json.dumps({**provider.snapshot(), "selected_providers": keys}),
-                source.name,
+                json.dumps(snapshot),
+                generation,
                 actor,
                 job,
             ),
@@ -171,10 +180,18 @@ def process_chunk(store, limit=32, observe=None):
                     "SELECT n,query FROM rows WHERE job=? AND query IS NOT NULL AND result IS NULL ORDER BY n LIMIT ?",
                     (job, limit),
                 ).fetchall()
-            provider = PinnedProvider(store.directory, row["generation"])
+            provider = (
+                PinnedProvider(store.directory, row["generation"])
+                if row["generation"]
+                else None
+            )
             policy = json.loads(row["policy"])
             try:
-                if json.loads(row["snapshot"]).get("index_version", 1) < INDEX_VERSION:
+                if (
+                    provider is not None
+                    and json.loads(row["snapshot"]).get("index_version", 1)
+                    < INDEX_VERSION
+                ):
                     # Keep the old job's exact source records, even after a live refresh.
                     upgraded = LocalProvider(
                         store.directory

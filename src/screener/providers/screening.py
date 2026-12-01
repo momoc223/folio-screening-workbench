@@ -78,7 +78,13 @@ def screen_selected(local, query, policy, keys=None, *, observe=None, adapters=N
             continue
         snap = run["snapshot"]
         outcomes.append(
-            {"key": key, "provider": NAMES[key], "completed": True, "snapshot": snap}
+            {
+                "key": key,
+                "provider": NAMES[key],
+                "completed": True,
+                "limited": run["limited"],
+                "snapshot": snap,
+            }
         )
         for hit in run["matches"]:
             hit.update(

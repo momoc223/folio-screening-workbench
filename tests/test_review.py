@@ -322,7 +322,8 @@ def test_reports_from_history_and_audit_atomicity(desk):
 
 
 def test_batch_alerts_no_hit_and_export_audit(desk):
-    from screener.batch.jobs import draft, enqueue, map_rows, process_chunk
+    import time
+    from screener.batch.jobs import draft, enqueue, map_rows
 
     c, store, p = desk
     signin(c, "ana")
@@ -334,8 +335,10 @@ def test_batch_alerts_no_hit_and_export_audit(desk):
     )
     map_rows(store, job, {"name": 0, "kind": 1})
     enqueue(store, p, job, "standard", actor="ana")
-    while process_chunk(store):
-        pass
+    deadline = time.monotonic() + 10
+    while c.get(f"/api/v1/batches/{job}").json()["status"] != "completed":
+        assert time.monotonic() < deadline, "Batch worker did not finish"
+        time.sleep(0.02)
     assert c.get(f"/batches/{job}/export/csv").status_code == 200
     with store.connect() as db:
         assert (

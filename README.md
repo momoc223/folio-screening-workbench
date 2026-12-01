@@ -4,6 +4,12 @@ Screen individual names or customer files against a local sanctions index. Each 
 
 ![Completed batch showing file rows, scores, referrals and a former vessel name match](docs/media/batch-results.png)
 
+## Phase 2.1 matching quality
+
+On 168 newly frozen fictional pairs, recall at the standard policy rose from 54.8% to 91.7% and precision from 66.7% to 78.6%. Six of seven remaining misses involved Arabic-script personal names compared with Latin transliterations. The complete comparison reports all three splits, each entity type and family, and eight fixed cutoffs. Review the assumptions and sample sizes before interpreting the rates.
+
+[Release review](docs/phase21-review.md) · [Evaluation tables](docs/phase21-evaluation.md) · [Matching rules](docs/matching.md)
+
 ## What this is / What it is not
 
 Folio is an independent portfolio tool with fictional training records. The [MIT licence](LICENSE) covers the project code. Folio is not a certified production screening system and has no affiliation with OpenSanctions, LSEG, Dow Jones or LexisNexis.
@@ -69,6 +75,7 @@ python -m pip install -e ".[test]"
 python -m pytest -q
 python evaluation/evaluate.py
 python evaluation/evaluate_phase2.py
+python evaluation/evaluate_phase21.py
 python evaluation/batch_benchmark.py .screening
 ```
 

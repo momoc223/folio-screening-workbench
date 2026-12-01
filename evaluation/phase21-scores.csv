@@ -1,0 +1,561 @@
+pair,split,kind,family,expected,has_name,candidate,before_status,before_score,after_status,after_score
+P2-001,development,Person,Phase 1 regression,1,1,DEMO-P01,retrieved,100,retrieved,100
+P2-002,development,Person,Phase 1 regression,1,1,DEMO-P01,retrieved,100,retrieved,100
+P2-003,development,Person,Phase 1 regression,1,1,DEMO-P01,retrieved,100,retrieved,100
+P2-004,development,Person,Phase 1 regression,1,1,DEMO-P01,retrieved,100,retrieved,100
+P2-005,development,Person,Phase 1 regression,1,1,DEMO-P01,retrieved,100,retrieved,100
+P2-006,development,Person,Phase 1 regression,1,1,DEMO-P01,retrieved,100,retrieved,100
+P2-007,development,Person,Phase 1 regression,1,1,DEMO-P01,retrieved,100,retrieved,100
+P2-008,development,Person,Phase 1 regression,0,1,DEMO-P01,retrieved,63.6,retrieved,63.6
+P2-009,development,Person,Phase 1 regression,0,1,DEMO-P01,retrieved,80,retrieved,80
+P2-010,development,Person,Phase 1 regression,0,1,DEMO-P01,retrieved,78.8,retrieved,69.7
+P2-011,development,Person,Phase 1 regression,0,1,DEMO-P01,not retrieved,,not retrieved,
+P2-012,development,Person,Phase 1 regression,1,1,DEMO-P02,retrieved,100,retrieved,100
+P2-013,development,Person,Phase 1 regression,1,1,DEMO-P02,retrieved,100,retrieved,100
+P2-014,development,Person,Phase 1 regression,1,1,DEMO-P02,retrieved,100,retrieved,100
+P2-015,development,Person,Phase 1 regression,1,1,DEMO-P02,retrieved,100,retrieved,100
+P2-016,development,Person,Phase 1 regression,1,1,DEMO-P02,retrieved,100,retrieved,100
+P2-017,development,Person,Phase 1 regression,0,1,DEMO-P02,retrieved,84.4,retrieved,76
+P2-018,development,Person,Phase 1 regression,0,1,DEMO-P02,retrieved,65.5,retrieved,63.9
+P2-019,development,Person,Phase 1 regression,0,1,DEMO-P02,retrieved,61.8,retrieved,61.8
+P2-020,development,Person,Phase 1 regression,0,1,DEMO-P02,retrieved,75.9,retrieved,75.9
+P2-021,development,Person,Phase 1 regression,1,1,DEMO-P03,retrieved,100,retrieved,100
+P2-022,development,Person,Phase 1 regression,1,1,DEMO-P03,retrieved,100,retrieved,100
+P2-023,development,Person,Phase 1 regression,1,1,DEMO-P03,retrieved,100,retrieved,100
+P2-024,development,Person,Phase 1 regression,1,1,DEMO-P03,retrieved,95.4,retrieved,94.6
+P2-025,development,Person,Phase 1 regression,0,1,DEMO-P03,retrieved,58.0,retrieved,58.0
+P2-026,development,Person,Phase 1 regression,0,1,DEMO-P03,retrieved,77.0,retrieved,73.6
+P2-027,development,Person,Phase 1 regression,0,1,DEMO-P03,retrieved,80,retrieved,80
+P2-028,development,Person,Phase 1 regression,1,1,DEMO-P04,retrieved,100,retrieved,100
+P2-029,development,Person,Phase 1 regression,1,1,DEMO-P04,retrieved,100,retrieved,100
+P2-030,development,Person,Phase 1 regression,1,1,DEMO-P04,retrieved,100,retrieved,100
+P2-031,development,Person,Phase 1 regression,0,1,DEMO-P04,retrieved,58.4,retrieved,58.4
+P2-032,development,Person,Phase 1 regression,0,1,DEMO-P04,not retrieved,,not retrieved,
+P2-033,development,Person,Phase 1 regression,0,1,DEMO-P04,retrieved,80,retrieved,80
+P2-034,development,Person,Phase 1 regression,1,1,DEMO-P05,retrieved,100,retrieved,100
+P2-035,development,Person,Phase 1 regression,1,1,DEMO-P05,retrieved,100,retrieved,100
+P2-036,development,Person,Phase 1 regression,1,1,DEMO-P05,retrieved,100,retrieved,100
+P2-037,development,Person,Phase 1 regression,0,1,DEMO-P05,retrieved,78.3,retrieved,77.1
+P2-038,development,Person,Phase 1 regression,0,1,DEMO-P05,retrieved,68,retrieved,68
+P2-039,development,Person,Phase 1 regression,0,1,DEMO-P05,not retrieved,,not retrieved,
+P2-040,development,Organization,Phase 1 regression,1,1,DEMO-O01,retrieved,100,retrieved,100
+P2-041,development,Organization,Phase 1 regression,1,1,DEMO-O01,retrieved,100,retrieved,100
+P2-042,development,Organization,Phase 1 regression,1,1,DEMO-O01,retrieved,100,retrieved,100
+P2-043,development,Organization,Phase 1 regression,0,1,DEMO-O01,retrieved,52.0,retrieved,52.0
+P2-044,development,Organization,Phase 1 regression,0,1,DEMO-O01,retrieved,76.1,retrieved,76.1
+P2-045,development,Organization,Phase 1 regression,0,1,DEMO-O01,retrieved,84.7,retrieved,84.7
+P2-046,development,Vessel,Phase 1 regression,1,1,DEMO-V01,retrieved,100,retrieved,100
+P2-047,development,Vessel,Phase 1 regression,1,1,DEMO-V01,retrieved,100,retrieved,100
+P2-048,development,Vessel,Phase 1 regression,1,1,DEMO-V01,retrieved,97.0,retrieved,97.0
+P2-049,development,Vessel,Phase 1 regression,0,1,DEMO-V01,retrieved,60.3,retrieved,60.3
+P2-050,development,Vessel,Phase 1 regression,0,1,DEMO-V01,retrieved,76.1,retrieved,76.1
+P2-051,development,Vessel,Phase 1 regression,0,1,DEMO-V01,retrieved,73,retrieved,73
+P2-052,development,Person,Phase 1 regression,1,1,DEMO-P02,retrieved,79.9,retrieved,90
+P2-053,development,Person,Phase 1 regression,1,1,DEMO-P05,retrieved,77.4,retrieved,92
+P2-054,development,Organization,Phase 1 regression,1,1,DEMO-O01,retrieved,73.8,retrieved,86
+P2-055,development,Person,Phase 1 regression,1,1,DEMO-P03,retrieved,87,retrieved,87.8
+P2-056,development,Vessel,Phase 1 regression,1,1,DEMO-V01,retrieved,87.1,retrieved,87.1
+P2-057,development,Person,Camara/Kamara,1,1,FICT-013,retrieved,94.3,retrieved,100
+P2-058,development,Person,Camara/Kamara,1,1,FICT-013,retrieved,100,retrieved,100
+P2-059,development,Person,Camara/Kamara,1,1,FICT-013,retrieved,68.5,retrieved,98
+P2-060,development,Person,Camara/Kamara,0,1,FICT-013,retrieved,81.4,retrieved,77.5
+P2-061,development,Person,Camara/Kamara,0,1,FICT-013,retrieved,80,retrieved,80
+P2-062,development,Person,Camara/Kamara,0,1,FICT-013,retrieved,79.8,retrieved,76.1
+P2-063,seen,Person,Camara/Kamara,1,1,FICT-014,retrieved,94.7,retrieved,100
+P2-064,seen,Person,Camara/Kamara,1,1,FICT-014,retrieved,100,retrieved,100
+P2-065,seen,Person,Camara/Kamara,1,1,FICT-014,retrieved,65.6,retrieved,98
+P2-066,seen,Person,Camara/Kamara,0,1,FICT-014,retrieved,82.6,retrieved,79.2
+P2-067,seen,Person,Camara/Kamara,0,1,FICT-014,retrieved,80,retrieved,80
+P2-068,seen,Person,Camara/Kamara,0,1,FICT-014,retrieved,80.7,retrieved,77.0
+P2-069,development,Person,Camara/Kamara,1,1,FICT-015,retrieved,94.3,retrieved,100
+P2-070,development,Person,Camara/Kamara,1,1,FICT-015,retrieved,100,retrieved,100
+P2-071,development,Person,Camara/Kamara,1,1,FICT-015,retrieved,68.8,retrieved,98
+P2-072,development,Person,Camara/Kamara,0,1,FICT-015,retrieved,81.4,retrieved,77.5
+P2-073,development,Person,Camara/Kamara,0,1,FICT-015,retrieved,80,retrieved,80
+P2-074,development,Person,Camara/Kamara,0,1,FICT-015,retrieved,79.8,retrieved,76.1
+P2-075,seen,Person,Camara/Kamara,1,1,FICT-016,retrieved,76.3,retrieved,100
+P2-076,seen,Person,Camara/Kamara,1,1,FICT-016,retrieved,100,retrieved,100
+P2-077,seen,Person,Camara/Kamara,1,1,FICT-016,retrieved,64.1,retrieved,98
+P2-078,seen,Person,Camara/Kamara,0,1,FICT-016,retrieved,81.7,retrieved,77.2
+P2-079,seen,Person,Camara/Kamara,0,1,FICT-016,retrieved,80,retrieved,80
+P2-080,seen,Person,Camara/Kamara,0,1,FICT-016,retrieved,78.8,retrieved,75.0
+P2-081,development,Person,Traoré/Traore,1,1,FICT-017,retrieved,100,retrieved,100
+P2-082,development,Person,Traoré/Traore,1,1,FICT-017,retrieved,100,retrieved,100
+P2-083,development,Person,Traoré/Traore,1,1,FICT-017,retrieved,82,retrieved,98
+P2-084,development,Person,Traoré/Traore,0,1,FICT-017,retrieved,81.8,retrieved,77.9
+P2-085,development,Person,Traoré/Traore,0,1,FICT-017,retrieved,80,retrieved,80
+P2-086,development,Person,Traoré/Traore,0,1,FICT-017,retrieved,78.7,retrieved,73.7
+P2-087,seen,Person,Traoré/Traore,1,1,FICT-018,retrieved,100,retrieved,100
+P2-088,seen,Person,Traoré/Traore,1,1,FICT-018,retrieved,100,retrieved,100
+P2-089,seen,Person,Traoré/Traore,1,1,FICT-018,retrieved,82,retrieved,98
+P2-090,seen,Person,Traoré/Traore,0,1,FICT-018,retrieved,82.2,retrieved,78.9
+P2-091,seen,Person,Traoré/Traore,0,1,FICT-018,retrieved,80,retrieved,80
+P2-092,seen,Person,Traoré/Traore,0,1,FICT-018,retrieved,79.7,retrieved,74.6
+P2-093,development,Person,Traoré/Traore,1,1,FICT-019,retrieved,100,retrieved,100
+P2-094,development,Person,Traoré/Traore,1,1,FICT-019,retrieved,100,retrieved,100
+P2-095,development,Person,Traoré/Traore,1,1,FICT-019,retrieved,82,retrieved,98
+P2-096,development,Person,Traoré/Traore,0,1,FICT-019,retrieved,81.8,retrieved,77.9
+P2-097,development,Person,Traoré/Traore,0,1,FICT-019,retrieved,80,retrieved,80
+P2-098,development,Person,Traoré/Traore,0,1,FICT-019,retrieved,78.7,retrieved,73.7
+P2-099,seen,Person,Traoré/Traore,1,1,FICT-020,retrieved,100,retrieved,100
+P2-100,seen,Person,Traoré/Traore,1,1,FICT-020,retrieved,100,retrieved,100
+P2-101,seen,Person,Traoré/Traore,1,1,FICT-020,retrieved,82,retrieved,98
+P2-102,seen,Person,Traoré/Traore,0,1,FICT-020,retrieved,81.7,retrieved,77.2
+P2-103,seen,Person,Traoré/Traore,0,1,FICT-020,retrieved,80,retrieved,80
+P2-104,seen,Person,Traoré/Traore,0,1,FICT-020,retrieved,77.6,retrieved,72.5
+P2-105,development,Person,Diarra,1,1,FICT-021,retrieved,96.4,retrieved,100
+P2-106,development,Person,Diarra,1,1,FICT-021,retrieved,100,retrieved,100
+P2-107,development,Person,Diarra,1,1,FICT-021,retrieved,70.1,retrieved,98
+P2-108,development,Person,Diarra,0,1,FICT-021,retrieved,81.8,retrieved,77.9
+P2-109,development,Person,Diarra,0,1,FICT-021,retrieved,80,retrieved,80
+P2-110,development,Person,Diarra,0,1,FICT-021,retrieved,78.7,retrieved,73.7
+P2-111,seen,Person,Diarra,1,1,FICT-022,retrieved,96.7,retrieved,100
+P2-112,seen,Person,Diarra,1,1,FICT-022,retrieved,100,retrieved,100
+P2-113,seen,Person,Diarra,1,1,FICT-022,retrieved,64.4,retrieved,98
+P2-114,seen,Person,Diarra,0,1,FICT-022,retrieved,82.2,retrieved,78.9
+P2-115,seen,Person,Diarra,0,1,FICT-022,retrieved,80,retrieved,80
+P2-116,seen,Person,Diarra,0,1,FICT-022,retrieved,79.7,retrieved,74.6
+P2-117,development,Person,Diarra,1,1,FICT-023,retrieved,96.4,retrieved,100
+P2-118,development,Person,Diarra,1,1,FICT-023,retrieved,100,retrieved,100
+P2-119,development,Person,Diarra,1,1,FICT-023,retrieved,70.1,retrieved,98
+P2-120,development,Person,Diarra,0,1,FICT-023,retrieved,81.8,retrieved,77.9
+P2-121,development,Person,Diarra,0,1,FICT-023,retrieved,80,retrieved,80
+P2-122,development,Person,Diarra,0,1,FICT-023,retrieved,78.7,retrieved,73.7
+P2-123,seen,Person,Diarra,1,1,FICT-024,retrieved,96.2,retrieved,100
+P2-124,seen,Person,Diarra,1,1,FICT-024,retrieved,100,retrieved,100
+P2-125,seen,Person,Diarra,1,1,FICT-024,retrieved,74.9,retrieved,98
+P2-126,seen,Person,Diarra,0,1,FICT-024,retrieved,81.2,retrieved,76.7
+P2-127,seen,Person,Diarra,0,1,FICT-024,retrieved,80,retrieved,80
+P2-128,seen,Person,Diarra,0,1,FICT-024,retrieved,77.6,retrieved,72.5
+P2-129,development,Person,Keïta/Keita,1,1,FICT-025,retrieved,100,retrieved,100
+P2-130,development,Person,Keïta/Keita,1,1,FICT-025,retrieved,100,retrieved,100
+P2-131,development,Person,Keïta/Keita,1,1,FICT-025,retrieved,82,retrieved,98
+P2-132,development,Person,Keïta/Keita,0,1,FICT-025,retrieved,80.8,retrieved,77.0
+P2-133,development,Person,Keïta/Keita,0,1,FICT-025,retrieved,80,retrieved,80
+P2-134,development,Person,Keïta/Keita,0,1,FICT-025,retrieved,76.6,retrieved,71.5
+P2-135,seen,Person,Keïta/Keita,1,1,FICT-026,retrieved,100,retrieved,100
+P2-136,seen,Person,Keïta/Keita,1,1,FICT-026,retrieved,100,retrieved,100
+P2-137,seen,Person,Keïta/Keita,1,1,FICT-026,retrieved,82,retrieved,98
+P2-138,seen,Person,Keïta/Keita,0,1,FICT-026,retrieved,81.8,retrieved,78.4
+P2-139,seen,Person,Keïta/Keita,0,1,FICT-026,retrieved,80,retrieved,80
+P2-140,seen,Person,Keïta/Keita,0,1,FICT-026,retrieved,77.7,retrieved,72.7
+P2-141,development,Person,Keïta/Keita,1,1,FICT-027,retrieved,100,retrieved,100
+P2-142,development,Person,Keïta/Keita,1,1,FICT-027,retrieved,100,retrieved,100
+P2-143,development,Person,Keïta/Keita,1,1,FICT-027,retrieved,82,retrieved,98
+P2-144,development,Person,Keïta/Keita,0,1,FICT-027,retrieved,80.8,retrieved,77.0
+P2-145,development,Person,Keïta/Keita,0,1,FICT-027,retrieved,80,retrieved,80
+P2-146,development,Person,Keïta/Keita,0,1,FICT-027,retrieved,76.6,retrieved,71.5
+P2-147,seen,Person,Keïta/Keita,1,1,FICT-028,retrieved,100,retrieved,100
+P2-148,seen,Person,Keïta/Keita,1,1,FICT-028,retrieved,100,retrieved,100
+P2-149,seen,Person,Keïta/Keita,1,1,FICT-028,retrieved,82,retrieved,98
+P2-150,seen,Person,Keïta/Keita,0,1,FICT-028,retrieved,79.7,retrieved,75.2
+P2-151,seen,Person,Keïta/Keita,0,1,FICT-028,retrieved,80,retrieved,80
+P2-152,seen,Person,Keïta/Keita,0,1,FICT-028,retrieved,75.2,retrieved,70.2
+P2-153,development,Person,Coulibaly/Kulibali,1,1,FICT-029,retrieved,87.5,retrieved,100
+P2-154,development,Person,Coulibaly/Kulibali,1,1,FICT-029,retrieved,100,retrieved,100
+P2-155,development,Person,Coulibaly/Kulibali,1,1,FICT-029,retrieved,64.7,retrieved,98
+P2-156,development,Person,Coulibaly/Kulibali,0,1,FICT-029,retrieved,83.3,retrieved,79.5
+P2-157,development,Person,Coulibaly/Kulibali,0,1,FICT-029,retrieved,80,retrieved,80
+P2-158,development,Person,Coulibaly/Kulibali,0,1,FICT-029,retrieved,68.9,retrieved,63.0
+P2-159,seen,Person,Coulibaly/Kulibali,1,1,FICT-030,retrieved,88.2,retrieved,100
+P2-160,seen,Person,Coulibaly/Kulibali,1,1,FICT-030,retrieved,100,retrieved,100
+P2-161,seen,Person,Coulibaly/Kulibali,1,1,FICT-030,retrieved,62.3,retrieved,98
+P2-162,seen,Person,Coulibaly/Kulibali,0,1,FICT-030,retrieved,83.9,retrieved,80.6
+P2-163,seen,Person,Coulibaly/Kulibali,0,1,FICT-030,retrieved,80,retrieved,80
+P2-164,seen,Person,Coulibaly/Kulibali,0,1,FICT-030,retrieved,70.4,retrieved,64.5
+P2-165,development,Person,Coulibaly/Kulibali,1,1,FICT-031,retrieved,87.5,retrieved,100
+P2-166,development,Person,Coulibaly/Kulibali,1,1,FICT-031,retrieved,100,retrieved,100
+P2-167,development,Person,Coulibaly/Kulibali,1,1,FICT-031,retrieved,65.0,retrieved,98
+P2-168,development,Person,Coulibaly/Kulibali,0,1,FICT-031,retrieved,83.3,retrieved,79.5
+P2-169,development,Person,Coulibaly/Kulibali,0,1,FICT-031,retrieved,80,retrieved,80
+P2-170,development,Person,Coulibaly/Kulibali,0,1,FICT-031,retrieved,68.9,retrieved,63.0
+P2-171,seen,Person,Coulibaly/Kulibali,1,1,FICT-032,retrieved,74.5,retrieved,100
+P2-172,seen,Person,Coulibaly/Kulibali,1,1,FICT-032,retrieved,100,retrieved,100
+P2-173,seen,Person,Coulibaly/Kulibali,1,1,FICT-032,retrieved,64.6,retrieved,98
+P2-174,seen,Person,Coulibaly/Kulibali,0,1,FICT-032,retrieved,82.7,retrieved,78.2
+P2-175,seen,Person,Coulibaly/Kulibali,0,1,FICT-032,retrieved,80,retrieved,80
+P2-176,seen,Person,Coulibaly/Kulibali,0,1,FICT-032,retrieved,67.2,retrieved,61.4
+P2-177,development,Person,Diallo/Jallow,1,1,FICT-033,retrieved,81.5,retrieved,100
+P2-178,development,Person,Diallo/Jallow,1,1,FICT-033,retrieved,100,retrieved,100
+P2-179,development,Person,Diallo/Jallow,1,1,FICT-033,retrieved,56.8,retrieved,98
+P2-180,development,Person,Diallo/Jallow,0,1,FICT-033,retrieved,81.8,retrieved,77.9
+P2-181,development,Person,Diallo/Jallow,0,1,FICT-033,retrieved,80,retrieved,80
+P2-182,development,Person,Diallo/Jallow,0,1,FICT-033,retrieved,73.4,retrieved,67.1
+P2-183,seen,Person,Diallo/Jallow,1,1,FICT-034,retrieved,82.3,retrieved,100
+P2-184,seen,Person,Diallo/Jallow,1,1,FICT-034,retrieved,100,retrieved,100
+P2-185,seen,Person,Diallo/Jallow,1,1,FICT-034,retrieved,52.9,retrieved,98
+P2-186,seen,Person,Diallo/Jallow,0,1,FICT-034,retrieved,82.6,retrieved,79.2
+P2-187,seen,Person,Diallo/Jallow,0,1,FICT-034,retrieved,80,retrieved,80
+P2-188,seen,Person,Diallo/Jallow,0,1,FICT-034,retrieved,74.7,retrieved,68.4
+P2-189,development,Person,Diallo/Jallow,1,1,FICT-035,retrieved,81.5,retrieved,100
+P2-190,development,Person,Diallo/Jallow,1,1,FICT-035,retrieved,100,retrieved,100
+P2-191,development,Person,Diallo/Jallow,1,1,FICT-035,retrieved,57.1,retrieved,98
+P2-192,development,Person,Diallo/Jallow,0,1,FICT-035,retrieved,81.8,retrieved,77.9
+P2-193,development,Person,Diallo/Jallow,0,1,FICT-035,retrieved,80,retrieved,80
+P2-194,development,Person,Diallo/Jallow,0,1,FICT-035,retrieved,73.4,retrieved,67.1
+P2-195,seen,Person,Diallo/Jallow,1,1,FICT-036,retrieved,65.9,retrieved,100
+P2-196,seen,Person,Diallo/Jallow,1,1,FICT-036,retrieved,100,retrieved,100
+P2-197,seen,Person,Diallo/Jallow,1,1,FICT-036,retrieved,54.4,retrieved,98
+P2-198,seen,Person,Diallo/Jallow,0,1,FICT-036,retrieved,81.2,retrieved,76.7
+P2-199,seen,Person,Diallo/Jallow,0,1,FICT-036,retrieved,80,retrieved,80
+P2-200,seen,Person,Diallo/Jallow,0,1,FICT-036,retrieved,71.9,retrieved,65.6
+P2-201,development,Person,Touré/Toure,1,1,FICT-037,retrieved,100,retrieved,100
+P2-202,development,Person,Touré/Toure,1,1,FICT-037,retrieved,100,retrieved,100
+P2-203,development,Person,Touré/Toure,1,1,FICT-037,retrieved,82,retrieved,98
+P2-204,development,Person,Touré/Toure,0,1,FICT-037,retrieved,81.7,retrieved,77.8
+P2-205,development,Person,Touré/Toure,0,1,FICT-037,retrieved,80,retrieved,80
+P2-206,development,Person,Touré/Toure,0,1,FICT-037,retrieved,76.3,retrieved,71.3
+P2-207,seen,Person,Touré/Toure,1,1,FICT-038,retrieved,100,retrieved,100
+P2-208,seen,Person,Touré/Toure,1,1,FICT-038,retrieved,100,retrieved,100
+P2-209,seen,Person,Touré/Toure,1,1,FICT-038,retrieved,82,retrieved,98
+P2-210,seen,Person,Touré/Toure,0,1,FICT-038,retrieved,81.8,retrieved,78.4
+P2-211,seen,Person,Touré/Toure,0,1,FICT-038,retrieved,80,retrieved,80
+P2-212,seen,Person,Touré/Toure,0,1,FICT-038,retrieved,77.5,retrieved,72.4
+P2-213,development,Person,Touré/Toure,1,1,FICT-039,retrieved,100,retrieved,100
+P2-214,development,Person,Touré/Toure,1,1,FICT-039,retrieved,100,retrieved,100
+P2-215,development,Person,Touré/Toure,1,1,FICT-039,retrieved,82,retrieved,98
+P2-216,development,Person,Touré/Toure,0,1,FICT-039,retrieved,81.2,retrieved,77.4
+P2-217,development,Person,Touré/Toure,0,1,FICT-039,retrieved,80,retrieved,80
+P2-218,development,Person,Touré/Toure,0,1,FICT-039,retrieved,76.3,retrieved,71.3
+P2-219,seen,Person,Touré/Toure,1,1,FICT-040,retrieved,100,retrieved,100
+P2-220,seen,Person,Touré/Toure,1,1,FICT-040,retrieved,100,retrieved,100
+P2-221,seen,Person,Touré/Toure,1,1,FICT-040,retrieved,82,retrieved,98
+P2-222,seen,Person,Touré/Toure,0,1,FICT-040,retrieved,79.7,retrieved,75.2
+P2-223,seen,Person,Touré/Toure,0,1,FICT-040,retrieved,80,retrieved,80
+P2-224,seen,Person,Touré/Toure,0,1,FICT-040,retrieved,75.0,retrieved,69.9
+P2-225,development,Person,Lineage particles,1,1,FICT-041,retrieved,100,retrieved,100
+P2-226,development,Person,Lineage particles,1,1,FICT-041,retrieved,100,retrieved,100
+P2-227,development,Person,Lineage particles,1,1,FICT-041,retrieved,70.9,retrieved,86
+P2-228,development,Person,Lineage particles,0,1,FICT-041,retrieved,83.1,retrieved,76
+P2-229,development,Person,Lineage particles,0,1,FICT-041,retrieved,70.3,retrieved,63.9
+P2-230,development,Person,Lineage particles,0,1,FICT-041,retrieved,88.7,retrieved,87.0
+P2-231,development,Person,Arabic script and transliteration,1,1,FICT-042,retrieved,100,retrieved,100
+P2-232,development,Person,Arabic script and transliteration,1,1,FICT-042,retrieved,72.4,retrieved,86
+P2-233,development,Person,Arabic script and transliteration,1,1,FICT-042,retrieved,100,retrieved,100
+P2-234,development,Person,Arabic script and transliteration,0,1,FICT-042,retrieved,85.8,retrieved,76
+P2-235,development,Person,Arabic script and transliteration,0,1,FICT-042,retrieved,80,retrieved,80
+P2-236,development,Person,Arabic script and transliteration,0,1,FICT-042,retrieved,83.9,retrieved,83.9
+P2-237,development,Person,Common Mohamed surnames,1,1,FICT-043,retrieved,100,retrieved,100
+P2-238,development,Person,Common Mohamed surnames,1,1,FICT-043,retrieved,71.8,retrieved,86
+P2-239,development,Person,Common Mohamed surnames,1,1,FICT-043,retrieved,82.9,retrieved,84
+P2-240,development,Person,Common Mohamed surnames,0,1,FICT-043,retrieved,78.9,retrieved,78
+P2-241,development,Person,Common Mohamed surnames,0,1,FICT-043,retrieved,86.7,retrieved,79
+P2-242,development,Person,Common Mohamed surnames,0,1,FICT-043,retrieved,80,retrieved,80
+P2-243,development,Organization,English legal suffixes,1,1,FICT-044,retrieved,100,retrieved,100
+P2-244,development,Organization,English legal suffixes,1,1,FICT-044,retrieved,100,retrieved,100
+P2-245,development,Organization,English legal suffixes,1,1,FICT-044,retrieved,85.9,retrieved,98
+P2-246,development,Organization,English legal suffixes,0,1,FICT-044,retrieved,60.7,retrieved,60.7
+P2-247,development,Organization,English legal suffixes,0,1,FICT-044,retrieved,73,retrieved,73
+P2-248,development,Organization,English legal suffixes,0,1,FICT-044,retrieved,81.2,retrieved,81.2
+P2-249,development,Organization,French legal suffixes,1,1,FICT-045,retrieved,100,retrieved,100
+P2-250,development,Organization,French legal suffixes,1,1,FICT-045,retrieved,100,retrieved,100
+P2-251,development,Organization,French legal suffixes,1,1,FICT-045,retrieved,85,retrieved,98
+P2-252,development,Organization,French legal suffixes,0,1,FICT-045,retrieved,65.1,retrieved,65.1
+P2-253,development,Organization,French legal suffixes,0,1,FICT-045,retrieved,73,retrieved,73
+P2-254,development,Organization,French legal suffixes,0,1,FICT-045,retrieved,80.8,retrieved,80.8
+P2-255,development,Organization,Arabic legal suffixes,1,1,FICT-046,retrieved,76.4,retrieved,100
+P2-256,development,Organization,Arabic legal suffixes,1,1,FICT-046,retrieved,75.5,retrieved,100
+P2-257,development,Organization,Arabic legal suffixes,1,1,FICT-046,retrieved,73.1,retrieved,98
+P2-258,development,Organization,Arabic legal suffixes,0,1,FICT-046,retrieved,75.8,retrieved,67.9
+P2-259,development,Organization,Arabic legal suffixes,0,1,FICT-046,retrieved,73,retrieved,73
+P2-260,development,Organization,Arabic legal suffixes,0,1,FICT-046,retrieved,65.0,retrieved,78.9
+P2-261,development,Vessel,Vessel former names and IMO,1,1,FICT-047,retrieved,100,retrieved,100
+P2-262,development,Vessel,Vessel former names and IMO,1,1,FICT-047,retrieved,97.0,retrieved,97.0
+P2-263,development,Vessel,Vessel former names and IMO,1,1,FICT-047,retrieved,95.7,retrieved,95.7
+P2-264,development,Vessel,Vessel former names and IMO,0,1,FICT-047,retrieved,63.7,retrieved,63.7
+P2-265,development,Vessel,Vessel former names and IMO,0,1,FICT-047,retrieved,73,retrieved,73
+P2-266,development,Vessel,Vessel former names and IMO,0,1,FICT-047,retrieved,100,retrieved,100
+P2-267,seen,Person,Lineage particles,1,1,FICT-048,retrieved,100,retrieved,100
+P2-268,seen,Person,Lineage particles,1,1,FICT-048,retrieved,100,retrieved,100
+P2-269,seen,Person,Lineage particles,1,1,FICT-048,retrieved,78.4,retrieved,86
+P2-270,seen,Person,Lineage particles,0,1,FICT-048,retrieved,83.8,retrieved,76
+P2-271,seen,Person,Lineage particles,0,1,FICT-048,retrieved,74.7,retrieved,67.1
+P2-272,seen,Person,Lineage particles,0,1,FICT-048,retrieved,89.4,retrieved,88.8
+P2-273,seen,Person,Arabic script and transliteration,1,1,FICT-049,retrieved,100,retrieved,100
+P2-274,seen,Person,Arabic script and transliteration,1,1,FICT-049,retrieved,80.4,retrieved,86
+P2-275,seen,Person,Arabic script and transliteration,1,1,FICT-049,retrieved,100,retrieved,100
+P2-276,seen,Person,Arabic script and transliteration,0,1,FICT-049,retrieved,82.1,retrieved,76
+P2-277,seen,Person,Arabic script and transliteration,0,1,FICT-049,retrieved,80,retrieved,80
+P2-278,seen,Person,Arabic script and transliteration,0,1,FICT-049,retrieved,81.8,retrieved,81.8
+P2-279,seen,Person,Common Mohamed surnames,1,1,FICT-050,retrieved,100,retrieved,100
+P2-280,seen,Person,Common Mohamed surnames,1,1,FICT-050,retrieved,71.8,retrieved,86
+P2-281,seen,Person,Common Mohamed surnames,1,1,FICT-050,retrieved,81.0,retrieved,83.0
+P2-282,seen,Person,Common Mohamed surnames,0,1,FICT-050,retrieved,77.0,retrieved,77.0
+P2-283,seen,Person,Common Mohamed surnames,0,1,FICT-050,retrieved,87.0,retrieved,79
+P2-284,seen,Person,Common Mohamed surnames,0,1,FICT-050,retrieved,80,retrieved,80
+P2-285,seen,Organization,English legal suffixes,1,1,FICT-051,retrieved,100,retrieved,100
+P2-286,seen,Organization,English legal suffixes,1,1,FICT-051,retrieved,100,retrieved,100
+P2-287,seen,Organization,English legal suffixes,1,1,FICT-051,retrieved,85,retrieved,98
+P2-288,seen,Organization,English legal suffixes,0,1,FICT-051,retrieved,62.9,retrieved,62.9
+P2-289,seen,Organization,English legal suffixes,0,1,FICT-051,retrieved,73,retrieved,73
+P2-290,seen,Organization,English legal suffixes,0,1,FICT-051,retrieved,81.9,retrieved,81.9
+P2-291,seen,Organization,French legal suffixes,1,1,FICT-052,retrieved,100,retrieved,100
+P2-292,seen,Organization,French legal suffixes,1,1,FICT-052,retrieved,100,retrieved,100
+P2-293,seen,Organization,French legal suffixes,1,1,FICT-052,retrieved,85,retrieved,98
+P2-294,seen,Organization,French legal suffixes,0,1,FICT-052,retrieved,67.0,retrieved,67.0
+P2-295,seen,Organization,French legal suffixes,0,1,FICT-052,retrieved,73,retrieved,73
+P2-296,seen,Organization,French legal suffixes,0,1,FICT-052,retrieved,81.6,retrieved,81.6
+P2-297,seen,Organization,Arabic legal suffixes,1,1,FICT-053,retrieved,77.5,retrieved,100
+P2-298,seen,Organization,Arabic legal suffixes,1,1,FICT-053,retrieved,76.2,retrieved,100
+P2-299,seen,Organization,Arabic legal suffixes,1,1,FICT-053,retrieved,67.0,retrieved,98
+P2-300,seen,Organization,Arabic legal suffixes,0,1,FICT-053,retrieved,76.8,retrieved,69.9
+P2-301,seen,Organization,Arabic legal suffixes,0,1,FICT-053,retrieved,73,retrieved,73
+P2-302,seen,Organization,Arabic legal suffixes,0,1,FICT-053,retrieved,68.7,retrieved,79.9
+P2-303,seen,Vessel,Vessel former names and IMO,1,1,FICT-054,retrieved,100,retrieved,100
+P2-304,seen,Vessel,Vessel former names and IMO,1,1,FICT-054,retrieved,97.0,retrieved,97.0
+P2-305,seen,Vessel,Vessel former names and IMO,1,1,FICT-054,retrieved,96.0,retrieved,96.0
+P2-306,seen,Vessel,Vessel former names and IMO,0,1,FICT-054,retrieved,66.0,retrieved,66.0
+P2-307,seen,Vessel,Vessel former names and IMO,0,1,FICT-054,retrieved,73,retrieved,73
+P2-308,seen,Vessel,Vessel former names and IMO,0,1,FICT-054,retrieved,100,retrieved,100
+P2-309,development,Person,Lineage particles,1,1,FICT-055,retrieved,100,retrieved,100
+P2-310,development,Person,Lineage particles,1,1,FICT-055,retrieved,100,retrieved,100
+P2-311,development,Person,Lineage particles,1,1,FICT-055,retrieved,82.1,retrieved,86
+P2-312,development,Person,Lineage particles,0,1,FICT-055,retrieved,86.9,retrieved,76
+P2-313,development,Person,Lineage particles,0,1,FICT-055,retrieved,64.4,retrieved,58.1
+P2-314,development,Person,Lineage particles,0,1,FICT-055,retrieved,88.9,retrieved,87.6
+P2-315,development,Person,Arabic script and transliteration,1,1,FICT-056,retrieved,100,retrieved,100
+P2-316,development,Person,Arabic script and transliteration,1,1,FICT-056,retrieved,79.5,retrieved,86
+P2-317,development,Person,Arabic script and transliteration,1,1,FICT-056,retrieved,100,retrieved,100
+P2-318,development,Person,Arabic script and transliteration,0,1,FICT-056,retrieved,81.1,retrieved,76
+P2-319,development,Person,Arabic script and transliteration,0,1,FICT-056,retrieved,80,retrieved,80
+P2-320,development,Person,Arabic script and transliteration,0,1,FICT-056,retrieved,81.2,retrieved,81.2
+P2-321,development,Person,Common Mohamed surnames,1,1,FICT-057,retrieved,100,retrieved,100
+P2-322,development,Person,Common Mohamed surnames,1,1,FICT-057,retrieved,72.9,retrieved,86
+P2-323,development,Person,Common Mohamed surnames,1,1,FICT-057,retrieved,81.2,retrieved,83.2
+P2-324,development,Person,Common Mohamed surnames,0,1,FICT-057,retrieved,77.2,retrieved,77.2
+P2-325,development,Person,Common Mohamed surnames,0,1,FICT-057,retrieved,86.9,retrieved,79
+P2-326,development,Person,Common Mohamed surnames,0,1,FICT-057,retrieved,80,retrieved,80
+P2-327,development,Organization,English legal suffixes,1,1,FICT-058,retrieved,100,retrieved,100
+P2-328,development,Organization,English legal suffixes,1,1,FICT-058,retrieved,100,retrieved,100
+P2-329,development,Organization,English legal suffixes,1,1,FICT-058,retrieved,85,retrieved,98
+P2-330,development,Organization,English legal suffixes,0,1,FICT-058,retrieved,62.9,retrieved,62.9
+P2-331,development,Organization,English legal suffixes,0,1,FICT-058,retrieved,73,retrieved,73
+P2-332,development,Organization,English legal suffixes,0,1,FICT-058,retrieved,81.7,retrieved,81.7
+P2-333,development,Organization,French legal suffixes,1,1,FICT-059,retrieved,100,retrieved,100
+P2-334,development,Organization,French legal suffixes,1,1,FICT-059,retrieved,100,retrieved,100
+P2-335,development,Organization,French legal suffixes,1,1,FICT-059,retrieved,85,retrieved,98
+P2-336,development,Organization,French legal suffixes,0,1,FICT-059,retrieved,67.0,retrieved,67.0
+P2-337,development,Organization,French legal suffixes,0,1,FICT-059,retrieved,73,retrieved,73
+P2-338,development,Organization,French legal suffixes,0,1,FICT-059,retrieved,81.6,retrieved,81.6
+P2-339,development,Organization,Arabic legal suffixes,1,1,FICT-060,retrieved,76.4,retrieved,100
+P2-340,development,Organization,Arabic legal suffixes,1,1,FICT-060,retrieved,75.5,retrieved,100
+P2-341,development,Organization,Arabic legal suffixes,1,1,FICT-060,retrieved,68.3,retrieved,98
+P2-342,development,Organization,Arabic legal suffixes,0,1,FICT-060,retrieved,75.8,retrieved,67.9
+P2-343,development,Organization,Arabic legal suffixes,0,1,FICT-060,retrieved,73,retrieved,73
+P2-344,development,Organization,Arabic legal suffixes,0,1,FICT-060,retrieved,67.2,retrieved,78.9
+P2-345,development,Vessel,Vessel former names and IMO,1,1,FICT-061,retrieved,100,retrieved,100
+P2-346,development,Vessel,Vessel former names and IMO,1,1,FICT-061,retrieved,97.0,retrieved,97.0
+P2-347,development,Vessel,Vessel former names and IMO,1,1,FICT-061,retrieved,96.0,retrieved,96.0
+P2-348,development,Vessel,Vessel former names and IMO,0,1,FICT-061,retrieved,66.1,retrieved,66.1
+P2-349,development,Vessel,Vessel former names and IMO,0,1,FICT-061,retrieved,73,retrieved,73
+P2-350,development,Vessel,Vessel former names and IMO,0,1,FICT-061,retrieved,93.1,retrieved,93.1
+P2-351,seen,Person,Lineage particles,1,1,FICT-062,retrieved,100,retrieved,100
+P2-352,seen,Person,Lineage particles,1,1,FICT-062,retrieved,100,retrieved,100
+P2-353,seen,Person,Lineage particles,1,1,FICT-062,retrieved,78.5,retrieved,86
+P2-354,seen,Person,Lineage particles,0,1,FICT-062,retrieved,80.6,retrieved,76
+P2-355,seen,Person,Lineage particles,0,1,FICT-062,retrieved,63.8,retrieved,57.5
+P2-356,seen,Person,Lineage particles,0,1,FICT-062,retrieved,88.7,retrieved,87.5
+P2-357,seen,Person,Arabic script and transliteration,1,1,FICT-063,retrieved,100,retrieved,100
+P2-358,seen,Person,Arabic script and transliteration,1,1,FICT-063,retrieved,74.9,retrieved,86
+P2-359,seen,Person,Arabic script and transliteration,1,1,FICT-063,retrieved,100,retrieved,100
+P2-360,seen,Person,Arabic script and transliteration,0,1,FICT-063,retrieved,83.6,retrieved,76
+P2-361,seen,Person,Arabic script and transliteration,0,1,FICT-063,retrieved,80,retrieved,80
+P2-362,seen,Person,Arabic script and transliteration,0,1,FICT-063,retrieved,82.7,retrieved,82.7
+P2-363,seen,Person,Common Mohamed surnames,1,1,FICT-064,retrieved,100,retrieved,100
+P2-364,seen,Person,Common Mohamed surnames,1,1,FICT-064,retrieved,71.2,retrieved,86
+P2-365,seen,Person,Common Mohamed surnames,1,1,FICT-064,retrieved,82.9,retrieved,84.9
+P2-366,seen,Person,Common Mohamed surnames,0,1,FICT-064,retrieved,78.9,retrieved,78.9
+P2-367,seen,Person,Common Mohamed surnames,0,1,FICT-064,retrieved,86.7,retrieved,79
+P2-368,seen,Person,Common Mohamed surnames,0,1,FICT-064,retrieved,80,retrieved,80
+P2-369,seen,Organization,English legal suffixes,1,1,FICT-065,retrieved,100,retrieved,100
+P2-370,seen,Organization,English legal suffixes,1,1,FICT-065,retrieved,100,retrieved,100
+P2-371,seen,Organization,English legal suffixes,1,1,FICT-065,retrieved,86.7,retrieved,98
+P2-372,seen,Organization,English legal suffixes,0,1,FICT-065,retrieved,60.7,retrieved,60.7
+P2-373,seen,Organization,English legal suffixes,0,1,FICT-065,retrieved,73,retrieved,73
+P2-374,seen,Organization,English legal suffixes,0,1,FICT-065,retrieved,81.4,retrieved,81.4
+P2-375,seen,Organization,French legal suffixes,1,1,FICT-066,retrieved,100,retrieved,100
+P2-376,seen,Organization,French legal suffixes,1,1,FICT-066,retrieved,100,retrieved,100
+P2-377,seen,Organization,French legal suffixes,1,1,FICT-066,retrieved,85,retrieved,98
+P2-378,seen,Organization,French legal suffixes,0,1,FICT-066,retrieved,65.1,retrieved,65.1
+P2-379,seen,Organization,French legal suffixes,0,1,FICT-066,retrieved,73,retrieved,73
+P2-380,seen,Organization,French legal suffixes,0,1,FICT-066,retrieved,80.8,retrieved,80.8
+P2-381,seen,Organization,Arabic legal suffixes,1,1,FICT-067,retrieved,76.4,retrieved,100
+P2-382,seen,Organization,Arabic legal suffixes,1,1,FICT-067,retrieved,75.5,retrieved,100
+P2-383,seen,Organization,Arabic legal suffixes,1,1,FICT-067,retrieved,72.1,retrieved,98
+P2-384,seen,Organization,Arabic legal suffixes,0,1,FICT-067,retrieved,75.8,retrieved,67.9
+P2-385,seen,Organization,Arabic legal suffixes,0,1,FICT-067,retrieved,73,retrieved,73
+P2-386,seen,Organization,Arabic legal suffixes,0,1,FICT-067,retrieved,67.2,retrieved,78.9
+P2-387,seen,Vessel,Vessel former names and IMO,1,1,FICT-068,retrieved,100,retrieved,100
+P2-388,seen,Vessel,Vessel former names and IMO,1,1,FICT-068,retrieved,97.0,retrieved,97.0
+P2-389,seen,Vessel,Vessel former names and IMO,1,1,FICT-068,retrieved,95.7,retrieved,95.7
+P2-390,seen,Vessel,Vessel former names and IMO,0,1,FICT-068,retrieved,58.0,retrieved,58.0
+P2-391,seen,Vessel,Vessel former names and IMO,0,1,FICT-068,retrieved,73,retrieved,73
+P2-392,seen,Vessel,Vessel former names and IMO,0,1,FICT-068,retrieved,86.5,retrieved,86.5
+H21-001-A,frozen,Person,abbreviations,1,1,H21-001,retrieved,69.8,retrieved,86
+H21-001-B,frozen,Person,abbreviations,0,1,H21-001,retrieved,62.9,retrieved,62.9
+H21-002-A,frozen,Person,abbreviations,1,1,H21-002,retrieved,73,retrieved,86
+H21-002-B,frozen,Person,abbreviations,0,1,H21-002,retrieved,64.1,retrieved,61.3
+H21-003-A,frozen,Person,abbreviations,1,1,H21-003,retrieved,66.1,retrieved,86
+H21-003-B,frozen,Person,abbreviations,0,1,H21-003,retrieved,53.2,retrieved,62.1
+H21-004-A,frozen,Person,abbreviations,1,1,H21-004,retrieved,76.2,retrieved,86
+H21-004-B,frozen,Person,abbreviations,0,1,H21-004,retrieved,65.5,retrieved,65.5
+H21-005-A,frozen,Person,abbreviations,1,1,H21-005,retrieved,63.5,retrieved,61.2
+H21-005-B,frozen,Person,abbreviations,0,1,H21-005,retrieved,59.4,retrieved,56.6
+H21-006-A,frozen,Person,abbreviations,1,1,H21-006,retrieved,73,retrieved,86
+H21-006-B,frozen,Person,abbreviations,0,1,H21-006,retrieved,48.1,retrieved,45.3
+H21-007-A,frozen,Person,abbreviations,1,1,H21-007,retrieved,78.3,retrieved,100
+H21-007-B,frozen,Person,abbreviations,0,1,H21-007,retrieved,65.5,retrieved,79
+H21-008-A,frozen,Person,abbreviations,1,1,H21-008,retrieved,73,retrieved,86
+H21-008-B,frozen,Person,abbreviations,0,1,H21-008,retrieved,68.7,retrieved,66.5
+H21-009-A,frozen,Person,abbreviations,1,1,H21-009,retrieved,53.9,retrieved,86
+H21-009-B,frozen,Person,abbreviations,0,1,H21-009,retrieved,50.3,retrieved,50.3
+H21-010-A,frozen,Person,abbreviations,1,1,H21-010,retrieved,85.3,retrieved,86
+H21-010-B,frozen,Person,abbreviations,0,1,H21-010,retrieved,77.7,retrieved,76.8
+H21-011-A,frozen,Person,lineage,1,1,H21-011,retrieved,100,retrieved,100
+H21-011-B,frozen,Person,lineage,0,1,H21-011,retrieved,82.4,retrieved,76
+H21-012-A,frozen,Person,lineage,1,1,H21-012,retrieved,100,retrieved,100
+H21-012-B,frozen,Person,lineage,0,1,H21-012,retrieved,84.3,retrieved,76
+H21-013-A,frozen,Person,lineage,1,1,H21-013,retrieved,100,retrieved,100
+H21-013-B,frozen,Person,lineage,0,1,H21-013,retrieved,89.5,retrieved,89.1
+H21-014-A,frozen,Person,lineage,1,1,H21-014,retrieved,100,retrieved,100
+H21-014-B,frozen,Person,lineage,0,1,H21-014,retrieved,85.9,retrieved,85.9
+H21-015-A,frozen,Person,lineage,1,1,H21-015,retrieved,100,retrieved,100
+H21-015-B,frozen,Person,lineage,0,1,H21-015,retrieved,89.1,retrieved,88.6
+H21-016-A,frozen,Person,lineage,1,1,H21-016,retrieved,100,retrieved,100
+H21-016-B,frozen,Person,lineage,0,1,H21-016,retrieved,81.4,retrieved,76
+H21-017-A,frozen,Person,lineage,1,1,H21-017,retrieved,100,retrieved,100
+H21-017-B,frozen,Person,lineage,0,1,H21-017,retrieved,89.5,retrieved,89.1
+H21-018-A,frozen,Person,lineage,1,1,H21-018,retrieved,100,retrieved,100
+H21-018-B,frozen,Person,lineage,0,1,H21-018,retrieved,83.8,retrieved,76
+H21-019-A,frozen,Person,west_african_surnames,1,1,H21-019,retrieved,85.6,retrieved,100
+H21-019-B,frozen,Person,west_african_surnames,0,1,H21-019,retrieved,97.6,retrieved,96.8
+H21-020-A,frozen,Person,west_african_surnames,1,1,H21-020,retrieved,86.2,retrieved,100
+H21-020-B,frozen,Person,west_african_surnames,0,1,H21-020,retrieved,72.5,retrieved,78.6
+H21-021-A,frozen,Person,west_african_surnames,1,1,H21-021,retrieved,80.9,retrieved,90.6
+H21-021-B,frozen,Person,west_african_surnames,0,1,H21-021,retrieved,75.9,retrieved,74.9
+H21-022-A,frozen,Person,west_african_surnames,1,1,H21-022,retrieved,86.0,retrieved,100
+H21-022-B,frozen,Person,west_african_surnames,0,1,H21-022,retrieved,68.5,retrieved,77.0
+H21-023-A,frozen,Person,west_african_surnames,1,1,H21-023,retrieved,100,retrieved,100
+H21-023-B,frozen,Person,west_african_surnames,0,1,H21-023,retrieved,82.4,retrieved,80.9
+H21-024-A,frozen,Person,west_african_surnames,1,1,H21-024,retrieved,100,retrieved,100
+H21-024-B,frozen,Person,west_african_surnames,0,1,H21-024,retrieved,97.5,retrieved,97.1
+H21-025-A,frozen,Person,west_african_surnames,1,1,H21-025,retrieved,100,retrieved,100
+H21-025-B,frozen,Person,west_african_surnames,0,1,H21-025,retrieved,84.0,retrieved,83.6
+H21-026-A,frozen,Person,west_african_surnames,1,1,H21-026,retrieved,100,retrieved,100
+H21-026-B,frozen,Person,west_african_surnames,0,1,H21-026,retrieved,85.9,retrieved,85.1
+H21-027-A,frozen,Person,west_african_surnames,1,1,H21-027,retrieved,83.0,retrieved,100
+H21-027-B,frozen,Person,west_african_surnames,0,1,H21-027,retrieved,71.2,retrieved,78.6
+H21-028-A,frozen,Person,west_african_surnames,1,1,H21-028,retrieved,73.9,retrieved,100
+H21-028-B,frozen,Person,west_african_surnames,0,1,H21-028,retrieved,85.7,retrieved,83.2
+H21-029-A,frozen,Person,arabic_script,1,1,H21-029,retrieved,64.0,retrieved,55.9
+H21-029-B,frozen,Person,arabic_script,0,1,H21-029,retrieved,63.6,retrieved,55.5
+H21-030-A,frozen,Person,arabic_script,1,1,H21-030,retrieved,73.8,retrieved,73.8
+H21-030-B,frozen,Person,arabic_script,0,1,H21-030,retrieved,67.8,retrieved,67.8
+H21-031-A,frozen,Person,arabic_script,1,1,H21-031,retrieved,81.1,retrieved,81.1
+H21-031-B,frozen,Person,arabic_script,0,1,H21-031,retrieved,57.1,retrieved,57.1
+H21-032-A,frozen,Person,arabic_script,1,1,H21-032,retrieved,87.2,retrieved,86.1
+H21-032-B,frozen,Person,arabic_script,0,1,H21-032,retrieved,81.7,retrieved,80.0
+H21-033-A,frozen,Person,arabic_script,1,1,H21-033,retrieved,69.8,retrieved,69.8
+H21-033-B,frozen,Person,arabic_script,0,1,H21-033,retrieved,65.7,retrieved,65.7
+H21-034-A,frozen,Person,arabic_script,1,1,H21-034,retrieved,64.2,retrieved,64.2
+H21-034-B,frozen,Person,arabic_script,0,1,H21-034,retrieved,52.7,retrieved,52.7
+H21-035-A,frozen,Person,arabic_script,1,1,H21-035,retrieved,91.7,retrieved,90.0
+H21-035-B,frozen,Person,arabic_script,0,1,H21-035,retrieved,82.5,retrieved,79.3
+H21-036-A,frozen,Person,arabic_script,1,1,H21-036,retrieved,66.2,retrieved,64.1
+H21-036-B,frozen,Person,arabic_script,0,1,H21-036,retrieved,62.8,retrieved,60.4
+H21-037-A,frozen,Person,common_given_surname,1,1,H21-037,retrieved,90.9,retrieved,90
+H21-037-B,frozen,Person,common_given_surname,0,1,H21-037,retrieved,61.9,retrieved,58
+H21-038-A,frozen,Person,common_given_surname,1,1,H21-038,retrieved,68.9,retrieved,100
+H21-038-B,frozen,Person,common_given_surname,0,1,H21-038,retrieved,78.6,retrieved,78
+H21-039-A,frozen,Person,common_given_surname,1,1,H21-039,retrieved,77.5,retrieved,100
+H21-039-B,frozen,Person,common_given_surname,0,1,H21-039,retrieved,80.3,retrieved,79
+H21-040-A,frozen,Person,common_given_surname,1,1,H21-040,retrieved,86.7,retrieved,89.7
+H21-040-B,frozen,Person,common_given_surname,0,1,H21-040,retrieved,57.7,retrieved,57.7
+H21-041-A,frozen,Person,common_given_surname,1,1,H21-041,retrieved,79.4,retrieved,100
+H21-041-B,frozen,Person,common_given_surname,0,1,H21-041,retrieved,75.3,retrieved,75.3
+H21-042-A,frozen,Person,common_given_surname,1,1,H21-042,retrieved,77.5,retrieved,100
+H21-042-B,frozen,Person,common_given_surname,0,1,H21-042,retrieved,86.0,retrieved,79
+H21-043-A,frozen,Person,common_given_surname,1,1,H21-043,retrieved,89.2,retrieved,90
+H21-043-B,frozen,Person,common_given_surname,0,1,H21-043,retrieved,60.2,retrieved,58
+H21-044-A,frozen,Person,common_given_surname,1,1,H21-044,retrieved,71.4,retrieved,100
+H21-044-B,frozen,Person,common_given_surname,0,1,H21-044,retrieved,76.2,retrieved,77.3
+H21-045-A,frozen,Organization,arabic_legal_forms,1,1,H21-045,retrieved,65.3,retrieved,100
+H21-045-B,frozen,Organization,arabic_legal_forms,0,1,H21-045,retrieved,78.7,retrieved,62.5
+H21-046-A,frozen,Organization,arabic_legal_forms,1,1,H21-046,retrieved,77.7,retrieved,100
+H21-046-B,frozen,Organization,arabic_legal_forms,0,1,H21-046,retrieved,90.6,retrieved,88.8
+H21-047-A,frozen,Organization,arabic_legal_forms,1,1,H21-047,retrieved,63.1,retrieved,100
+H21-047-B,frozen,Organization,arabic_legal_forms,0,1,H21-047,retrieved,82.8,retrieved,76.4
+H21-048-A,frozen,Organization,arabic_legal_forms,1,1,H21-048,retrieved,62.3,retrieved,100
+H21-048-B,frozen,Organization,arabic_legal_forms,0,1,H21-048,retrieved,45.1,retrieved,74.0
+H21-049-A,frozen,Organization,arabic_legal_forms,1,1,H21-049,retrieved,69.1,retrieved,100
+H21-049-B,frozen,Organization,arabic_legal_forms,0,1,H21-049,retrieved,55.3,retrieved,78.0
+H21-050-A,frozen,Organization,arabic_legal_forms,1,1,H21-050,retrieved,59.7,retrieved,100
+H21-050-B,frozen,Organization,arabic_legal_forms,0,1,H21-050,retrieved,48.7,retrieved,73.1
+H21-051-A,frozen,Organization,arabic_legal_forms,1,1,H21-051,retrieved,58.2,retrieved,100
+H21-051-B,frozen,Organization,arabic_legal_forms,0,1,H21-051,retrieved,67.2,retrieved,86.0
+H21-052-A,frozen,Organization,arabic_legal_forms,1,1,H21-052,retrieved,78.3,retrieved,100
+H21-052-B,frozen,Organization,arabic_legal_forms,0,1,H21-052,retrieved,70.1,retrieved,92.9
+H21-053-A,frozen,Organization,arabic_legal_forms,1,1,H21-053,retrieved,60.9,retrieved,100
+H21-053-B,frozen,Organization,arabic_legal_forms,0,1,H21-053,retrieved,67.0,retrieved,82.0
+H21-054-A,frozen,Organization,arabic_legal_forms,1,1,H21-054,retrieved,52.4,retrieved,100
+H21-054-B,frozen,Organization,arabic_legal_forms,0,1,H21-054,retrieved,53.0,retrieved,86.7
+H21-055-A,frozen,Organization,latin_legal_forms,1,1,H21-055,retrieved,100,retrieved,100
+H21-055-B,frozen,Organization,latin_legal_forms,0,1,H21-055,retrieved,81.1,retrieved,81.1
+H21-056-A,frozen,Organization,latin_legal_forms,1,1,H21-056,retrieved,86.3,retrieved,100
+H21-056-B,frozen,Organization,latin_legal_forms,0,1,H21-056,retrieved,80.3,retrieved,94.5
+H21-057-A,frozen,Organization,latin_legal_forms,1,1,H21-057,retrieved,100,retrieved,100
+H21-057-B,frozen,Organization,latin_legal_forms,0,1,H21-057,retrieved,95.5,retrieved,95.5
+H21-058-A,frozen,Organization,latin_legal_forms,1,1,H21-058,retrieved,100,retrieved,100
+H21-058-B,frozen,Organization,latin_legal_forms,0,1,H21-058,retrieved,87.0,retrieved,87.0
+H21-059-A,frozen,Organization,latin_legal_forms,1,1,H21-059,retrieved,100,retrieved,100
+H21-059-B,frozen,Organization,latin_legal_forms,0,1,H21-059,retrieved,85.0,retrieved,85.0
+H21-060-A,frozen,Organization,latin_legal_forms,1,1,H21-060,retrieved,100,retrieved,100
+H21-060-B,frozen,Organization,latin_legal_forms,0,1,H21-060,retrieved,81.2,retrieved,81.2
+H21-061-A,frozen,Vessel,vessel_former_name,1,1,H21-061,retrieved,100,retrieved,100
+H21-061-B,frozen,Vessel,vessel_former_name,0,1,H21-061,retrieved,84.4,retrieved,84.4
+H21-062-A,frozen,Vessel,vessel_former_name,1,1,H21-062,retrieved,100,retrieved,100
+H21-062-B,frozen,Vessel,vessel_former_name,0,1,H21-062,retrieved,87.3,retrieved,87.3
+H21-063-A,frozen,Vessel,vessel_former_name,1,1,H21-063,retrieved,100,retrieved,100
+H21-063-B,frozen,Vessel,vessel_former_name,0,1,H21-063,retrieved,87.5,retrieved,87.5
+H21-064-A,frozen,Vessel,vessel_former_name,1,1,H21-064,retrieved,100,retrieved,100
+H21-064-B,frozen,Vessel,vessel_former_name,0,1,H21-064,retrieved,91.8,retrieved,91.8
+H21-065-A,frozen,Vessel,vessel_former_name,1,1,H21-065,retrieved,100,retrieved,100
+H21-065-B,frozen,Vessel,vessel_former_name,0,1,H21-065,retrieved,77.5,retrieved,77.5
+H21-066-A,frozen,Vessel,vessel_former_name,1,1,H21-066,retrieved,100,retrieved,100
+H21-066-B,frozen,Vessel,vessel_former_name,0,1,H21-066,retrieved,69.4,retrieved,69.4
+H21-067-A,frozen,Vessel,imo_only,1,0,H21-067,input rejected,,retrieved,97
+H21-067-B,frozen,Vessel,imo_only,0,0,H21-067,input rejected,,not retrieved,
+H21-068-A,frozen,Vessel,imo_only,1,0,H21-068,input rejected,,retrieved,97
+H21-068-B,frozen,Vessel,imo_only,0,0,H21-068,input rejected,,not retrieved,
+H21-069-A,frozen,Vessel,imo_only,1,0,H21-069,input rejected,,retrieved,97
+H21-069-B,frozen,Vessel,imo_only,0,0,H21-069,input rejected,,not retrieved,
+H21-070-A,frozen,Vessel,imo_only,1,0,H21-070,input rejected,,retrieved,97
+H21-070-B,frozen,Vessel,imo_only,0,0,H21-070,input rejected,,not retrieved,
+H21-071-A,frozen,Vessel,imo_only,1,0,H21-071,input rejected,,retrieved,97
+H21-071-B,frozen,Vessel,imo_only,0,0,H21-071,input rejected,,not retrieved,
+H21-072-A,frozen,Vessel,imo_only,1,0,H21-072,input rejected,,retrieved,97
+H21-072-B,frozen,Vessel,imo_only,0,0,H21-072,input rejected,,not retrieved,
+H21-073-A,frozen,Person,passport_corroboration,1,1,H21-073,retrieved,97.0,retrieved,97.0
+H21-073-B,frozen,Person,passport_corroboration,0,1,H21-073,retrieved,58.5,retrieved,58.5
+H21-074-A,frozen,Person,passport_corroboration,1,1,H21-074,retrieved,97.0,retrieved,97
+H21-074-B,frozen,Person,passport_corroboration,0,1,H21-074,retrieved,54.2,retrieved,52.8
+H21-075-A,frozen,Person,passport_corroboration,1,1,H21-075,retrieved,97.0,retrieved,97
+H21-075-B,frozen,Person,passport_corroboration,0,1,H21-075,retrieved,57.8,retrieved,56.1
+H21-076-A,frozen,Person,passport_corroboration,1,1,H21-076,retrieved,97.0,retrieved,97
+H21-076-B,frozen,Person,passport_corroboration,0,1,H21-076,retrieved,55.3,retrieved,53.6
+H21-077-A,frozen,Person,passport_corroboration,1,1,H21-077,retrieved,97.0,retrieved,97
+H21-077-B,frozen,Person,passport_corroboration,0,1,H21-077,retrieved,51.3,retrieved,48.7
+H21-078-A,frozen,Person,passport_corroboration,1,1,H21-078,retrieved,97.0,retrieved,97
+H21-078-B,frozen,Person,passport_corroboration,0,1,H21-078,retrieved,58.1,retrieved,56.7
+H21-079-A,frozen,Organization,punctuation_compounds,1,1,H21-079,retrieved,100,retrieved,100
+H21-079-B,frozen,Organization,punctuation_compounds,0,1,H21-079,retrieved,84.0,retrieved,84.0
+H21-080-A,frozen,Organization,punctuation_compounds,1,1,H21-080,retrieved,100,retrieved,100
+H21-080-B,frozen,Organization,punctuation_compounds,0,1,H21-080,retrieved,84.2,retrieved,84.2
+H21-081-A,frozen,Organization,punctuation_compounds,1,1,H21-081,retrieved,86.4,retrieved,86.4
+H21-081-B,frozen,Organization,punctuation_compounds,0,1,H21-081,retrieved,79.2,retrieved,79.2
+H21-082-A,frozen,Organization,punctuation_compounds,1,1,H21-082,retrieved,100,retrieved,100
+H21-082-B,frozen,Organization,punctuation_compounds,0,1,H21-082,retrieved,89.8,retrieved,89.8
+H21-083-A,frozen,Organization,punctuation_compounds,1,1,H21-083,retrieved,100,retrieved,100
+H21-083-B,frozen,Organization,punctuation_compounds,0,1,H21-083,retrieved,78.5,retrieved,78.5
+H21-084-A,frozen,Organization,punctuation_compounds,1,1,H21-084,retrieved,100,retrieved,100
+H21-084-B,frozen,Organization,punctuation_compounds,0,1,H21-084,retrieved,84.0,retrieved,84.0

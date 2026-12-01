@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 · Phase 2.1 · 2026-12-01
+
+- Improved recall for Arabic company forms, person-name spelling variants, abbreviations and omitted lineage. Different explicit lineage markers, uncommon tokens and secondary evidence help distinguish plausible near-misses.
+- Rebuilt local comparison keys from the existing source snapshot and added genuine IMO-only input in the UI, REST API and batches.
+- Standardised displayed scores and singular/plural row counts. Updated the single-search and batch walkthroughs.
+- Froze 168 fictional pairs, reviewed cross-split identity linkage and compared locked revisions at the original standard policy. The release includes the pair-level score cache and a replayable evaluation report.
+- See the [release review](docs/phase21-review.md) for the remaining misses and false referrals.
+
 ## 0.2.0 · Phase 2 · 2026-11-26
 
 - Added CSV/XLSX templates, column mapping, invalid-row preview and explicit screening of valid rows.

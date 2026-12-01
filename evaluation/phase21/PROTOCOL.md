@@ -25,3 +25,9 @@ From the repository root in PowerShell, compare the two hashes with SHA256SUMS.
 ```powershell
 Get-FileHash evaluation/phase21/records.jsonl, evaluation/phase21/pairs.jsonl -Algorithm SHA256
 ```
+
+## Linkage review before scoring
+
+The baseline tag is 1c32d0d. The frozen digests match the separate freeze commit f905ff6. The audit in ../check_phase21_overlap.py compares every candidate name, ordinary/weak/former alias, and submitted name against each historical split. It compares entity type plus sorted, transliterated tokens with selected spelling variants folded, typed identifier numbers independent of issuer, and record IDs. It flags same-kind name keys with character similarity of at least 88 for manual inspection. This is an identity-linkage check, independent of the screening score.
+
+One short name key appears in development. H21-037 is Mohamed Mady Camara, born in 1980. FICT-043 is Mohamed Marven Kamara, recorded birth year 1970. Their short queries share a name pattern. No target identity or typed number was found to cross splits. The seen split had no flagged names. These checks cannot establish real-world identity. Keep all 168 pairs in the main results and show a sensitivity row omitting both queries for H21-037. Treat a query rejected at input validation as a non-referral, and count rejections separately. Report the name-bearing subset separately if input support differs across revisions.

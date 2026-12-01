@@ -225,3 +225,32 @@ def test_external_suppression_expiry_uses_original_provider(provider):
             rows = db.execute("SELECT source,state FROM alerts ORDER BY id").fetchall()
             assert [r["state"] for r in rows] == ["Final", "Open"]
             assert {r["source"] for r in rows} == {hit["provider"]}
+
+
+def test_trade_api_monitoring_role_boundaries(provider):
+    payload = {
+        "reference": "Finance trial",
+        "parties": {
+            "vessel": {"kind": "Vessel", "id_kind": "imo", "id_value": "9876543"}
+        },
+        "providers": ["local", "dj"],
+    }
+    customer = {
+        "list_name": "Shipping clients",
+        "query": {
+            "kind": "Vessel",
+            "name": "Northglass Dawn",
+            "customer_ref": "SHIP-113",
+        },
+    }
+    with signed_client(provider) as analyst:
+        res = analyst.post("/api/v1/trades", json=payload)
+        assert res.status_code == 201
+        path = f"/api/v1/trades/{res.json()['id']}"
+        assert analyst.post("/api/v1/monitoring", json=customer).status_code == 200
+    with signed_client(provider, "Auditor", "reader") as auditor:
+        assert len(auditor.get(path).json()["parties"][0]["alerts"]) == 2
+        assert auditor.post("/api/v1/monitoring", json=customer).status_code == 403
+        assert auditor.post("/api/v1/trades", json=payload).status_code == 403
+        assert auditor.post("/admin/providers/check").status_code == 403
+        assert auditor.post("/monitoring/1/remove").status_code == 403

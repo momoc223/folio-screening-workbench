@@ -106,6 +106,12 @@ class Yente:
                 if part["status"] != 200 or not isinstance(part["results"], list):
                     raise ProviderError("Service did not complete this query.")
                 rows = part["results"]
+                total = part.get("total", {})
+                limited = (
+                    len(rows) >= 50
+                    or total.get("value", len(rows)) > len(rows)
+                    or total.get("relation", "eq") != "eq"
+                )
                 if len(rows) > 50:
                     raise ProviderError(
                         "Service exceeded the requested candidate limit."
@@ -124,9 +130,12 @@ class Yente:
             raise ProviderError(
                 "Service unavailable or returned an invalid response."
             ) from None
+        if parsed.hostname != "api.opensanctions.org":
+            for record in records:
+                record.url = None
         return CandidatePage(
             records=records,
-            limited=len(rows) >= 50,
+            limited=limited,
             snapshot={
                 "provider": NAMES["yente"],
                 "collection": dataset,

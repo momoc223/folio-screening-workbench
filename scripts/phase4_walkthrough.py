@@ -85,8 +85,7 @@ def capture(browser, url, store, password):
     body = page.locator("main").inner_text()
     assert "Training route review" in body and "Palletised ceramic tiles" in body
     shot("trade-outcomes")
-    page.get_by_role("link", name="Vessel", exact=True).click()
-    page.get_by_role("link", name="Open · Alert", exact=False).click()
+    page.get_by_role("link", name="Cobalt Meridian · Alert", exact=False).click()
     assert "LC-TRAIN-014" in page.locator("main").inner_text()
     shot("trade-party-alert")
     gif("trade-demo")

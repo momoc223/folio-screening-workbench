@@ -173,3 +173,64 @@ def test_name_alone_and_issuerless_identifiers_do_not_link(provider):
     assert not link_records(hits)
     hits[1]["record"]["identifiers"][0]["issuer"] = "sn"
     assert len(link_records(hits)) == 1
+
+
+def test_real_loopback_http_transport(monkeypatch):
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+
+    requests = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            requests.append(
+                (
+                    self.path,
+                    json.loads(self.rfile.read(int(self.headers["Content-Length"]))),
+                )
+            )
+            body = json.dumps(
+                {
+                    "responses": {
+                        "q": {
+                            "status": 200,
+                            "total": {"value": 4, "relation": "eq"},
+                            "results": [
+                                {
+                                    "id": "training-r1",
+                                    "schema": "Person",
+                                    "properties": {"name": ["Nesta Tallis"]},
+                                }
+                            ],
+                        }
+                    }
+                }
+            ).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as http:
+        thread = Thread(target=http.serve_forever)
+        thread.start()
+        try:
+            monkeypatch.setenv(
+                "FOLIO_YENTE_URL", f"http://127.0.0.1:{http.server_port}"
+            )
+            monkeypatch.delenv("OPENSANCTIONS_API_KEY", raising=False)
+            page = Yente().candidates(
+                Query(name="Nesta Tallis", country="ca", customer_ref="private-ref")
+            )
+        finally:
+            http.shutdown()
+            thread.join()
+    assert page.limited and page.records[0].url is None
+    assert requests[0][0].startswith("/match/sanctions?")
+    assert requests[0][1]["queries"]["q"]["properties"] == {
+        "name": ["Nesta Tallis"],
+        "nationality": ["ca"],
+    }

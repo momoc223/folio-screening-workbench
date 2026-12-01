@@ -7,14 +7,21 @@ from typing import Annotated
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse
-from pydantic import ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from screener.domain import query_from_fields
+from screener.domain import Query, query_from_fields
 from screener.monitoring import enrol
 from screener.providers.adapters import NAMES, ProviderError, check, registry, selected
 from screener.review.audit import event
 from screener.storage import now
 from screener.trade import CATEGORIES, PARTIES, Trade, add_rule, run_trade
+
+
+class MonitoredCustomer(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    list_name: str = Field(min_length=1, max_length=80)
+    query: Query
+    providers: list[str] = Field(default_factory=lambda: ["local"])
 
 
 def form_keys(form):
@@ -198,8 +205,7 @@ def operations(store, local, page):
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
-    @router.get("/trade/{tid}")
-    def transaction(request: Request, tid: int):
+    def trade_evidence(tid):
         with store.connect() as db:
             saved = db.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
             if not saved:
@@ -219,15 +225,52 @@ def operations(store, local, page):
                 (tid,),
             ):
                 alerts.setdefault(a["search_id"], []).append(dict(a))
-        return page(
-            request,
-            "transaction.html",
-            alerts=alerts,
-            trade=saved,
-            inputs=json.loads(saved["inputs"]),
-            flags=json.loads(saved["flags"]),
-            rows=rows,
-        )
+        return {
+            "trade": {
+                key: saved[key] for key in ("id", "reference", "actor", "created")
+            },
+            "inputs": json.loads(saved["inputs"]),
+            "flags": json.loads(saved["flags"]),
+            "rows": rows,
+            "alerts": alerts,
+        }
+
+    @router.get("/trade/{tid}")
+    def transaction(request: Request, tid: int):
+        return page(request, "transaction.html", **trade_evidence(tid))
+
+    @router.get("/api/v1/trades/{tid}")
+    def read_trade(tid: int):
+        saved = trade_evidence(tid)
+        return {
+            **saved["trade"],
+            "inputs": saved["inputs"],
+            "flags": saved["flags"],
+            "parties": [
+                {
+                    "party": name,
+                    "search_id": sid,
+                    "result": result,
+                    "alerts": saved["alerts"].get(sid, []),
+                }
+                for name, sid, result in saved["rows"]
+            ],
+        }
+
+    @router.post("/api/v1/monitoring")
+    def save_monitor(request: Request, customer: MonitoredCustomer):
+        try:
+            with store.connect(write=True) as db:
+                enrol(
+                    db,
+                    request.state.user["username"],
+                    customer.list_name,
+                    customer.query,
+                    customer.providers,
+                )
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return {"customer_ref": customer.query.customer_ref, "status": "Pending"}
 
     def monitoring_page(request, values=None, error=None, keys=None):
         with store.connect() as db:

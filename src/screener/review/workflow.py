@@ -75,6 +75,8 @@ def save_search(db, actor, result, policy, *, job=None, row_number=None, legacy=
                     "Expired" if r["expires"] <= at else "Customer details changed",
                 )
     for pos, hit in enumerate(result["matches"]):
+        if hit.get("existing_alert_id"):
+            continue
         source = hit.get("provider", fallback_source)
         rec = hit["record"]
         record_hash = fingerprint({k: v for k, v in rec.items() if k != "url"})

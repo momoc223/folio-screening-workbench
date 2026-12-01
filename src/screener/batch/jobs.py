@@ -260,16 +260,18 @@ class Worker:
 
     def run(self):
         from screener.review.recheck import recheck
+        from screener.monitoring import run_pending
 
         next_check = 0
         while not self.stop.is_set():
             if time.monotonic() >= next_check:
                 try:
                     recheck(self.store, self.provider, lock_timeout=0)
+                    run_pending(self.store, self.provider)
                 except Timeout:
                     pass  # Refresh owns the generation. Check after it publishes.
                 except Exception:
-                    logging.exception("Suppression recheck failed; will retry")
+                    logging.exception("Scheduled screening failed; will retry")
                 next_check = time.monotonic() + 15
             if not process_chunk(self.store):
                 self.stop.wait(0.4)

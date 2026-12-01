@@ -42,3 +42,19 @@ CREATE TRIGGER IF NOT EXISTS search_no_replace BEFORE INSERT ON searches
  WHEN EXISTS(SELECT 1 FROM searches WHERE id=NEW.id OR (job=NEW.job AND row_number=NEW.row_number))
  BEGIN SELECT RAISE(ABORT,'Historical evidence'); END;
 CREATE INDEX IF NOT EXISTS recent_customer_search ON searches(json_extract(result,'$.query.customer_ref'),id DESC);
+
+CREATE TABLE IF NOT EXISTS trade_rules (
+ id INTEGER PRIMARY KEY, category TEXT NOT NULL, selector TEXT NOT NULL, label TEXT NOT NULL,
+ source TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS trades (
+ id INTEGER PRIMARY KEY, created TEXT NOT NULL, actor TEXT NOT NULL, reference TEXT NOT NULL,
+ inputs TEXT NOT NULL, flags TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS trade_parties (
+ trade_id INTEGER NOT NULL REFERENCES trades, party TEXT NOT NULL, search_id INTEGER UNIQUE NOT NULL REFERENCES searches,
+ PRIMARY KEY(trade_id,party));
+CREATE INDEX IF NOT EXISTS alerts_customer_record ON alerts(customer,source,record_id,id DESC);
+CREATE TABLE IF NOT EXISTS monitored (
+ id INTEGER PRIMARY KEY, list_name TEXT NOT NULL, customer TEXT NOT NULL UNIQUE,
+ query TEXT NOT NULL, providers TEXT NOT NULL, generation TEXT NOT NULL DEFAULT '', last_run TEXT,
+ active_hits TEXT NOT NULL DEFAULT '{}', latest_search INTEGER REFERENCES searches,
+ next_attempt TEXT NOT NULL DEFAULT '', revision INTEGER NOT NULL DEFAULT 1);

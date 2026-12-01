@@ -32,7 +32,7 @@ On Windows, `py -3 demo.py` also works. On macOS/Linux, use `python3 demo.py` if
 
 ![Batch upload, mapping, invalid-row preview, results and policy history](docs/media/batch-demo.gif)
 
-[Batch and policy guide](docs/batch-and-policy.md) · [Phase 2 measurements and limitations](docs/phase2-verification.md) · [Evaluation by entity and name family](docs/phase2-evaluation.md) · [Earlier UI review](docs/ui-review.md)
+[Watch the batch walkthrough as an MP4](docs/media/batch-demo.mp4) · [Batch and policy guide](docs/batch-and-policy.md) · [Phase 2 measurements and limitations](docs/phase2-verification.md) · [Evaluation by entity and name family](docs/phase2-evaluation.md) · [Earlier UI review](docs/ui-review.md)
 
 ## Switch to real sanctions data
 

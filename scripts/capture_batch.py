@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from PIL import Image
+from media_session import sign_in
 from playwright.sync_api import expect, sync_playwright
 
 from screener.batch.files import spreadsheet
@@ -61,6 +62,7 @@ def run(browser, url, token, axe):
                 im.convert("RGB").resize((960, 638), Image.Resampling.LANCZOS)
             )
 
+    sign_in(page,url,"demo.admin",token)
     page.goto(url + "/batches")
     scan("Upload")
     page.locator("#file").set_input_files(
@@ -111,7 +113,6 @@ def run(browser, url, token, axe):
     expect(page.locator("#policy-Person")).to_have_value("76")
     page.locator("#policy-Person").fill("77")
     page.locator("#reason").fill("Training review of individual referrals")
-    page.locator("#token").fill(token)
     page.get_by_role("button", name="Create policy version").click()
     expect(page.get_by_text("strict-2 (active)", exact=True)).to_be_visible()
     scan("Policy history and administrator form")
@@ -146,12 +147,13 @@ def main():
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         token = secrets.token_urlsafe(32)
-        env = {
-            **os.environ,
-            "SCREENING_HOME": tmp,
-            "FOLIO_ADMIN_TOKEN": token,
-            "FOLIO_ADMIN_AUTHOR": "Demo administrator",
-        }
+        from screener.storage import Store
+        from screener.review.accounts import add_user
+        store=Store(tmp)
+        store.initialize()
+        with store.connect(write=True) as db:
+            add_user(db,"Capture fixture","demo.admin","Admin",token)
+        env={**os.environ,"SCREENING_HOME":tmp}
         url = f"http://127.0.0.1:{port}"
         with subprocess.Popen(
             [sys.executable, "-m", "screener.cli", "serve", "--port", str(port)],

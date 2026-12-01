@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 
+from media_session import sign_in
 from playwright.sync_api import expect, sync_playwright
 
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]
@@ -18,6 +19,7 @@ def walkthrough(browser, url, axe):
     )  # Instrumentation only, for injecting axe.
     page = context.new_page()
     page.on("pageerror", lambda err: errors.append(str(err)))
+    sign_in(page,url)
     assert page.request.get(url + "/api/v1/dataset").json()["demo"]
 
     def check(state):
@@ -107,6 +109,7 @@ def walkthrough(browser, url, axe):
 
     plain = browser.new_context(java_script_enabled=False)
     nojs = plain.new_page()
+    plain.add_cookies(context.cookies())
     nojs.goto(url)
     nojs.get_by_label("Vessel", exact=True).check()
     nojs.locator("#name").fill("Northglass Dawn")

@@ -6,12 +6,14 @@ import os
 from pathlib import Path
 
 from PIL import Image
+from media_session import sign_in
 from playwright.sync_api import sync_playwright
 
 MEDIA = Path(__file__).resolve().parents[1] / "docs" / "media"
 
 
 def capture(page, url):
+    sign_in(page,url)
     assert page.request.get(url + "/api/v1/dataset").json()["demo"], (
         "Use the fictional dataset"
     )

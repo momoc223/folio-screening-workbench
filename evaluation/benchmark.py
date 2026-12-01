@@ -1,6 +1,10 @@
-"""Reproducible local HTTP benchmark. No query names are printed or saved."""
+"""HTTP benchmark against a disposable copy of a local generation."""
 
 import argparse
+import tempfile
+import shutil
+import secrets
+from pathlib import Path
 import json
 import math
 import platform
@@ -30,7 +34,22 @@ def main():
     args = parser.parse_args()
     if args.count < 10:
         parser.error("--count must be at least 10")
-    provider = LocalProvider(args.directory)
+    with tempfile.TemporaryDirectory() as tmp:
+        original=LocalProvider(args.directory)
+        with original.lock:
+            generation=original.path.read_text().strip()
+            shutil.copyfile(original.directory/generation,Path(tmp)/generation)
+            (Path(tmp)/"active").write_text(generation)
+        run_benchmark(args,LocalProvider(tmp))
+
+
+def run_benchmark(args,provider):
+    from screener.storage import Store
+    from screener.review.accounts import add_user
+    store=Store(provider.directory);store.initialize()
+    password=secrets.token_urlsafe(24)
+    with store.connect(write=True) as db:
+        add_user(db,"Benchmark fixture","benchmark","Analyst",password)
     rng = random.Random(913)
     queries = []
     with closing(provider.connect()) as db:
@@ -70,6 +89,8 @@ def main():
             with httpx.Client(
                 base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=30
             ) as client:
+                response=client.post("/login",data={"username":"benchmark","password":password})
+                assert response.status_code==303
                 for q in [queries[0], *queries[: args.count]]:
                     start = time.perf_counter()
                     response = client.post("/api/v1/search", json=q)

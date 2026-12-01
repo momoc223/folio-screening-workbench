@@ -1,0 +1,26 @@
+{
+  "development": {
+    "shared_record_ids": [],
+    "shared_identifier_keys": [],
+    "shared_name_keys": [
+      [
+        "Person",
+        "camara muhammad"
+      ]
+    ],
+    "near_name_pairs": [
+      [
+        "Person",
+        "camara muhammad",
+        "camara muhammad",
+        100.0
+      ]
+    ]
+  },
+  "test": {
+    "shared_record_ids": [],
+    "shared_identifier_keys": [],
+    "shared_name_keys": [],
+    "near_name_pairs": []
+  }
+}

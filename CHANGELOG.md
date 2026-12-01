@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 · Review and evidence · 2026-12-01
+
+- Added a separately frozen Arabic–Latin challenge, identity overlap review and indexed cross-script consonant comparison for personal names.
+- Added named local roles, session authentication, user access administration and attributed policy changes.
+- Saved single and batch evidence, alerts and audit events in one transaction. Added a filterable review queue, assignment, comments, dispositions, returns, independent approval and escalation follow-up.
+- Added expiring customer–record suppressions with material-change checks and automatic re-screening for active rules.
+- Added PDF and Excel search/case reports with archived versions, an auditor log and a migration for earlier saved batch results.
+- Added the [review guide](docs/review-and-evidence.md), browser screenshots, GIF, MP4 and [verification notes](docs/phase3-verification.md).
+
 ## 0.2.1 · Phase 2.1 · 2026-12-01
 
 - Improved recall for Arabic company forms, person-name spelling variants, abbreviations and omitted lineage. Different explicit lineage markers, uncommon tokens and secondary evidence help distinguish plausible near-misses.

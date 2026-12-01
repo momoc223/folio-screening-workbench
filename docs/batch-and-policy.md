@@ -23,15 +23,9 @@ Uploads accept up to 12 MiB, 25,000 data rows, 40 columns and 1,000 characters p
 
 The initial presets are operating choices for a demo. The held-out evaluation reports standard-1 and a cutoff sweep. No preset was calibrated on the held-out cases.
 
-The history page is readable by default. To enable local policy administration, stop the app and run these PowerShell commands in the same terminal you use to launch it. The hidden prompt keeps the token out of the command history. Use a unique, high-entropy credential from your password manager.
+Sign in with an Admin account to change policy. Each new version records the authenticated administrator's username. Other roles can read policy history.
 
-```powershell
-$env:FOLIO_ADMIN_AUTHOR = "Your administrator name"
-$env:FOLIO_ADMIN_TOKEN = [System.Net.NetworkCredential]::new("", (Read-Host "Local administrator token" -AsSecureString)).Password
-py -3 demo.py
-```
-
-Choose an appetite to load the three active values, change the applicable thresholds, add a reason and enter the administrator token. Leaving the effective time blank activates the version immediately. Future times need an explicit UTC offset. The application derives the author from server configuration. If the author variable is omitted, history records “Local administrator”. Each appetite has its own revision numbers. The latest effective time at or before the start of a search determines the active version. Historical rows cannot be updated or deleted through the application. SQLite constraints and triggers reject duplicate, replacement, update and delete operations on policy records.
+Choose an appetite to load the three active values, change the applicable thresholds, add a reason and select **Create policy version**. Leaving the effective time blank activates the version immediately. Future times need an explicit UTC offset. The application records the signed-in administrator as the author. Each appetite has its own revision numbers. The latest effective time at or before the start of a search determines the active version. Historical rows cannot be updated or deleted through the application. SQLite constraints and triggers reject duplicate, replacement, update and delete operations on policy records.
 
 Single-search clients may pass `?appetite=strict` or `?appetite=relaxed` to `POST /api/v1/search`. Omitting it uses standard. Each response records the selected version and threshold. Each queued batch pins its entire policy and source generation before the first row runs. A later policy change or source refresh applies to new work.
 
@@ -39,7 +33,7 @@ Single-search clients may pass `?appetite=strict` or `?appetite=relaxed` to `POS
 
 `SCREENING_HOME` defaults to `.screening`. The workflow database `workbench.sqlite` and its journal files contain original spreadsheet values, normalized inputs, match evidence, job state and policy history. The provider index and `batch-indexes/` contain source generations. The latter uses a hard link when available and otherwise copies the source generation. Multiple jobs using the same source share the pinned file.
 
-A file lock permits one processing worker per local store. SQLite commits the outcome and evidence for each source row in one transaction. On restart, the worker selects pending rows only. Incomplete rows can be recomputed. Historical batches retain their generation references. Data retention, encryption at rest, named accounts and a corporate deployment profile remain later-phase work. This release is intended for a trusted user on loopback. The local admin token authorizes policy changes; it does not restrict local database access.
+A file lock permits one processing worker per local store. SQLite commits the outcome and evidence for each source row in one transaction. On restart, the worker selects pending rows only. Incomplete rows can be recomputed. Historical batches retain their generation references. Data retention, application-managed encryption at rest and corporate deployment remain later-phase work. See the [review guide](review-and-evidence.md) for named accounts and local access boundaries.
 
 [Screenshots and verification](phase2-verification.md)
 

@@ -64,10 +64,19 @@ def save_search(db, actor, result, policy, *, job=None, row_number=None, legacy=
         row=row_number,
     )
     if customer and not legacy:
+        checked_sources = {
+            run["snapshot"].get("provider", "Local index")
+            for run in result.get("providers", [])
+            if run["completed"]
+        }
+        if "providers" not in result:
+            checked_sources.add(fallback_source)
         for r in db.execute(
             "SELECT * FROM suppressions WHERE customer=? AND ended IS NULL", (customer,)
         ).fetchall():
-            if r["expires"] <= at or r["customer_hash"] != subject_hash:
+            if (r["source"] in checked_sources and r["expires"] <= at) or r[
+                "customer_hash"
+            ] != subject_hash:
                 end_suppression(
                     db,
                     r,

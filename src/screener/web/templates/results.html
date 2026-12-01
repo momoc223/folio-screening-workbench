@@ -53,6 +53,8 @@
                     {{ fact('Record ID',r.id) }}{{ fact('Entity type',{'LegalEntity':'Legal entity (specific type unknown)','Organization':'Organisation','Person':'Individual'}.get(r.kind,r.kind)) }}
                     {% if r.dob %}{{ fact('Recorded birth dates',r.dob|join(', ')) }}{% endif %}
                     {% if r.countries %}{{ fact(r.country_role|capitalize,r.countries|join(', ')|upper) }}{% endif %}
+                    {% if r.pep_level %}{{ fact('PEP level',r.pep_level) }}{% endif %}
+                    {% if r.adverse_media is not none %}{{ fact('Adverse media flag','Yes' if r.adverse_media else 'No') }}{% endif %}
                     {% if r.genders %}{{ fact('Recorded gender',r.genders|join(', ')) }}{% endif %}
                     {% for id in r.identifiers %}{{ fact(id.kind|upper,id.value ~ ' ' ~ id.issuer|upper) }}{% endfor %}
                     {% for item in r.listings %}{{ fact('Listing', (item.sources + item.programmes + item.dates)|join(' · ') or 'Unspecified') }}{% endfor %}

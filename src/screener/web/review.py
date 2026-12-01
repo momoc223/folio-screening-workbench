@@ -78,7 +78,9 @@ def queue_data(db, params):
     total = db.execute("SELECT count(*) FROM alerts" + where, args).fetchone()[0]
     rows = db.execute(
         """SELECT alerts.*, (SELECT coalesce(nullif(json_extract(result,'$.query.name'),''),json_extract(result,'$.query.id_value'))
-        FROM searches WHERE id=alerts.search_id) AS submitted, (SELECT json_extract(result,'$.trade.party') FROM searches WHERE id=alerts.search_id) AS party FROM alerts""" + where + " ORDER BY created,id LIMIT 50 OFFSET ?",
+        FROM searches WHERE id=alerts.search_id) AS submitted, (SELECT json_extract(result,'$.trade.party') FROM searches WHERE id=alerts.search_id) AS party FROM alerts"""
+        + where
+        + " ORDER BY created,id LIMIT 50 OFFSET ?",
         (*args, (page - 1) * 50),
     )
     return dict(
@@ -255,7 +257,8 @@ def review_routes(store, page):
         with store.connect() as db:
             rows = db.execute(
                 """SELECT id,created,actor,job,row_number,json_extract(result,'$.query.name') AS name,
-                            json_array_length(result,'$.matches') AS hits FROM searches ORDER BY id DESC LIMIT 51 OFFSET ?""",
+                            json_array_length(result,'$.matches') AS hits,
+                            json_extract(result,'$.completed') AS completed,json_extract(result,'$.requested') AS requested FROM searches ORDER BY id DESC LIMIT 51 OFFSET ?""",
                 ((p - 1) * 50,),
             ).fetchall()
         return page(request, "history.html", rows=rows[:50], more=len(rows) > 50, p=p)

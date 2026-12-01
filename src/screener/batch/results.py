@@ -50,7 +50,7 @@ def result_rows(db, job, options, page=None):
             if options["decision"] == "no":
                 terms.append(complete)
     where = " AND ".join(terms)
-    statement = f"""SELECT o.*,a.id AS alert_id,a.state AS review_state,a.source AS provider,
+    statement = f"""SELECT o.*,s.created AS captured,a.id AS alert_id,a.state AS review_state,a.source AS provider,
         json_extract(s.result,'$.matches['||o.pos||'].data_version') AS data_version,
         json_extract(s.result,'$.matches['||o.pos||'].data_as_of') AS data_as_of,
         json_extract(s.result,'$.providers') AS provider_outcomes,
@@ -85,6 +85,7 @@ def export_rows(db, item, options):
         "alert_id",
         "review_state",
         "provider_outcomes",
+        "captured_utc",
     )
     for r in result_rows(db, item["id"], options):
         yield (
@@ -94,7 +95,9 @@ def export_rows(db, item, options):
             r["listed"],
             r["record_id"],
             r["score"],
-            "Yes" if r["referred"] else ("Incomplete" if r["completed"] != r["requested"] else "No"),
+            "Yes"
+            if r["referred"]
+            else ("Incomplete" if r["completed"] != r["requested"] else "No"),
             ", ".join(r["topics"]),
             policy["version"],
             policy["thresholds"][r["kind"]],
@@ -104,4 +107,5 @@ def export_rows(db, item, options):
             r["alert_id"],
             r["review_state"],
             r["provider_outcomes"],
+            r["captured"],
         )

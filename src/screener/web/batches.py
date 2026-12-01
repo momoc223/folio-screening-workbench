@@ -169,7 +169,9 @@ def routes(store, provider, page):
                     form.get("appetite", "standard"),
                     form.get("preview", ""),
                     request.state.user["username"],
-                    form.getlist("providers") if "provider_form" in form or "providers" in form else None,
+                    form.getlist("providers")
+                    if "provider_form" in form or "providers" in form
+                    else None,
                 )
             except ValueError as exc:
                 raise HTTPException(422, str(exc)) from exc

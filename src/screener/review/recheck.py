@@ -17,7 +17,8 @@ def recheck(store, provider, *, lock_timeout=-1):
         rules = db.execute(
             """SELECT r.*,s.result,s.policy FROM suppressions r JOIN alerts a ON a.id=r.case_id
              JOIN searches s ON s.id=a.search_id LEFT JOIN suppression_checks c ON c.rule_id=r.id
-             WHERE r.ended IS NULL AND (r.expires<=? OR c.generation IS NULL OR c.generation!=?)
+             WHERE coalesce(json_extract(s.result,'$.matches['||a.position||'].provider_key'),'local')='local'
+             AND r.ended IS NULL AND (r.expires<=? OR c.generation IS NULL OR c.generation!=?)
              ORDER BY r.id LIMIT 32""",
             (now(), generation),
         ).fetchall()
@@ -55,3 +56,41 @@ def recheck(store, provider, *, lock_timeout=-1):
                 policy = active_policy(db, json.loads(r["policy"])["appetite"])
                 result = screen(provider, q, policy)
                 save_search(db, "Local review worker", result, policy)
+
+
+def recheck_external_expiries(store, local):
+    """Reopen expired rules only against the original adapter; keep failures retryable."""
+    from datetime import UTC, datetime, timedelta
+    from screener.providers.screening import screen_selected
+
+    with store.connect() as db:
+        pending = db.execute(
+            """SELECT r.id, s.result, s.policy,
+                  json_extract(s.result,'$.matches['||a.position||'].provider_key') AS provider_key
+              FROM suppressions r JOIN alerts a ON a.id=r.case_id JOIN searches s ON s.id=a.search_id
+              LEFT JOIN suppression_retry retry ON retry.rule_id=r.id
+              WHERE r.ended IS NULL AND r.expires<=? AND coalesce(retry.retry_at,'')<=?
+                AND json_extract(s.result,'$.matches['||a.position||'].provider_key')!='local'
+              ORDER BY r.expires LIMIT 16""",
+            (now(), now()),
+        ).fetchall()
+    for rule in pending:
+        with store.connect() as db:
+            policy = active_policy(db, json.loads(rule["policy"])["appetite"])
+        query = Query.model_validate(json.loads(rule["result"])["query"])
+        result = screen_selected(local, query, policy, [rule["provider_key"]])
+        with store.connect(write=True) as db:
+            current = db.execute(
+                "SELECT * FROM suppressions WHERE id=? AND ended IS NULL", (rule["id"],)
+            ).fetchone()
+            if not current:
+                continue
+            if not result["completed"]:
+                retry_at = (datetime.now(UTC) + timedelta(minutes=5)).isoformat()
+                db.execute(
+                    "INSERT OR REPLACE INTO suppression_retry VALUES(?,?)",
+                    (rule["id"], retry_at),
+                )
+                continue
+            end_suppression(db, current, "Local review worker", "Expired")
+            save_search(db, "Local review worker", result, policy)

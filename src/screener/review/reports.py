@@ -91,7 +91,13 @@ def evidence(db, kind, ident):
     if kind == "search":
         for hit in saved["matches"]:
             if hit.get("existing_alert_id"):
-                body["Matches"].append({"Alert": hit["existing_alert_id"], "Review status": "Previously referred", "Evidence": hit})
+                body["Matches"].append(
+                    {
+                        "Alert": hit["existing_alert_id"],
+                        "Review status": "Previously referred",
+                        "Evidence": hit,
+                    }
+                )
     return body
 
 

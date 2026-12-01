@@ -58,3 +58,4 @@ CREATE TABLE IF NOT EXISTS monitored (
  query TEXT NOT NULL, providers TEXT NOT NULL, generation TEXT NOT NULL DEFAULT '', last_run TEXT,
  active_hits TEXT NOT NULL DEFAULT '{}', latest_search INTEGER REFERENCES searches,
  next_attempt TEXT NOT NULL DEFAULT '', revision INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS suppression_retry(rule_id INTEGER PRIMARY KEY REFERENCES suppressions, retry_at TEXT NOT NULL);

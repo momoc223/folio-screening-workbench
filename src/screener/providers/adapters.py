@@ -1,5 +1,6 @@
 """Candidate adapters. Only the explicitly selected yente adapter makes HTTP requests."""
 
+import json
 import os
 from urllib.parse import urlsplit
 
@@ -34,37 +35,106 @@ class Yente:
 
     def candidates(self, query):
         base = os.getenv("FOLIO_YENTE_URL", "").rstrip("/")
-        parsed = urlsplit(base)
+        try:
+            parsed = urlsplit(base)
+            _ = (
+                parsed.port
+            )  # Validate the configured port before constructing a request.
+        except ValueError:
+            raise ProviderError("Configure a valid yente service URL.") from None
         loopback = parsed.hostname in ("localhost", "127.0.0.1", "::1")
-        if (parsed.scheme != "https" and not (loopback and parsed.scheme == "http")) or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+        if (
+            (parsed.scheme != "https" and not (loopback and parsed.scheme == "http"))
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+        ):
             raise ProviderError("Configure a yente service URL.")
         dataset = os.getenv("FOLIO_YENTE_COLLECTION", "sanctions")
         if dataset not in ("sanctions", "default"):
             raise ProviderError("Configure the sanctions or default collection.")
-        schema = {"Organization": "Organization", "Vessel": "Vessel", "Person": "Person"}[query.kind]
-        props = {k: [v] for k, v in [("name", query.name), ("birthDate", query.dob),
-                ("gender", query.gender), ("country", query.country)] if v}
+        country_field = {
+            "Person": "nationality",
+            "Organization": "jurisdiction",
+            "Vessel": "flag",
+        }[query.kind]
+        props = {
+            k: [v]
+            for k, v in [
+                ("name", query.name),
+                ("birthDate", query.dob),
+                ("gender", query.gender),
+                (country_field, query.country),
+            ]
+            if v
+        }
         if query.id_kind:
-            props[{"passport": "passportNumber", "registration": "registrationNumber", "imo": "imoNumber"}[query.id_kind]] = [query.id_value]
+            props[
+                {
+                    "passport": "passportNumber",
+                    "registration": "registrationNumber",
+                    "imo": "imoNumber",
+                }[query.id_kind]
+            ] = [query.id_value]
         key = os.getenv("OPENSANCTIONS_API_KEY")
         headers = {"Authorization": f"ApiKey {key}"} if key else {}
         try:
-            with httpx.Client(transport=self.transport, timeout=8, trust_env=False, follow_redirects=False) as client:
-                response = client.post(f"{base}/match/{dataset}", headers=headers,
+            with httpx.Client(
+                transport=self.transport,
+                timeout=8,
+                trust_env=False,
+                follow_redirects=False,
+            ) as client:
+                with client.stream(
+                    "POST",
+                    f"{base}/match/{dataset}",
+                    headers=headers,
                     params={"limit": 50, "threshold": 0.0, "cutoff": 0.0},
-                    json={"queries": {"q": {"schema": schema, "properties": props}}})
-                response.raise_for_status()
-                part = response.json()["responses"]["q"]
+                    json={
+                        "queries": {"q": {"schema": query.kind, "properties": props}}
+                    },
+                ) as response:
+                    response.raise_for_status()
+                    data = bytearray()
+                    for chunk in response.iter_bytes():
+                        if len(data) + len(chunk) > 8 * 1024 * 1024:
+                            raise ProviderError("Service returned too much data.")
+                        data.extend(chunk)
+                part = json.loads(data)["responses"]["q"]
                 if part["status"] != 200 or not isinstance(part["results"], list):
                     raise ProviderError("Service did not complete this query.")
                 rows = part["results"]
-                records = [record for row in rows if (record := nested(row)) and
-                           record.kind in (query.kind, "LegalEntity" if query.kind != "Vessel" else "Vessel")]
+                if len(rows) > 50:
+                    raise ProviderError(
+                        "Service exceeded the requested candidate limit."
+                    )
+                records = [
+                    record
+                    for row in rows
+                    if (record := nested(row))
+                    and record.kind
+                    in (
+                        query.kind,
+                        "LegalEntity" if query.kind != "Vessel" else "Vessel",
+                    )
+                ]
         except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
-            raise ProviderError("Service unavailable or returned an invalid response.") from None
-        return CandidatePage(records=records, limited=len(rows)>=50, snapshot={
-            "provider": NAMES["yente"], "collection": dataset, "demo": False,
-            "version": "Not supplied by match service", "source_date": None})
+            raise ProviderError(
+                "Service unavailable or returned an invalid response."
+            ) from None
+        return CandidatePage(
+            records=records,
+            limited=len(rows) >= 50,
+            snapshot={
+                "provider": NAMES["yente"],
+                "collection": dataset,
+                "demo": False,
+                "version": "Not supplied by match service",
+                "source_date": None,
+            },
+        )
 
 
 class CommercialAdapter:
@@ -74,21 +144,56 @@ class CommercialAdapter:
         if os.getenv(f"FOLIO_{self.key.upper()}_MODE", "mock").lower() != "mock":
             raise ProviderError("Licensed integration is not configured.")
         source = f"{NAMES[self.key]} (Mock)"
-        listing = Listing(sources=[source], programmes=["Fictional training programme"], dates=["2025-03-10"])
+        listing = Listing(
+            sources=[source],
+            programmes=["Fictional training programme"],
+            dates=["2025-03-10"],
+        )
         records = [
-            Record(id=f"{self.key}-V01", name="Cobalt Meridian", aliases=["Northglass Dawn"], kind="Vessel",
-                identifiers=[Identifier(kind="imo", value="9876543")], countries=["pa"], country_role="flag"),
-            Record(id=f"{self.key}-O01", name="Sable Quay Logistics SARL", kind="Organization",
-                countries=["sn"], country_role="jurisdiction", identifiers=[Identifier(kind="registration", issuer="sn", value="DEMO-SQ-014")]),
-            Record(id=f"{self.key}-P01", name="Nadia Kelvar", kind="Person", dob=["1971-08-15"],
-                countries=["ca"], country_role="nationality", pep_level="Fictional national office"),
+            Record(
+                id=f"{self.key}-V01",
+                name="Cobalt Meridian",
+                aliases=["Northglass Dawn"],
+                kind="Vessel",
+                identifiers=[Identifier(kind="imo", value="9876543")],
+                countries=["pa"],
+                country_role="flag",
+            ),
+            Record(
+                id=f"{self.key}-O01",
+                name="Sable Quay Logistics SARL",
+                kind="Organization",
+                countries=["sn"],
+                country_role="jurisdiction",
+                identifiers=[
+                    Identifier(kind="registration", issuer="sn", value="DEMO-SQ-014")
+                ],
+            ),
+            Record(
+                id=f"{self.key}-P01",
+                name="Nadia Kelvar",
+                kind="Person",
+                dob=["1971-08-15"],
+                countries=["ca"],
+                country_role="nationality",
+                pep_level="Fictional national office",
+                adverse_media=True if self.key == "dj" else None,
+            ),
         ]
         for rec in records:
             rec.listings = [listing]
             rec.topics = ["role.pep"] if rec.kind == "Person" else ["sanction"]
-        return CandidatePage(records=[r for r in records if r.kind == query.kind], limited=False,
-            snapshot={"provider": source, "version":"mock-1", "collection":"Fictional training records",
-                      "source_date":"2025-03-10", "demo":True})
+        return CandidatePage(
+            records=[r for r in records if r.kind == query.kind],
+            limited=False,
+            snapshot={
+                "provider": source,
+                "version": "mock-1",
+                "collection": "Fictional training records",
+                "source_date": "2025-03-10",
+                "demo": True,
+            },
+        )
 
 
 class WorldCheckOne(CommercialAdapter):
@@ -107,7 +212,13 @@ class BridgerXG(CommercialAdapter):
 
 
 def registry(local):
-    return {"local": local, "yente": Yente(), "lseg": WorldCheckOne(), "dj": DowJones(), "bridger": BridgerXG()}
+    return {
+        "local": local,
+        "yente": Yente(),
+        "lseg": WorldCheckOne(),
+        "dj": DowJones(),
+        "bridger": BridgerXG(),
+    }
 
 
 def check(adapter):

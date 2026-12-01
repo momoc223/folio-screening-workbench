@@ -94,7 +94,13 @@ def map_rows(store, job, mapping):
 
 
 def enqueue(
-    store, provider, job, appetite, expected_mapping=None, actor="Local worker", keys=None
+    store,
+    provider,
+    job,
+    appetite,
+    expected_mapping=None,
+    actor="Local worker",
+    keys=None,
 ):
     keys = selected(keys)
     # Pin the source before allowing the worker to see this job. A hard link is
@@ -181,7 +187,13 @@ def process_chunk(store, limit=32, observe=None):
                     provider = upgraded
                 for task in pending:
                     q = Query.model_validate_json(task["query"])
-                    result = screen_selected(provider, q, policy, keys=json.loads(row["snapshot"]).get("selected_providers"), observe=observe)
+                    result = screen_selected(
+                        provider,
+                        q,
+                        policy,
+                        keys=json.loads(row["snapshot"]).get("selected_providers"),
+                        observe=observe,
+                    )
                     hits = result["matches"]
                     outcomes = [
                         (
@@ -259,7 +271,7 @@ class Worker:
         self.thread = Thread(target=self.run, name="screening-batches", daemon=True)
 
     def run(self):
-        from screener.review.recheck import recheck
+        from screener.review.recheck import recheck, recheck_external_expiries
         from screener.monitoring import run_pending
 
         next_check = 0
@@ -267,6 +279,7 @@ class Worker:
             if time.monotonic() >= next_check:
                 try:
                     recheck(self.store, self.provider, lock_timeout=0)
+                    recheck_external_expiries(self.store, self.provider)
                     run_pending(self.store, self.provider)
                 except Timeout:
                     pass  # Refresh owns the generation. Check after it publishes.

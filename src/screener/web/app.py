@@ -49,7 +49,8 @@ def display_time(value):
 
 templates.env.filters.update(
     display_time=display_time,
-    score_text=score_text, row_word=lambda n: "row" if n == 1 else "rows"
+    score_text=score_text,
+    row_word=lambda n: "row" if n == 1 else "rows",
 )
 
 
@@ -185,13 +186,24 @@ def create_app(p=None):
     async def search(request: Request):
         async with request.form(max_fields=24, max_files=0) as data:
             values = dict(data)
-            keys = data.getlist("providers") if "provider_form" in data or "providers" in data else ["local"]
+            keys = (
+                data.getlist("providers")
+                if "provider_form" in data or "providers" in data
+                else ["local"]
+            )
             values.pop("providers", None)
             values.pop("provider_form", None)
             try:
                 keys = selected(keys)
             except ValueError as exc:
-                return page(request, "search.html", values=values, errors={"providers": str(exc)}, selected_keys=keys, status=422)
+                return page(
+                    request,
+                    "search.html",
+                    values=values,
+                    errors={"providers": str(exc)},
+                    selected_keys=keys,
+                    status=422,
+                )
         try:
             appetite = values.get("appetite", "standard")
             if appetite not in APPETITES:
@@ -204,7 +216,8 @@ def create_app(p=None):
                 request,
                 "search.html",
                 values=values,
-                errors=field_errors(exc, values), selected_keys=keys,
+                errors=field_errors(exc, values),
+                selected_keys=keys,
                 status=422,
             )
         result = await run_in_threadpool(
@@ -218,7 +231,8 @@ def create_app(p=None):
                 for field in (*FIELDS, "appetite")
                 if values.get(field)
             },
-            result=result, selected_keys=keys,
+            result=result,
+            selected_keys=keys,
             snapshot=result["snapshot"],
         )
 
@@ -228,7 +242,13 @@ def create_app(p=None):
             values = {
                 field: data[field] for field in (*FIELDS, "appetite") if data.get(field)
             }
-        return page(request, "search.html", values=values, errors={}, selected_keys=data.getlist("providers") or ["local"])
+        return page(
+            request,
+            "search.html",
+            values=values,
+            errors={},
+            selected_keys=data.getlist("providers") or ["local"],
+        )
 
     app.include_router(operations(store, p, page))
     app.include_router(review_routes(store, page))

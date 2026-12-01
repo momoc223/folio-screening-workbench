@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block title %}Transaction results{% endblock %}{% block body %}
 <a href="/trade">Trade screening</a><h1>Transaction {{ trade.reference }}</h1><p>{{ trade.created|display_time }} · {{ trade.actor }}</p>
 <h2>Party results</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Party results"><table><thead><tr><th>Party</th><th>Submitted details</th><th>Provider coverage</th><th>Referrals</th></tr></thead><tbody>
-{% for role,sid,r in rows %}<tr><th><a href="/searches/{{ sid }}">{{ role }}</a></th><td>{{ r.query.name or r.query.id_value }}</td><td>{{ r.completed }} of {{ r.requested }} providers completed</td><td>{{ r.matches|length }}{% if r.completed < r.requested %} · Incomplete{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% for role,sid,r in rows %}<tr><th><a href="/searches/{{ sid }}">{{ role }}</a></th><td>{{ r.query.name or r.query.id_value }}</td><td>{{ r.completed }} of {{ r.requested }} providers completed</td><td>{% for a in alerts.get(sid,[]) %}<a href="/alerts/{{ a.id }}">{{ a.listed }} · Alert {{ a.id }}</a>{{ ', ' if not loop.last }}{% else %}0{% endfor %}{% if r.completed < r.requested %} · Incomplete{% endif %}</td></tr>{% endfor %}</tbody></table></div>
 <h2>Rule flags</h2>{% for f in flags %}<p><strong>{{ f.category }}</strong> · {{ f.party }} · {{ f.label }}<br>Source · {{ f.source }}</p>{% else %}<p>No configured rule matched this transaction.</p>{% endfor %}
 <h2>Goods description</h2><p>{{ inputs.goods or 'None supplied' }}</p>{% endblock %}

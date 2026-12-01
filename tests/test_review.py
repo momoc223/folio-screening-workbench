@@ -505,3 +505,41 @@ def test_escalation_stays_visible_until_reviewer_followup(desk):
         ).json()["state"]
         == "Final"
     )
+
+
+def test_session_expiry_and_login_delay(desk):
+    c, store, _ = desk
+    signin(c, "ana")
+    with store.connect(write=True) as db:
+        db.execute("UPDATE sessions SET expires='2000-01-01T00:00:00+00:00'")
+    assert c.get("/api/v1/queue").status_code == 401
+    for _ in range(5):
+        assert (
+            c.post(
+                "/login", data={"username": "ana", "password": "incorrect"}
+            ).status_code
+            == 401
+        )
+    assert (
+        c.post("/login", data={"username": "ana", "password": PASSWORD}).status_code
+        == 401
+    )
+    with store.connect(write=True) as db:
+        db.execute(
+            "UPDATE users SET locked_until='2000-01-01T00:00:00+00:00' WHERE username='ana'"
+        )
+    signin(c, "ana")
+
+
+def test_old_case_cannot_create_rule_for_changed_customer(desk):
+    c, _, _ = desk
+    _, aid = final_case(c)
+    search(c, {**Q, "country": "LR"})
+    response = action(
+        c,
+        aid,
+        "suppress",
+        reason="Older review",
+        expires=(datetime.now(UTC) + timedelta(days=2)).isoformat(),
+    )
+    assert response.status_code == 409

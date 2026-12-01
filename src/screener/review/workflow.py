@@ -30,6 +30,10 @@ def fingerprint(value):
     ).hexdigest()
 
 
+def customer_fingerprint(query):
+    return fingerprint({k: v for k, v in query.items() if k != "customer_ref" and v})
+
+
 def end_suppression(db, rule, actor, reason):
     db.execute("UPDATE suppressions SET ended=? WHERE id=?", (now(), rule["id"]))
     event(db, actor, "suppression.ended", rule["id"], reason=reason)
@@ -43,9 +47,7 @@ def save_search(db, actor, result, policy, *, job=None, row_number=None, legacy=
     ).lastrowid
     q = result["query"]
     customer = q.get("customer_ref", "")
-    subject_hash = fingerprint(
-        {k: v for k, v in q.items() if k != "customer_ref" and v}
-    )
+    subject_hash = customer_fingerprint(q)
     source = (
         result["snapshot"]["provider"]
         if "provider" in result["snapshot"]
@@ -227,6 +229,15 @@ def suppress(db, aid, user, reason, expires):
     if a["state"] != "Final" or c["decision"] != "False positive" or not a["customer"]:
         raise HTTPException(
             409, "A final false positive and a customer reference are required."
+        )
+    latest = db.execute(
+        """SELECT json_extract(result,'$.query') FROM searches
+        WHERE json_extract(result,'$.query.customer_ref')=? ORDER BY id DESC LIMIT 1""",
+        (a["customer"],),
+    ).fetchone()
+    if latest and customer_fingerprint(json.loads(latest[0])) != a["customer_hash"]:
+        raise HTTPException(
+            409, "Customer details changed since this case. Review the latest search."
         )
     if not reason.strip() or len(reason) > 1000:
         raise HTTPException(422, "Enter a reason of 1–1,000 characters.")

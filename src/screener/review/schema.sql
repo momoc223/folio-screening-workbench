@@ -41,3 +41,4 @@ CREATE TRIGGER IF NOT EXISTS report_no_delete BEFORE DELETE ON report_files BEGI
 CREATE TRIGGER IF NOT EXISTS search_no_replace BEFORE INSERT ON searches
  WHEN EXISTS(SELECT 1 FROM searches WHERE id=NEW.id OR (job=NEW.job AND row_number=NEW.row_number))
  BEGIN SELECT RAISE(ABORT,'Historical evidence'); END;
+CREATE INDEX IF NOT EXISTS recent_customer_search ON searches(json_extract(result,'$.query.customer_ref'),id DESC);

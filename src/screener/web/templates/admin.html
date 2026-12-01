@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block title %}Administration{% endblock %}{% block body %}
 <h1>Administration</h1>{% if error %}<p class="error-summary" role="alert">{{ error }}</p>{% endif %}
-<h2>Case approval</h2><form method="post" action="/admin/four-eyes" class="measure"><label for="four">Approval for new cases</label><p class="hint">Each case keeps the setting in force when opened.</p>
+<p><a href="/admin/providers">Provider settings</a> · <a href="/admin/rules">Trade rules</a></p><h2>Case approval</h2><form method="post" action="/admin/four-eyes" class="measure"><label for="four">Approval for new cases</label><p class="hint">Each case keeps the setting in force when opened.</p>
 <select id="four" name="four_eyes"><option value="on" {% if four %}selected{% endif %}>A second reviewer must approve</option><option value="off" {% if not four %}selected{% endif %}>One analyst may finalise</option></select><button class="primary">Save approval setting</button></form>
 <h2>Local accounts</h2><table><thead><tr><th>Username</th><th>Role</th><th>Access</th></tr></thead><tbody>{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ 'Active' if u.active else 'Disabled' }}</td></tr>{% endfor %}</tbody></table>
 <details><summary>Change account access</summary><form method="post" action="/admin/access" class="measure"><label for="account">Existing account</label><select id="account" name="username">{% for u in users %}<option>{{ u.username }}</option>{% endfor %}</select>

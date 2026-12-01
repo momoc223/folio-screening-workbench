@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Trade screening{% endblock %}{% block body %}
+<h1>Screen a trade transaction</h1><p>Enter a reference and at least one party. Use country codes for jurisdiction checks. Port names are screened against organisation records.</p>
+{% if errors %}<div class="error-summary" role="alert"><h2>There is a problem</h2>{% for k,e in errors.items() %}<p><a href="#{{ k }}">{{ e }}</a></p>{% endfor %}</div>{% endif %}
+{% if user.role!='Auditor' %}<form method="post" class="measure">
+{% macro field(key,label,length=180) %}<div class="field"><label for="{{ key }}">{{ label }}</label>{% if errors.get(key) %}<p class="field-error">{{ errors[key] }}</p>{% endif %}<input type="text" id="{{ key }}" name="{{ key }}" maxlength="{{ length }}" value="{{ values.get(key,'') }}"></div>{% endmacro %}
+{{ field('reference','Transaction reference',80) }}
+{% for k,label in roles.items() %}<fieldset class="field"><legend>{{ label }}</legend><div class="field-grid">{{ field(k,label ~ ' name') }}{{ field(k ~ '_country',label ~ ' country',64) }}</div>
+{% if k in ['buyer','seller'] %}<label for="{{ k }}_kind">{{ label }} type</label><select id="{{ k }}_kind" name="{{ k }}_kind">{% for v in ['Organization','Person'] %}<option {% if values.get(k ~ '_kind')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>{% elif k=='vessel' %}{{ field('imo','IMO number',16) }}{% endif %}</fieldset>{% endfor %}
+<label for="goods">Goods description</label><p class="hint">Kept with the transaction. Only configured goods phrases can trigger a goods flag.</p><textarea id="goods" name="goods" maxlength="2000">{{ values.get('goods','') }}</textarea>
+{% include "provider_choices.html" %}<button class="primary">Screen transaction</button></form>{% endif %}
+<h2>Recent transactions</h2>{% for t in history %}<p><a href="/trade/{{ t.id }}">{{ t.reference }}</a> · {{ t.created|display_time }}</p>{% else %}<p>No transactions recorded.</p>{% endfor %}{% endblock %}

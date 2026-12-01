@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Provider settings{% endblock %}{% block body %}
+<a href="/admin">Administration</a><h1>Provider settings</h1>
+<table><thead><tr><th>Provider</th><th>Status</th></tr></thead><tbody>{% for key,name in provider_names.items() %}<tr><th>{{ name }}</th><td>{{ statuses[key] }}</td></tr>{% endfor %}</tbody></table>
+<h2>Check yente connectivity</h2><p>The check submits a fictional probe to the configured service. A successful check is valid for five minutes. The hosted service may charge for the query.</p>
+{% if last.at %}<p>Last check · {{ last.at|display_time }} · {{ last.status }}</p>{% endif %}
+<form method="post" action="/admin/providers/check"><button class="primary">Check yente connection</button></form>
+<p>Configure the service URL and optional API key in the process environment. Commercial live integrations require licensed specifications. See the provider guide in the release.</p>
+<p>OpenSanctions bulk data is free for non-commercial use. Commercial use requires a licence.</p>{% endblock %}

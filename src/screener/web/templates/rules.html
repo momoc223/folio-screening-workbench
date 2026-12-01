@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Trade rules{% endblock %}{% block body %}<a href="/admin">Administration</a><h1>Trade rules</h1><p>Enter a reviewed source and its publication date. Each transaction keeps the rules that flagged it.</p>
+{% if error %}<p class="error-summary" role="alert">{{ error }}</p>{% endif %}
+<form class="measure" method="post"><label for="category">Category</label><select id="category" name="category">{% for v in categories %}<option>{{ v }}</option>{% endfor %}</select>
+{% for k,l in [('selector','ISO country code or exact goods phrase'),('label','Rule label'),('source','Source citation and date')] %}<label for="{{ k }}">{{ l }}</label><input type="text" name="{{ k }}" id="{{ k }}" required>{% endfor %}<p><button class="primary">Add rule</button></p></form>
+<h2>Configured rules</h2>{% for r in rules %}<p>{{ r.category }} · {{ r.selector }} · {{ r.label }} · {{ r.source }}</p>{% if r.active %}<form method="post" action="/admin/rules/{{ r.id }}/retire"><button>Retire rule {{ r.id }}</button></form>{% else %}<p>Retired</p>{% endif %}{% else %}<p>No rules configured.</p>{% endfor %}{% endblock %}

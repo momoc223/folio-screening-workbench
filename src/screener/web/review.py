@@ -78,7 +78,7 @@ def queue_data(db, params):
     total = db.execute("SELECT count(*) FROM alerts" + where, args).fetchone()[0]
     rows = db.execute(
         """SELECT alerts.*, (SELECT coalesce(nullif(json_extract(result,'$.query.name'),''),json_extract(result,'$.query.id_value'))
-        FROM searches WHERE id=alerts.search_id) AS submitted FROM alerts""" + where + " ORDER BY created,id LIMIT 50 OFFSET ?",
+        FROM searches WHERE id=alerts.search_id) AS submitted, (SELECT json_extract(result,'$.trade.party') FROM searches WHERE id=alerts.search_id) AS party FROM alerts""" + where + " ORDER BY created,id LIMIT 50 OFFSET ?",
         (*args, (page - 1) * 50),
     )
     return dict(

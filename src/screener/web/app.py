@@ -22,6 +22,7 @@ from screener.review.workflow import save_search
 from screener.storage import APPETITES, Store, active_policy
 from screener.web.batches import routes
 from screener.web.forms import FIELDS, field_errors
+from screener.web.operations import operations
 from screener.web.review import review_routes
 
 BASE = Path(__file__).parent
@@ -229,6 +230,7 @@ def create_app(p=None):
             }
         return page(request, "search.html", values=values, errors={}, selected_keys=data.getlist("providers") or ["local"])
 
+    app.include_router(operations(store, p, page))
     app.include_router(review_routes(store, page))
     app.include_router(routes(store, p, page))
     return app

@@ -29,8 +29,8 @@ def capture(page, url):
             )
 
     frame("screening-desk.png")
-    page.get_by_label("Name", exact=True).fill("Mohamed Ould El Neri")
-    page.get_by_label("Nationality", exact=True).fill("MR")
+    page.get_by_label("Name", exact=True).fill("M. Ag Tisrane")
+    page.get_by_label("Nationality", exact=True).fill("ML")
     frame()
     page.get_by_role("button", name="Screen name", exact=True).click()
     page.get_by_role("heading", name="1 potential match").wait_for()

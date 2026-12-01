@@ -90,6 +90,8 @@ def run(browser, url, token, axe):
     capture("batch-preview.png")
     page.get_by_role("button", name="Screen 4 valid rows").click()
     page.get_by_role("button", name="Apply filters").wait_for()
+    expect(page.locator("#batch-status")).to_contain_text("1 invalid row skipped")
+    expect(page.locator("table.ledger")).to_contain_text("/100")
     scan("Completed batch")
     capture("batch-results.png")
     page.locator("#decision").select_option("yes")

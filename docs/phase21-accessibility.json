@@ -1,0 +1,37 @@
+[
+  {
+    "state": "Upload",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Map columns",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Preview with invalid row",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Completed batch",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Policy history and administrator form",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Policy history, mobile dark",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Completed batch, mobile dark",
+    "violations": [],
+    "incomplete": []
+  }
+]

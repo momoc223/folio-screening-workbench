@@ -16,7 +16,7 @@ THRESHOLDS = {"Person": 82, "Organization": 85, "Vessel": 85}
 
 class Query(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    name: str = Field(min_length=1, max_length=180)
+    name: str = Field(default="", max_length=180)
     kind: Kind = "Person"
     dob: str = Field(default="", max_length=10)
     country: str = Field(default="", max_length=64)
@@ -28,7 +28,7 @@ class Query(BaseModel):
     @field_validator("name")
     @classmethod
     def meaningful_name(cls, value):
-        if not any(c.isalnum() for c in value):
+        if value and not any(c.isalnum() for c in value):
             raise ValueError("Enter a name containing letters or numbers")
         return value
 
@@ -54,6 +54,8 @@ class Query(BaseModel):
 
     @model_validator(mode="after")
     def compatible_fields(self):
+        if not self.name and not (self.kind == "Vessel" and self.id_kind == "imo" and self.id_value):
+            raise ValueError("Enter a name or screen a vessel by IMO number")
         if bool(self.id_kind) != bool(self.id_value):
             raise ValueError("Supply both identifier type and number")
         if (

@@ -46,13 +46,13 @@ def map_rows(store, job, mapping):
             raise ValueError("This batch has already started.")
         width = len(json.loads(item["headers"]))
         if (
-            "name" not in mapping
+            ("name" not in mapping and not {"kind", "id_value"}.issubset(mapping))
             or not set(mapping) <= set(FIELDS)
             or len(set(mapping.values())) != len(mapping)
             or any(type(i) is not int or not 0 <= i < width for i in mapping.values())
         ):
             raise ValueError(
-                "Map a name column and use each source column at most once."
+                "Map a name, or a vessel type and IMO column. Use each source column at most once."
             )
         for row in db.execute("SELECT n,raw FROM rows WHERE job=?", (job,)):
             cells = json.loads(row["raw"])

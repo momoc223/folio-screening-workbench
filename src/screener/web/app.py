@@ -22,6 +22,13 @@ BASE = Path(__file__).parent
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
 
+def score_text(value):
+    return "—" if value is None else f"{value:g}/100"
+
+
+templates.env.filters.update(score_text=score_text, row_word=lambda n: "row" if n == 1 else "rows")
+
+
 def create_app(p=None):
     p = p or provider()
 
@@ -40,7 +47,7 @@ def create_app(p=None):
 
     app = FastAPI(
         title="Folio Screening Workbench",
-        version="0.2.0",
+        version="0.2.1",
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,

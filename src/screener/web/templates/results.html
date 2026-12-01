@@ -3,7 +3,7 @@
 {% macro fact(key,value) %}<div><dt>{{ key }}</dt><dd dir="auto">{{ value }}</dd></div>{% endmacro %}
 {% block body %}
   <h1>Search results</h1>
-  <p class="lead">Results for <strong dir="auto">{{ result.query.name }}</strong></p>
+  <p class="lead">Results for <strong dir="auto">{{ result.query.name or ('IMO ' ~ result.query.id_value|replace('IMO ', '')) }}</strong></p>
   <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · Data as of {{ (snap.source_date or 'unknown')[:10] }}</p>
   {% if batch %}<p>Batch row {{ row_number }} · <a href="/batches/{{ batch.id }}">Back to batch results</a></p>{% else %}
   <form action="/search/edit" method="post">
@@ -22,7 +22,7 @@
           <tbody>
             <tr class="match">
               <th scope="row" dir="auto">{{ r.name }}</th>
-              <td><span class="mobile-label" aria-hidden="true">Score</span>{{ '%g'|format(hit.score) }}/100</td>
+              <td><span class="mobile-label" aria-hidden="true">Score</span>{{ hit.score|score_text }}</td>
               <td><span class="mobile-label" aria-hidden="true">Decision status</span><span class="tag">Awaiting review</span></td>
               <td><span class="mobile-label" aria-hidden="true">List type</span>{% for t in r.topics %}{{ {'sanction':'Sanctions','role.pep':'Politically exposed person'}.get(t,t) }}{{ ', ' if not loop.last }}{% else %}Unspecified{% endfor %}</td>
             </tr>
@@ -33,13 +33,14 @@
                   <h3>Identity comparison</h3>
                   <dl class="facts">
                     {{ fact('Matched name or alias',hit.alias) }}{{ fact('Submitted comparison form',hit.query_form) }}
-                    {{ fact('Listed comparison form',hit.candidate_form) }}{{ fact('Name score',hit.name_score ~ ' · ' ~ hit.name_rule) }}
+                    {{ fact('Listed comparison form',hit.candidate_form) }}{{ fact('Name score',(hit.name_score|score_text) ~ ' · ' ~ hit.name_rule) }}
                     {% for a in hit.adjustments %}{{ fact(a.field,a.assessment ~ ' (' ~ '%+g'|format(a.points) ~ ')') }}{% else %}{{ fact('Secondary evidence','No comparable fields') }}{% endfor %}
                   </dl>
                   <table class="metrics"><caption>Name comparison metrics</caption>
                     <thead><tr><th scope="col">Algorithm</th><th scope="col">Similarity</th><th scope="col">Weight</th></tr></thead>
-                    <tbody>{% for k,v in hit.metrics.items() %}<tr><th scope="row">{{ {'jaro_winkler':'Jaro-Winkler','damerau':'Damerau-Levenshtein','token_sort':'Token sort','token_set':'Token set','phonetic':'Phonetic','partial':'Partial'}.get(k,k) }}</th><td>{{ v }}</td><td>{{ (100*hit.weights[k])|round|int }}%</td></tr>{% endfor %}</tbody>
+                    <tbody>{% for k,v in hit.metrics.items() %}<tr><th scope="row">{{ {'jaro_winkler':'Jaro-Winkler','damerau':'Damerau-Levenshtein','token_sort':'Token sort','token_set':'Token set','phonetic':'Phonetic','partial':'Partial'}.get(k,k) }}</th><td>{{ v|score_text }}</td><td>{{ (100*hit.weights[k])|round|int }}%</td></tr>{% endfor %}</tbody>
                   </table>
+                  {% if result.engine != '1.0' %}<p>Comparison forms show the spelling used for scoring. For individuals, recorded spelling variants can share a form. For organisations, the matcher removes recognised legal forms at the name boundaries.</p>{% endif %}
                   <p>The name rule and secondary adjustments determine the final score, limited to 0–100.</p>
                   <h3>Source evidence</h3>
                   <dl class="facts">
@@ -60,7 +61,7 @@
     {% else %}
       <p>No retrieved record reached the referral threshold. Check the spelling, try a known alias or add an identifier.</p>
     {% endif %}
-    <p class="context">Referral threshold {{ result.threshold }}/100 · {{ result.candidate_count }} candidates evaluated · Policy {{ result.policy }} · Engine {{ result.engine }} · Release {{ snap.version }}</p>
+    <p class="context">Referral threshold {{ result.threshold|score_text }} · {{ result.candidate_count }} candidates evaluated · Policy {{ result.policy }} · Engine {{ result.engine }} · Release {{ snap.version }}</p>
   </section>
   <a class="primary" href="/">Screen another name</a>
 {% endblock %}

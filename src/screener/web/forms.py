@@ -25,7 +25,9 @@ def field_errors(exc: ValidationError, values):
             if issue["type"] == "string_too_long":
                 message = f"Enter {issue['ctx']['max_length']} characters or fewer."
         elif field in {None, "id_kind"}:
-            if values.get("kind") != "Person" and (
+            if "Enter a name or screen a vessel" in issue["msg"]:
+                field, message = "name", "Enter a name or supply an IMO number for a vessel."
+            elif values.get("kind") != "Person" and (
                 values.get("dob") or values.get("gender")
             ):
                 field = "dob" if values.get("dob") else "gender"

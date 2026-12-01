@@ -1,11 +1,11 @@
 {% extends "base.html" %}{% block title %}Map columns{% endblock %}{% block body %}
-<h1>Map columns</h1><p>{{ item.filename }} · Match each screening field to a file column. Unmapped entity types default to Individual.</p>
+<h1>Map columns</h1><p>{{ item.filename }} · Match each screening field to a file column. Unmapped entity types default to Individual. For an IMO-only search, map the vessel type and identifier columns.</p>
 {% if error %}<div class="error-summary" id="error-summary" tabindex="-1" role="alert"><h2>There is a problem</h2><a href="#map-name">{{ error }}</a></div>{% endif %}
 <form method="post" class="measure">
-{% set labels={'name':'Name (required)','kind':'Entity type','dob':'Date of birth','country':'Country','gender':'Gender','id_value':'Identifier number','issuer':'Issuing country'} %}
+{% set labels={'name':'Name','kind':'Entity type','dob':'Date of birth','country':'Country','gender':'Gender','id_value':'Identifier number','issuer':'Issuing country'} %}
 <div class="field-grid">
 {% for field in fields %}<div class="field"><label for="map-{{ field }}">{{ labels[field] }}</label>
-<select id="map-{{ field }}" name="{{ field }}" {% if field=='name' %}required{% endif %}><option value="">Choose a column</option>
+<select id="map-{{ field }}" name="{{ field }}"><option value="">Choose a column</option>
 {% for heading in headers %}<option value="{{ loop.index0 }}" {% if selection.get(field)==loop.index0 %}selected{% endif %}>{{ heading }}</option>{% endfor %}</select></div>{% endfor %}
 </div><button class="primary">Preview rows</button></form>
 <h2 class="section-start">First rows in the file</h2>

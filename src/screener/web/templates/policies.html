@@ -6,7 +6,7 @@
 {% if error %}<div class="error-summary" id="error-summary" tabindex="-1" role="alert"><h2>There is a problem</h2><a href="#{{ field }}">{{ error }}</a></div>{% endif %}
 <h2>Policy versions</h2><p class="hint">Times are UTC. A batch keeps the version in effect when it starts.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Policy history"><table class="ledger"><thead><tr><th>Version</th><th>Effective time</th><th>Individual</th><th>Organisation</th><th>Vessel</th><th>Author and reason</th></tr></thead><tbody>
-{% for v in versions %}<tr><th scope="row">{{ v.version }}{% if v.version in active %} (active){% endif %}</th><td>{{ v.effective[:19]|replace('T',' ') }}</td><td>{{ v.thresholds.Person }}</td><td>{{ v.thresholds.Organization }}</td><td>{{ v.thresholds.Vessel }}</td><td>{{ v.author }} · {{ v.reason }}</td></tr>{% endfor %}</tbody></table></div>
+{% for v in versions %}<tr><th scope="row">{{ v.version }}{% if v.version in active %} (active){% endif %}</th><td>{{ v.effective[:19]|replace('T',' ') }}</td><td>{{ v.thresholds.Person|score_text }}</td><td>{{ v.thresholds.Organization|score_text }}</td><td>{{ v.thresholds.Vessel|score_text }}</td><td>{{ v.author }} · {{ v.reason }}</td></tr>{% endfor %}</tbody></table></div>
 <h2 class="section-start">Create a version</h2>
 {% if configured %}<form method="post" autocomplete="off" class="measure">
 <div class="field"><label for="policy-appetite">Referral policy</label>

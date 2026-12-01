@@ -263,7 +263,7 @@ class Worker:
         while not self.stop.is_set():
             if time.monotonic() >= next_check:
                 try:
-                    recheck(self.store, self.provider)
+                    recheck(self.store, self.provider, lock_timeout=0)
                 except Timeout:
                     pass  # Refresh owns the generation. Check after it publishes.
                 except Exception:

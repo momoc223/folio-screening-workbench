@@ -23,8 +23,10 @@ class Change(BaseModel):
     expires: str = Field(default="", max_length=50)
 
 
-Operation = Literal["open", "assign", "decision", "approve", "return", "suppress"]
-STATES = ("Open", "In review", "Pending approval", "Final", "Suppressed")
+Operation = Literal[
+    "open", "assign", "decision", "approve", "return", "suppress", "followup"
+]
+STATES = ("Open", "In review", "Pending approval", "Escalated", "Final", "Suppressed")
 
 
 def queue_data(db, params):
@@ -32,7 +34,9 @@ def queue_data(db, params):
     args = []
     state = params.get("state", "active")
     if state == "active":
-        clauses.append("state IN ('Open','In review','Pending approval')")
+        clauses.append("state IN ('Open','In review','Pending approval','Escalated')")
+    elif state == "reviewer":
+        clauses.append("state IN ('Pending approval','Escalated')")
     elif state in STATES:
         clauses.append("state=?")
         args.append(state)
@@ -127,7 +131,7 @@ def review_routes(store, page):
             ).fetchone()[0]
         response = redirect(
             {
-                "Reviewer": "/queue?state=Pending+approval",
+                "Reviewer": "/queue?state=reviewer",
                 "Auditor": "/audit",
                 "Admin": "/admin",
             }.get(role, "/")
@@ -341,7 +345,7 @@ def review_routes(store, page):
     def apply(request, aid, op, change):
         actor = person(request)
         if (
-            op in {"approve", "return"}
+            op in {"approve", "return", "followup"}
             and request.state.user["role"] not in accounts.APPROVERS
         ):
             raise HTTPException(403, "An authorised reviewer must approve.")
@@ -356,6 +360,8 @@ def review_routes(store, page):
                 workflow.approve(db, aid, actor)
             elif op == "return":
                 workflow.return_for_review(db, aid, actor, change.comment)
+            elif op == "followup":
+                workflow.complete_followup(db, aid, actor, change.comment)
             elif op == "suppress":
                 workflow.suppress(db, aid, actor, change.reason, change.expires)
             return workflow.alert(db, aid)

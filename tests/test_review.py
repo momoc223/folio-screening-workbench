@@ -478,3 +478,30 @@ def test_successive_startups_do_not_backfill_twice(desk):
     with store.connect() as db:
         assert db.execute("SELECT COUNT(*) FROM searches").fetchone()[0] == 1
         assert db.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 1
+
+
+def test_escalation_stays_visible_until_reviewer_followup(desk):
+    c, _, _ = desk
+    _, aid = final_case(c, "False positive")
+    signin(c, "ana")
+    _, second = search(c)
+    action(c, second, "open")
+    action(
+        c,
+        second,
+        "decision",
+        decision="Escalate",
+        comment="Investigate vessel ownership.",
+    )
+    signin(c, "rev")
+    assert action(c, second, "approve").json()["state"] == "Escalated"
+    assert c.get("/api/v1/queue", params={"state": "reviewer"}).json()["total"] == 1
+    signin(c, "ana")
+    assert action(c, second, "followup", comment="Attempt").status_code == 403
+    signin(c, "rev")
+    assert (
+        action(
+            c, second, "followup", comment="Review completed with the trade desk."
+        ).json()["state"]
+        == "Final"
+    )

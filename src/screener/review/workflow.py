@@ -156,7 +156,7 @@ def open_case(db, aid, user):
 
 def assign(db, aid, user, assignee):
     a = alert(db, aid)
-    if a["state"] not in ("Open", "In review", "Pending approval"):
+    if a["state"] not in ("Open", "In review", "Pending approval", "Escalated"):
         raise HTTPException(409, "This alert is closed.")
     if (
         assignee
@@ -179,7 +179,9 @@ def decide(db, aid, user, decision, comment):
         raise HTTPException(
             422, "Choose a decision and enter a comment of 1–2,000 characters."
         )
-    state = "Pending approval" if c["four_eyes"] else "Final"
+    state = "Escalated" if decision == "Escalate" else "Final"
+    if c["four_eyes"]:
+        state = "Pending approval"
     db.execute(
         "UPDATE cases SET decision=?,comment=?,decided_by=?,proposed=? WHERE id=?",
         (decision, comment.strip(), user, now(), aid),
@@ -205,7 +207,10 @@ def approve(db, aid, user):
     db.execute(
         "UPDATE cases SET approved=?,approved_by=? WHERE id=?", (now(), user, aid)
     )
-    db.execute("UPDATE alerts SET state='Final' WHERE id=?", (aid,))
+    db.execute(
+        "UPDATE alerts SET state=? WHERE id=?",
+        ("Escalated" if c["decision"] == "Escalate" else "Final", aid),
+    )
     event(
         db,
         user,
@@ -312,3 +317,12 @@ def return_for_review(db, aid, user, comment):
         "UPDATE cases SET decision=NULL,comment=NULL,proposed=NULL,decided_by=NULL WHERE id=?",
         (aid,),
     )
+
+
+def complete_followup(db, aid, user, comment):
+    if alert(db, aid)["state"] != "Escalated":
+        raise HTTPException(409, "Only escalated cases need this follow-up.")
+    if not comment.strip() or len(comment) > 2000:
+        raise HTTPException(422, "Record the outcome of the escalation.")
+    db.execute("UPDATE alerts SET state='Final',assignee=? WHERE id=?", (user, aid))
+    event(db, user, "decision.followup", aid, comment=comment.strip())

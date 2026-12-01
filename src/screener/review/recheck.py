@@ -9,10 +9,10 @@ from screener.review.workflow import end_suppression, fingerprint, save_search
 from screener.storage import active_policy, now
 
 
-def recheck(store, provider):
+def recheck(store, provider, *, lock_timeout=-1):
     # Same lock order as batch enqueue. Keep both the record lookup and any
     # subsequent screening on the same active generation.
-    with provider.lock.acquire(timeout=0), store.connect(write=True) as db:
+    with provider.lock.acquire(timeout=lock_timeout), store.connect(write=True) as db:
         generation = provider.path.read_text().strip()
         rules = db.execute(
             """SELECT r.*,s.result,s.policy FROM suppressions r JOIN alerts a ON a.id=r.case_id

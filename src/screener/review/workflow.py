@@ -111,3 +111,13 @@ def suppress(db,aid,user,reason,expires):
                      actor,reason,created,expires) VALUES(?,?,?,?,?,?,?,?,?,?)""",(aid,a["customer"],a["source"],a["record_id"],a["customer_hash"],a["record_hash"],user,reason.strip(),now(),until)).lastrowid
     event(db,user,"suppression.created",ident,case=aid,reason=reason.strip(),expires=until)
     return ident
+
+def import_legacy_results(db):
+    if db.execute("SELECT 1 FROM migrations WHERE name='phase3-evidence'").fetchone():
+        return
+    for r in db.execute("""SELECT r.job,r.n,r.result,j.snapshot,j.policy,j.actor FROM rows r JOIN jobs j ON j.id=r.job
+                           WHERE r.result IS NOT NULL ORDER BY r.job,r.n"""):
+        result=json.loads(r["result"])
+        result["snapshot"]=json.loads(r["snapshot"])
+        save_search(db,r["actor"],result,json.loads(r["policy"]),job=r["job"],row_number=r["n"],legacy=True)
+    db.execute("INSERT INTO migrations VALUES ('phase3-evidence')")

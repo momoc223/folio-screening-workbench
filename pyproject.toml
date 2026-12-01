@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "screening-workbench"
-version = "0.2.1"
+version = "0.3.0"
 description = "Explainable local sanctions screening workbench"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "pydantic>=2.9,<3",
   "python-multipart>=0.0.20,<1", "Jinja2>=3.1.6,<4", "rapidfuzz>=3.10,<4", "jellyfish>=1.1,<2",
+  "argon2-cffi>=23,<27", "fpdf2>=2.8.3,<3", "uharfbuzz>=0.39,<1",
   "openpyxl>=3.1.5,<4", "defusedxml>=0.7,<1", "text-unidecode==1.3", "pycountry>=24,<27", "filelock>=3.16,<5"
 ]
 [project.optional-dependencies]
@@ -20,7 +21,7 @@ screening = "screener.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.setuptools.package-data]
-screener = ["web/templates/*.html", "web/static/*", "fixtures/*.jsonl"]
+screener = ["web/templates/*.html", "web/static/*", "fixtures/*.jsonl", "review/fonts/*", "review/schema.sql"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

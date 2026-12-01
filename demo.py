@@ -22,6 +22,7 @@ def main():
     if not stamp.exists() or stamp.read_text() != digest:
         subprocess.run([python, "-m", "pip", "install", "-e", str(ROOT)], check=True)
         stamp.write_text(digest)
+    subprocess.run([python,"-m","screener.cli","bootstrap"],cwd=ROOT,check=True)
     subprocess.run([python, "-m", "screener.cli", "serve"], cwd=ROOT, check=True)
 
 

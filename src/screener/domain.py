@@ -18,6 +18,7 @@ class Query(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     name: str = Field(default="", max_length=180)
     kind: Kind = "Person"
+    customer_ref: str = Field(default="",max_length=80)
     dob: str = Field(default="", max_length=10)
     country: str = Field(default="", max_length=64)
     gender: Literal["", "male", "female", "other"] = ""

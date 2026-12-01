@@ -1,8 +1,7 @@
 """Local batch routes. Uploaded subjects stay in POST bodies and the workflow database."""
 
 import json
-import os
-import secrets
+from screener.review.audit import event
 from tempfile import NamedTemporaryFile
 from starlette.background import BackgroundTask
 from pathlib import Path
@@ -169,6 +168,7 @@ def routes(store, provider, page):
                     job,
                     form.get("appetite", "standard"),
                     form.get("preview", ""),
+                    request.state.user["username"],
                 )
             except ValueError as exc:
                 raise HTTPException(422, str(exc)) from exc
@@ -201,6 +201,8 @@ def routes(store, provider, page):
                 raise HTTPException(404, "Completed row not found")
             result = json.loads(row[0])
             snap = json.loads(item["snapshot"])
+            historical=db.execute("SELECT id FROM searches WHERE job=? AND row_number=?",(job,n)).fetchone()
+            if historical: result["search_id"]=historical[0]
         return page(
             request,
             "results.html",
@@ -231,6 +233,12 @@ def routes(store, provider, page):
                         output.close()
                         path.unlink(missing_ok=True)
                         raise
+                try:
+                    with store.connect(write=True) as write:
+                        event(write,request.state.user["username"],"batch.export",job,format=fmt,filters=options)
+                except BaseException:
+                    path.unlink(missing_ok=True)
+                    raise
                 return FileResponse(
                     path,
                     media_type=MIMES[fmt],
@@ -307,8 +315,8 @@ def routes(store, provider, page):
             "policies.html",
             versions=versions,
             active=active,
-            configured=bool(os.getenv("FOLIO_ADMIN_TOKEN")),
-            author=os.getenv("FOLIO_ADMIN_AUTHOR", "Local administrator"),
+            configured=request.state.user["role"]=="Admin",
+            author=request.state.user["username"],
             error=error,
             status=status,
             appetites=APPETITES,
@@ -323,7 +331,6 @@ def routes(store, provider, page):
 
     @router.post("/policies")
     async def new_policy(request: Request):
-        secret = os.getenv("FOLIO_ADMIN_TOKEN")
         async with request.form() as form:
             entered = {
                 key: str(form.get(key, ""))
@@ -336,16 +343,6 @@ def routes(store, provider, page):
                     "effective",
                 )
             }
-            if not secret or not secrets.compare_digest(
-                secret.encode(), str(form.get("token", "")).encode()
-            ):
-                return policies_page(
-                    request,
-                    "Enter the configured administrator token.",
-                    403,
-                    entered,
-                    "token",
-                )
             if entered["appetite"] not in APPETITES:
                 return policies_page(
                     request, "Choose an appetite.", 422, entered, "policy-appetite"
@@ -377,7 +374,7 @@ def routes(store, provider, page):
                     store,
                     entered["appetite"],
                     cutoffs,
-                    os.getenv("FOLIO_ADMIN_AUTHOR", "Local administrator"),
+                    request.state.user["username"],
                     entered["reason"],
                     entered["effective"],
                 )

@@ -75,6 +75,8 @@ class Store:
             db.execute("BEGIN IMMEDIATE")
             if "actor" not in {r["name"] for r in db.execute("PRAGMA table_info(jobs)")}:
                 db.execute("ALTER TABLE jobs ADD COLUMN actor TEXT NOT NULL DEFAULT 'Legacy (unknown)'")
+            from screener.review.workflow import import_legacy_results
+            import_legacy_results(db)
             for appetite, delta in (("strict", -6), ("standard", 0), ("relaxed", 6)):
                 thresholds = {k: v + delta for k, v in THRESHOLDS.items()}
                 epoch = "1970-01-01T00:00:00.000000+00:00"

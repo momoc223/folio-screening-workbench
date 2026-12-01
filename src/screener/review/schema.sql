@@ -28,3 +28,7 @@ CREATE TABLE IF NOT EXISTS suppressions(id INTEGER PRIMARY KEY, case_id INTEGER 
  source TEXT NOT NULL, record_id TEXT NOT NULL, customer_hash TEXT NOT NULL, record_hash TEXT NOT NULL,
  actor TEXT NOT NULL, reason TEXT NOT NULL, created TEXT NOT NULL, expires TEXT NOT NULL, ended TEXT);
 CREATE INDEX IF NOT EXISTS suppression_lookup ON suppressions(customer,source,record_id) WHERE ended IS NULL;
+CREATE TABLE IF NOT EXISTS migrations(name TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS report_files(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, subject INTEGER NOT NULL,
+ fmt TEXT NOT NULL, evidence_digest TEXT NOT NULL, created TEXT NOT NULL, bytes BLOB NOT NULL,
+ UNIQUE(kind,subject,fmt,evidence_digest));

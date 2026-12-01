@@ -2,7 +2,10 @@ import sqlite3
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request, HTTPException
+from screener.review.accounts import authorize
+from screener.review.workflow import save_search
+from screener.web.review import review_routes
+from fastapi import Depends, FastAPI, Request, HTTPException
 from typing import Literal
 from screener.storage import Store, active_policy, APPETITES
 from screener.batch.jobs import Worker
@@ -49,11 +52,13 @@ def create_app(p=None):
 
     app = FastAPI(
         title="Folio Screening Workbench",
-        version="0.2.1",
+        version="0.3.0",
+        dependencies=[Depends(authorize)],
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,
     )
+    app.state.store=store
     app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 
     @app.middleware("http")
@@ -97,27 +102,38 @@ def create_app(p=None):
     def dataset():
         return p.snapshot()
 
-    def run_search(query, appetite):
+    def run_search(query, appetite, actor):
         with store.connect() as db:
             policy = active_policy(db, appetite)
-        return screen(p, query, policy)
+        result = screen(p,query,policy)
+        with store.connect(write=True) as db:
+            result["search_id"]=save_search(db,actor,result,policy)
+        return result
 
     @app.post("/api/v1/search")
     def api_search(
-        query: Query, appetite: Literal["strict", "standard", "relaxed"] = "standard"
+        request: Request, query: Query, appetite: Literal["strict", "standard", "relaxed"] = "standard"
     ):
-        return run_search(query, appetite)
+        return run_search(query, appetite,request.state.user["username"])
 
     def page(request, template, *, snapshot=None, status=200, **context):
+        result=context.get("result",{})
+        if template=="results.html" and result.get("search_id"):
+            with store.connect() as db:
+                context["linked_alerts"]={r["position"]:dict(r) for r in db.execute("SELECT id,position,state FROM alerts WHERE search_id=?",(result["search_id"],))}
         return templates.TemplateResponse(
             request=request,
             name=template,
-            context=dict(snap=snapshot or p.snapshot(), **context),
+            context=dict(snap=snapshot or p.snapshot(),user=getattr(request.state,"user",None), **context),
             status_code=status,
         )
 
     @app.get("/")
     def home(request: Request):
+        if request.state.user["role"] in {"Auditor","Reviewer"}:
+            from fastapi.responses import RedirectResponse
+            if request.state.user["role"]=="Auditor":
+                return RedirectResponse("/queue",303)
         return page(request, "search.html", values={"kind": "Person"}, errors={})
 
     @app.get("/coverage")
@@ -143,7 +159,7 @@ def create_app(p=None):
                 errors=field_errors(exc, values),
                 status=422,
             )
-        result = await run_in_threadpool(run_search, query, appetite)
+        result = await run_in_threadpool(run_search, query, appetite,request.state.user["username"])
         return page(
             request,
             "results.html",
@@ -164,6 +180,7 @@ def create_app(p=None):
             }
         return page(request, "search.html", values=values, errors={})
 
+    app.include_router(review_routes(store,page))
     app.include_router(routes(store, p, page))
     return app
 

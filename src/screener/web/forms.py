@@ -3,9 +3,10 @@
 from pydantic import ValidationError
 
 
-FIELDS = ("kind", "name", "dob", "country", "id_value", "issuer", "gender")
+FIELDS = ("kind", "name", "dob", "country", "id_value", "issuer", "gender", "customer_ref")
 
 MESSAGES = {
+    "customer_ref": "Enter a customer reference of up to 80 characters.",
     "name": "Enter a name containing at least one letter or number.",
     "kind": "Choose an individual, organisation or vessel.",
     "dob": "Enter a valid birth date as YYYY, YYYY-MM or YYYY-MM-DD.",

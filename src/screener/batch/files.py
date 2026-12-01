@@ -17,11 +17,11 @@ MAX_BYTES = 12 * 1024 * 1024
 MAX_ROWS = 25000
 MAX_COLS = 40
 MAX_CELL = 1000
-FIELDS = ("name", "kind", "dob", "country", "gender", "id_value", "issuer")
+FIELDS = ("name", "kind", "dob", "country", "gender", "id_value", "issuer", "customer_ref")
 TEMPLATE = [
     FIELDS,
-    ("Northglass Dawn", "Vessel", "", "PA", "", "9876543", ""),
-    ("محمد ولد النوري", "Person", "1974", "MR", "", "", ""),
+    ("Northglass Dawn", "Vessel", "", "PA", "", "9876543", "", "DEMO-SHIP-1"),
+    ("محمد ولد النوري", "Person", "1974", "MR", "", "", "", "DEMO-PERSON-2"),
 ]
 
 

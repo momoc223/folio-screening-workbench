@@ -15,6 +15,7 @@ from screener.batch.files import FIELDS
 from screener.domain import Query, query_from_fields
 from screener.matching.score import screen
 from screener.providers.local import INDEX_VERSION, LocalProvider
+from screener.review.workflow import save_search
 from screener.storage import active_policy, now
 
 
@@ -90,7 +91,7 @@ def map_rows(store, job, mapping):
         )
 
 
-def enqueue(store, provider, job, appetite, expected_mapping=None):
+def enqueue(store, provider, job, appetite, expected_mapping=None, actor="Local worker"):
     # Pin the source before allowing the worker to see this job. A hard link is
     # cheap and survives generation cleanup; copying also supports other filesystems.
     with provider.lock, store.connect(write=True) as db:
@@ -121,8 +122,8 @@ def enqueue(store, provider, job, appetite, expected_mapping=None):
                 shutil.copyfile(source, tmp)
                 os.replace(tmp, target)
         db.execute(
-            "UPDATE jobs SET status='queued',policy=?,snapshot=?,generation=? WHERE id=?",
-            (json.dumps(policy), json.dumps(provider.snapshot()), source.name, job),
+            "UPDATE jobs SET status='queued',policy=?,snapshot=?,generation=?,actor=? WHERE id=?",
+            (json.dumps(policy), json.dumps(provider.snapshot()), source.name, actor, job),
         )
 
 
@@ -203,8 +204,9 @@ def process_chunk(store, limit=32, observe=None):
                         ]
                     # Shared snapshot is stored once on the job. Every result retains
                     # its policy version, threshold, algorithm evidence and source key.
-                    result["snapshot"] = result["snapshot"]["version"]
                     with store.connect(write=True) as db:
+                        result["search_id"] = save_search(db,row["actor"],result,policy,job=job,row_number=task["n"])
+                        result["snapshot"] = result["snapshot"]["version"]
                         db.executemany(
                             "INSERT INTO outcomes VALUES (?,?,?,?,?,?,?,?,?,?)",
                             outcomes,

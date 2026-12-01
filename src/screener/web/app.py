@@ -43,7 +43,7 @@ def create_app(p=None):
     async def lifespan(app):
         ensure_demo(p)
         store.initialize()
-        worker = Worker(store)
+        worker = Worker(store,p)
         worker.thread.start()
         try:
             yield
@@ -130,10 +130,9 @@ def create_app(p=None):
 
     @app.get("/")
     def home(request: Request):
-        if request.state.user["role"] in {"Auditor","Reviewer"}:
+        if request.state.user["role"]=="Auditor":
             from fastapi.responses import RedirectResponse
-            if request.state.user["role"]=="Auditor":
-                return RedirectResponse("/queue",303)
+            return RedirectResponse("/queue",303)
         return page(request, "search.html", values={"kind": "Person"}, errors={})
 
     @app.get("/coverage")

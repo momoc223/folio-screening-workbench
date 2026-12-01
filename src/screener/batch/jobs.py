@@ -5,6 +5,7 @@ import logging
 import os
 import shutil
 import sqlite3
+import time
 from threading import Event, Thread
 from uuid import uuid4
 
@@ -234,13 +235,22 @@ def process_chunk(store, limit=32, observe=None):
 
 
 class Worker:
-    def __init__(self, store):
+    def __init__(self, store, provider):
         self.store = store
+        self.provider = provider
         self.stop = Event()
         self.thread = Thread(target=self.run, name="screening-batches", daemon=True)
 
     def run(self):
+        from screener.review.recheck import recheck
+        next_check = 0
         while not self.stop.is_set():
+            if time.monotonic() >= next_check:
+                try:
+                    recheck(self.store,self.provider)
+                except Exception:
+                    logging.exception("Suppression recheck failed; will retry")
+                next_check=time.monotonic()+15
             if not process_chunk(self.store):
                 self.stop.wait(0.4)
 

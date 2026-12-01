@@ -29,7 +29,9 @@ def queue_data(db,params):
     elif state!="all": raise HTTPException(422,"Choose a valid queue status.")
     for key in ("kind","source","assignee"):
         value=params.get(key)
-        if value=="(unassigned)" and key=="assignee": clauses.append("assignee IS NULL")
+        if key=="source" and value:
+            clauses.append("(source=? OR EXISTS(SELECT 1 FROM alert_sources ls WHERE ls.alert_id=alerts.id AND ls.source=?))");args.extend([value,value])
+        elif value=="(unassigned)" and key=="assignee": clauses.append("assignee IS NULL")
         elif value: clauses.append(key+"=?");args.append(value)
     try:
         if params.get("score"):
@@ -105,7 +107,7 @@ def review_routes(store,page):
     def queue(request:Request):
         with store.connect() as db:
             data=queue_data(db,request.query_params)
-            sources=[r[0] for r in db.execute("SELECT DISTINCT source FROM alerts ORDER BY source")]
+            sources=[r[0] for r in db.execute("SELECT source FROM alerts UNION SELECT source FROM alert_sources ORDER BY source")]
             users=team(db)
         return page(request,"queue.html",**data,states=STATES,params=request.query_params,sources=sources,team=users)
     @router.get("/searches")

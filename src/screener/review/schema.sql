@@ -32,3 +32,9 @@ CREATE TABLE IF NOT EXISTS migrations(name TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS report_files(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, subject INTEGER NOT NULL,
  fmt TEXT NOT NULL, evidence_digest TEXT NOT NULL, created TEXT NOT NULL, bytes BLOB NOT NULL,
  UNIQUE(kind,subject,fmt,evidence_digest));
+CREATE TABLE IF NOT EXISTS alert_sources(alert_id INTEGER NOT NULL REFERENCES alerts, source TEXT NOT NULL,
+ PRIMARY KEY(alert_id,source));
+CREATE INDEX IF NOT EXISTS list_source_index ON alert_sources(source,alert_id);
+CREATE TABLE IF NOT EXISTS suppression_checks(rule_id INTEGER PRIMARY KEY REFERENCES suppressions, generation TEXT NOT NULL);
+CREATE TRIGGER IF NOT EXISTS report_no_update BEFORE UPDATE ON report_files BEGIN SELECT RAISE(ABORT,'Archived report'); END;
+CREATE TRIGGER IF NOT EXISTS report_no_delete BEFORE DELETE ON report_files BEGIN SELECT RAISE(ABORT,'Archived report'); END;

@@ -30,7 +30,7 @@
 <p><a href="/batches/{{ item.id }}/export/csv?{{ querystring }}">Export filtered CSV</a> · <a href="/batches/{{ item.id }}/export/xlsx?{{ querystring }}">Export filtered Excel</a></p>
 <p class="hint">One result per referral. For a row without referrals, the score is its highest candidate score. A dash means no candidate was retrieved.</p>
 {% if rows %}<div class="table-scroll" tabindex="0" role="region" aria-label="Batch results"><table class="ledger"><thead><tr><th>Row</th><th>Submitted name</th><th>Listed name</th><th>Score</th><th>Referral</th><th>Topics</th></tr></thead><tbody>
-{% for r in rows %}<tr><td><a href="/batches/{{ item.id }}/rows/{{ r.n }}" aria-label="Inspect row {{ r.n }}">{{ r.n }}</a></td><td dir="auto">{{ r.name or 'IMO-only query' }}</td><td>{{ r.listed or '—' }}</td><td>{{ r.score|score_text }}</td><td>{{ 'Referred' if r.referred else 'Not referred' }}</td><td>{{ r.topics|join(', ') or '—' }}</td></tr>{% endfor %}</tbody></table></div>
+{% for r in rows %}<tr><td><a href="/batches/{{ item.id }}/rows/{{ r.n }}" aria-label="Inspect row {{ r.n }}">{{ r.n }}</a></td><td dir="auto">{{ r.name or 'IMO-only query' }}</td><td>{{ r.listed or '—' }}</td><td>{{ r.score|score_text }}</td><td>{% if r.alert_id %}<a href="/alerts/{{ r.alert_id }}">{{ r.review_state }}</a>{% else %}Not referred{% endif %}</td><td>{{ r.topics|join(', ') or '—' }}</td></tr>{% endfor %}</tbody></table></div>
 {% else %}<p>No results match these filters. <a href="/batches/{{ item.id }}">Clear filters</a></p>{% endif %}
 {% if p>1 %}<a href="?{{ querystring }}&amp;p={{ p-1 }}">Previous results</a>{% endif %} {% if more %}<a href="?{{ querystring }}&amp;p={{ p+1 }}">Next results</a>{% endif %}
 {% endif %}{% endif %}

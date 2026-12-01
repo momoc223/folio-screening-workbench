@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Review queue{% endblock %}{% block body %}
 <h1>Review queue</h1><p>{% for s in states %}{{ s }} {{ counts.get(s,0) }}{{ ' · ' if not loop.last }}{% endfor %}</p>
 <form class="filters" method="get">
-{% for field,label,choices in [('state','Status',[('active','Active alerts'),('all','All statuses')]),('kind','Entity type',[('','All types')]),('source','Provider',[('','All providers')]),('assignee','Assignee',[('','All assignees'),('(unassigned)','Unassigned')])] %}
+{% for field,label,choices in [('state','Status',[('active','Active alerts'),('all','All statuses')]),('kind','Entity type',[('','All types')]),('source','List or provider',[('','All sources')]),('assignee','Assignee',[('','All assignees'),('(unassigned)','Unassigned')])] %}
 <div><label for="{{ field }}">{{ label }}</label><select id="{{ field }}" name="{{ field }}">{% for v,l in choices %}<option value="{{ v }}" {% if params.get(field)==v %}selected{% endif %}>{{ l }}</option>{% endfor %}
 {% for v in {'state':states,'kind':['Person','Organization','Vessel'],'source':sources,'assignee':team}[field] %}<option {% if params.get(field)==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>{% endfor %}
 <div><label for="age">Minimum age in days</label><input type="number" min="0" id="age" name="age" value="{{ params.get('age','') }}"></div><div><label for="score">Minimum score</label><input type="number" min="0" max="100" step="0.1" id="score" name="score" value="{{ params.get('score','') }}"></div><button class="primary">Apply filters</button></form>

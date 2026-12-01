@@ -31,7 +31,7 @@ def result_rows(db, job, options, page=None):
     args = [job]
     if options["band"]:
         low, high = BANDS[options["band"]]
-        terms.append("score>=? AND score<?")
+        terms.append("o.score>=? AND o.score<?")
         args.extend((low, high))
     if options["kind"]:
         terms.append("o.kind=?")
@@ -43,7 +43,10 @@ def result_rows(db, job, options, page=None):
         terms.append("referred=?")
         args.append(int(options["decision"] == "yes"))
     where = " AND ".join(terms)
-    statement = f"SELECT o.* FROM outcomes o WHERE {where} ORDER BY n,pos"
+    statement = f"""SELECT o.*,a.id AS alert_id,a.state AS review_state FROM outcomes o
+        LEFT JOIN searches s ON s.job=o.job AND s.row_number=o.n
+        LEFT JOIN alerts a ON a.search_id=s.id AND a.position=o.pos AND o.referred=1
+        WHERE {where} ORDER BY o.n,o.pos"""
     if page is not None:
         statement += " LIMIT ? OFFSET ?"
         args.extend((PAGE_SIZE + 1, (page - 1) * PAGE_SIZE))
@@ -67,7 +70,7 @@ def export_rows(db, item, options):
         "threshold",
         "provider",
         "data_version",
-        "data_as_of",
+        "data_as_of", "alert_id", "review_state",
     )
     for r in result_rows(db, item["id"], options):
         yield (
@@ -83,5 +86,5 @@ def export_rows(db, item, options):
             policy["thresholds"][r["kind"]],
             snap["provider"],
             snap["version"],
-            snap["source_date"],
+            snap["source_date"], r["alert_id"], r["review_state"],
         )

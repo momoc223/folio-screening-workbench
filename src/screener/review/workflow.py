@@ -47,6 +47,10 @@ def save_search(db, actor, result, policy, *, job=None,row_number=None,legacy=Fa
         aid=db.execute("""INSERT INTO alerts(search_id,position,created,kind,source,record_id,listed,score,state,
                        customer,customer_hash,record_hash,suppression_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                        (sid,pos,at,q["kind"],source,rec["id"],rec["name"],hit["score"],state,customer,subject_hash,record_hash,rule["id"] if rule else None)).lastrowid
+        sources={n for listing in rec["listings"] for n in listing["sources"]}
+        db.executemany("INSERT INTO alert_sources VALUES (?,?)",[(aid,n) for n in sources])
+        hit["alert_id"]=aid
+        hit["review_state"]=state
         event(db,actor,"alert.suppressed" if rule else "alert.created",aid,search=sid,rule=rule["id"] if rule else None)
     return sid
 

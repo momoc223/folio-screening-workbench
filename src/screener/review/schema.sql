@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS users(
+ username TEXT PRIMARY KEY, role TEXT NOT NULL CHECK(role IN ('Analyst','Reviewer','Admin','Auditor')),
+ password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, failures INTEGER NOT NULL DEFAULT 0,
+ locked_until TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, username TEXT NOT NULL REFERENCES users, expires TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS settings(singleton INTEGER PRIMARY KEY CHECK(singleton=1), four_eyes INTEGER NOT NULL);
+INSERT OR IGNORE INTO settings VALUES (1,1);
+CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
+ subject TEXT NOT NULL, detail TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS audit_filter ON audit(action,actor,id);
+CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT,'Append-only audit'); END;
+CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT,'Append-only audit'); END;
+CREATE TRIGGER IF NOT EXISTS audit_no_replace BEFORE INSERT ON audit WHEN EXISTS(SELECT 1 FROM audit WHERE id=NEW.id)
+ BEGIN SELECT RAISE(ABORT,'Append-only audit'); END;
+CREATE TABLE IF NOT EXISTS searches(id INTEGER PRIMARY KEY, created TEXT NOT NULL, actor TEXT NOT NULL, result TEXT NOT NULL,
+ policy TEXT NOT NULL, job TEXT, row_number INTEGER, UNIQUE(job,row_number));
+CREATE TRIGGER IF NOT EXISTS search_no_update BEFORE UPDATE ON searches BEGIN SELECT RAISE(ABORT,'Historical evidence'); END;
+CREATE TRIGGER IF NOT EXISTS search_no_delete BEFORE DELETE ON searches BEGIN SELECT RAISE(ABORT,'Historical evidence'); END;
+CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY, search_id INTEGER NOT NULL REFERENCES searches, position INTEGER NOT NULL,
+ created TEXT NOT NULL, kind TEXT NOT NULL, source TEXT NOT NULL, record_id TEXT NOT NULL, listed TEXT NOT NULL, score REAL NOT NULL,
+ state TEXT NOT NULL, assignee TEXT REFERENCES users, customer TEXT NOT NULL, customer_hash TEXT NOT NULL, record_hash TEXT NOT NULL,
+ suppression_id INTEGER REFERENCES suppressions, UNIQUE(search_id,position));
+CREATE INDEX IF NOT EXISTS queue_lookup ON alerts(state,created,score);
+CREATE TABLE IF NOT EXISTS cases(id INTEGER PRIMARY KEY REFERENCES alerts, opened TEXT NOT NULL, opened_by TEXT NOT NULL REFERENCES users,
+ four_eyes INTEGER NOT NULL, decision TEXT, comment TEXT, proposed TEXT, decided_by TEXT REFERENCES users,
+ approved TEXT, approved_by TEXT REFERENCES users, CHECK(approved_by IS NULL OR approved_by<>decided_by));
+CREATE TABLE IF NOT EXISTS suppressions(id INTEGER PRIMARY KEY, case_id INTEGER NOT NULL REFERENCES cases, customer TEXT NOT NULL,
+ source TEXT NOT NULL, record_id TEXT NOT NULL, customer_hash TEXT NOT NULL, record_hash TEXT NOT NULL,
+ actor TEXT NOT NULL, reason TEXT NOT NULL, created TEXT NOT NULL, expires TEXT NOT NULL, ended TEXT);
+CREATE INDEX IF NOT EXISTS suppression_lookup ON suppressions(customer,source,record_id) WHERE ended IS NULL;

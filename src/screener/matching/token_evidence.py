@@ -1,4 +1,5 @@
 """Token-level evidence for personal names and anchored abbreviations."""
+
 from collections import Counter
 from math import log
 
@@ -9,7 +10,16 @@ from .names import PARTICLES
 LINEAGE = {"ould", "ag", "bin"}
 # Conservative priors for the configured regional variants. A list snapshot can
 # be too small to provide a reliable frequency estimate for a common name.
-COMMON = {"muhammad", "camara", "coulibaly", "diallo", "diarra", "keita", "traore", "toure"}
+COMMON = {
+    "muhammad",
+    "camara",
+    "coulibaly",
+    "diallo",
+    "diarra",
+    "keita",
+    "traore",
+    "toure",
+}
 
 
 def initials_agree(left, right):
@@ -50,22 +60,32 @@ def distinctive_evidence(left, right, score, counts, total):
         return score, None
     shared_weight = max(rarity(t, counts, total) for t in shared)
     if a < b and "muhammad" in a and shared_weight < 0.8:
-        return min(score, 78), "Short common name omits a listed identifying token (cap 78)"
+        return min(
+            score, 78
+        ), "Short common name omits a listed identifying token (cap 78)"
     missing, other = a - shared, b - shared
     if not missing or not other:
         return score, None
     if "muhammad" in shared and len(shared) >= 2 and len(missing) == len(other) == 1:
-        qtoken, = missing
-        rtoken, = other
+        (qtoken,) = missing
+        (rtoken,) = other
         similarity = DamerauLevenshtein.normalized_similarity(qtoken, rtoken)
         if similarity < 0.75:
-            return min(score, 79), f"Shared common given name; differing identity tokens ‘{qtoken}’ and ‘{rtoken}’ (cap 79)"
+            return (
+                min(score, 79),
+                f"Shared common given name; differing identity tokens ‘{qtoken}’ and ‘{rtoken}’ (cap 79)",
+            )
     penalties = []
     for word in sorted(missing):
         gap = max(0, rarity(word, counts, total) - shared_weight)
-        similarity = max(DamerauLevenshtein.normalized_similarity(word, t) for t in other)
+        similarity = max(
+            DamerauLevenshtein.normalized_similarity(word, t) for t in other
+        )
         penalties.append((18 * gap * (1 - similarity), word))
     penalty, token = max(penalties)
     if penalty < 0.1:
         return score, None
-    return score - penalty, f"Unmatched token ‘{token}’ outweighs shared tokens (−{penalty:.2f} points)"
+    return (
+        score - penalty,
+        f"Unmatched token ‘{token}’ outweighs shared tokens (−{penalty:.2f} points)",
+    )

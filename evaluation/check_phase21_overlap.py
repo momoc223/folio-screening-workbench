@@ -1,4 +1,5 @@
 """Cross-split identity audit independent of the screening engine and its thresholds."""
+
 import hashlib
 import json
 import re
@@ -29,18 +30,31 @@ def key(name):
     name = unidecode(unicodedata.normalize("NFKC", name)).lower()
     words = re.findall(r"[a-z0-9]+", name)
     equivalents = dict.fromkeys("mohamed mohammed mohamad mohammad".split(), "muhammad")
-    equivalents.update(ben="bin", ibn="bin", wuld="ould", kamara="camara",
-                       jallow="diallo", djalo="diallo", kulibali="coulibaly", el="al")
+    equivalents.update(
+        ben="bin",
+        ibn="bin",
+        wuld="ould",
+        kamara="camara",
+        jallow="diallo",
+        djalo="diallo",
+        kulibali="coulibaly",
+        el="al",
+    )
     return " ".join(sorted(equivalents.get(w, w) for w in words))
 
 
 def inventory(records, pairs):
     names, numbers = defaultdict(set), defaultdict(set)
+
     def add(kind, group, name):
         if key(name):
             names[kind, key(name)].add(group)
+
     def number(kind, value, group):
-        numbers[kind, re.sub(r"[^A-Z0-9]", "", value.upper()).removeprefix("IMO")].add(group)
+        numbers[kind, re.sub(r"[^A-Z0-9]", "", value.upper()).removeprefix("IMO")].add(
+            group
+        )
+
     for r in records:
         for n in [r["name"], *r.get("aliases", []), *r.get("weak_aliases", [])]:
             add(r["kind"], r["id"], n)
@@ -71,13 +85,16 @@ def audit():
         close = []
         for kind, name in sorted(fn):
             pool = [n for k, n in on if k == kind]
-            for other, similarity, _ in process.extract(name, pool, scorer=fuzz.ratio,
-                                                        score_cutoff=88, limit=None):
+            for other, similarity, _ in process.extract(
+                name, pool, scorer=fuzz.ratio, score_cutoff=88, limit=None
+            ):
                 close.append([kind, name, other, round(similarity, 1)])
-        report[split] = dict(shared_record_ids=sorted(ids & {r["id"] for r in fresh}),
-                             shared_identifier_keys=sorted(fi.keys() & oi.keys()),
-                             shared_name_keys=sorted(fn.keys() & on.keys()),
-                             near_name_pairs=close)
+        report[split] = dict(
+            shared_record_ids=sorted(ids & {r["id"] for r in fresh}),
+            shared_identifier_keys=sorted(fi.keys() & oi.keys()),
+            shared_name_keys=sorted(fn.keys() & on.keys()),
+            near_name_pairs=close,
+        )
     return report
 
 

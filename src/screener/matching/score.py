@@ -34,16 +34,31 @@ def name_evidence(a, b, kind, counts, total):
         score, rule = 100, "Same comparison tokens"
     elif min(len(left), len(right)) == 1 and len(left) != len(right):
         score, rule = min(68, score), "Partial single-token name cap"
-    elif kind == "Person" and (set(left) & LINEAGE) and (set(right) & LINEAGE) and (
-        set(left) & LINEAGE != set(right) & LINEAGE
+    elif (
+        kind == "Person"
+        and (set(left) & LINEAGE)
+        and (set(right) & LINEAGE)
+        and (set(left) & LINEAGE != set(right) & LINEAGE)
     ):
         score, rule = min(score, 76), "Different explicit lineage particles (cap 76)"
     elif kind in {"Person", "Organization"} and initials_agree(left, right):
-        score, rule = max(score, 86), "Compatible initials or abbreviation with a full matching token (floor 86)"
+        score, rule = (
+            max(score, 86),
+            "Compatible initials or abbreviation with a full matching token (floor 86)",
+        )
     elif kind == "Person":
-        left_core, right_core = ([t for t in side if t not in LINEAGE] for side in (left, right))
-        if sorted(left_core) == sorted(right_core) and len(left_core) >= 2 and left != right:
-            score, rule = min(90, max(score, 84)), "Same remaining names with a lineage particle omitted (84–90)"
+        left_core, right_core = (
+            [t for t in side if t not in LINEAGE] for side in (left, right)
+        )
+        if (
+            sorted(left_core) == sorted(right_core)
+            and len(left_core) >= 2
+            and left != right
+        ):
+            score, rule = (
+                min(90, max(score, 84)),
+                "Same remaining names with a lineage particle omitted (84–90)",
+            )
         else:
             score, detail = distinctive_evidence(left, right, score, counts, total)
             if detail:
@@ -57,9 +72,14 @@ def match(query: Query, rec: Record, *, token_counts=None, corpus_size=0):
     reliable = {rec.name, *rec.aliases}
     for alias in [rec.name, *rec.aliases, *rec.weak_aliases]:
         candidate = form(alias, query.kind)
-        score, metrics, rule = name_evidence(normalized, candidate, query.kind, token_counts or {}, corpus_size)
+        score, metrics, rule = name_evidence(
+            normalized, candidate, query.kind, token_counts or {}, corpus_size
+        )
         if alias not in reliable:
-            score, rule = min(75, score), rule + "; source-designated weak alias (cap 75)"
+            score, rule = (
+                min(75, score),
+                rule + "; source-designated weak alias (cap 75)",
+            )
         if best is None or score > best[0]:
             best = (score, alias, candidate, metrics, rule)
         if score == 100:
@@ -144,8 +164,12 @@ def match(query: Query, rec: Record, *, token_counts=None, corpus_size=0):
 
 
 def match_candidate(query, record, page):
-    return match(query, record, token_counts=page.token_counts,
-                 corpus_size=page.snapshot.get("records", 0))
+    return match(
+        query,
+        record,
+        token_counts=page.token_counts,
+        corpus_size=page.snapshot.get("records", 0),
+    )
 
 
 def screen(provider: ScreeningProvider, query: Query, policy=None, *, observe=None):

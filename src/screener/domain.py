@@ -54,7 +54,9 @@ class Query(BaseModel):
 
     @model_validator(mode="after")
     def compatible_fields(self):
-        if not self.name and not (self.kind == "Vessel" and self.id_kind == "imo" and self.id_value):
+        if not self.name and not (
+            self.kind == "Vessel" and self.id_kind == "imo" and self.id_value
+        ):
             raise ValueError("Enter a name or screen a vessel by IMO number")
         if bool(self.id_kind) != bool(self.id_value):
             raise ValueError("Supply both identifier type and number")

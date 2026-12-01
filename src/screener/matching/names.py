@@ -72,8 +72,11 @@ STOP = {"the", "of", "and"}
 
 # Legal designators are meaningful only at an organisation name boundary.
 def fold(value):
-    return "".join(c for c in unicodedata.normalize("NFKD", value.casefold())
-                   if not unicodedata.combining(c) and c != "ـ")
+    return "".join(
+        c
+        for c in unicodedata.normalize("NFKD", value.casefold())
+        if not unicodedata.combining(c) and c != "ـ"
+    )
 
 
 _ARABIC_FORMS = (
@@ -82,16 +85,18 @@ _ARABIC_FORMS = (
     r"(?:ال)?مساهمة(?:\s+(?:عامة|خاصة|مقفلة))?|"
     r"(?:ذ|ش)\s*[.٫]\s*م\s*[.٫]\s*م\.?"
 )
+_LATIN_PREFIX = (
+    r"(?:al[ -]+)?(?:sharik(?:a|ah|at)|sherikat|charikat|mu['’]?assas(?:a|ah|at))"
+)
 _LATIN_FORMS = (
-    r"(?:al\s+)?(?:sharik(?:a|ah|at)|sherikat|charikat|mu['’]?assas(?:a|ah|at))|"
-    r"joint[ -]+stock(?: company)?|limited liability company|"
+    _LATIN_PREFIX + "|" + r"joint[ -]+stock(?: company)?|limited liability company|"
     r"societe (?:anonyme|a responsabilite limitee)|"
     r"(?:al[ -])?musahama(?:h)?|"
     r"s\.a\.r\.l\.?|l\.l\.c\.?|s\.a\.?|"
     + "|".join(sorted(SUFFIXES | {"sas"}, key=len, reverse=True))
 )
 _LEGAL = fold(_ARABIC_FORMS) + "|" + _LATIN_FORMS
-_PREFIX = re.compile(r"^(?:" + _LEGAL + r")(?!\w)")
+_PREFIX = re.compile(r"^(?:" + fold(_ARABIC_FORMS) + "|" + _LATIN_PREFIX + r")(?!\w)")
 _SUFFIX = re.compile(r"(?<!\w)(?:" + _LEGAL + r")$")
 _EDGE = " .,،-–()"
 
@@ -106,10 +111,14 @@ def business_core(value):
 
 
 PERSON_VARIANTS = {
-    "mohd": "muhammad", "mhd": "muhammad",
-    "jallow": "diallo", "djalo": "diallo",
-    "kulibali": "coulibaly", "koulibaly": "coulibaly",
-    "kamara": "camara", "diara": "diarra",
+    "mohd": "muhammad",
+    "mhd": "muhammad",
+    "jallow": "diallo",
+    "djalo": "diallo",
+    "kulibali": "coulibaly",
+    "koulibaly": "coulibaly",
+    "kamara": "camara",
+    "diara": "diarra",
 }
 
 

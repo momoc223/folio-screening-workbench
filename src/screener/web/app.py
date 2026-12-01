@@ -26,7 +26,9 @@ def score_text(value):
     return "—" if value is None else f"{value:g}/100"
 
 
-templates.env.filters.update(score_text=score_text, row_word=lambda n: "row" if n == 1 else "rows")
+templates.env.filters.update(
+    score_text=score_text, row_word=lambda n: "row" if n == 1 else "rows"
+)
 
 
 def create_app(p=None):

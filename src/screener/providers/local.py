@@ -161,8 +161,11 @@ class LocalProvider:
         """Recompute keys from stored provider records, preserving the source vintage."""
         with closing(self.connect()) as db:
             rows = db.execute("SELECT kind,payload FROM record ORDER BY rowid")
-            build_records(path, ((kind, Record.model_validate_json(payload))
-                                 for kind, payload in rows), snapshot)
+            build_records(
+                path,
+                ((kind, Record.model_validate_json(payload)) for kind, payload in rows),
+                snapshot,
+            )
 
     def candidates(self, query: Query):
         keys = sorted(tokens(form(query.name, query.kind)))
@@ -216,8 +219,13 @@ class LocalProvider:
             counts = {}
             if terms and query.kind == "Person":
                 marks = ",".join("?" for _ in terms)
-                counts = {term[1:]: count for term, count in db.execute(
-                    f"SELECT term,doc FROM vocabulary WHERE term IN ({marks})", terms)}
+                counts = {
+                    term[1:]: count
+                    for term, count in db.execute(
+                        f"SELECT term,doc FROM vocabulary WHERE term IN ({marks})",
+                        terms,
+                    )
+                }
             records = []
             ordered = sorted(rids)
             for start in range(0, len(ordered), 400):
@@ -228,4 +236,6 @@ class LocalProvider:
                     (*compatible, *group),
                 )
                 records.extend(Record.model_validate_json(r[0]) for r in rows)
-        return CandidatePage(records=records, snapshot=snapshot, limited=limited, token_counts=counts)
+        return CandidatePage(
+            records=records, snapshot=snapshot, limited=limited, token_counts=counts
+        )

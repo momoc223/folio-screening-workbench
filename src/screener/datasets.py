@@ -50,7 +50,6 @@ def ensure_demo(p):
                     p.rebuild_into(p.path, snapshot)
 
 
-
 def refresh(p, collection, fmt="json"):
     if collection not in COLLECTIONS or fmt not in FILES:
         raise ValueError("Unknown collection or export format")

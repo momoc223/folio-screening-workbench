@@ -158,8 +158,11 @@ def process_chunk(store, limit=32, observe=None):
             try:
                 if json.loads(row["snapshot"]).get("index_version", 1) < INDEX_VERSION:
                     # Keep the old job's exact source records, even after a live refresh.
-                    upgraded = LocalProvider(store.directory / "batch-indexes" /
-                                             (row["generation"] + f"-v{INDEX_VERSION}"))
+                    upgraded = LocalProvider(
+                        store.directory
+                        / "batch-indexes"
+                        / (row["generation"] + f"-v{INDEX_VERSION}")
+                    )
                     with upgraded.lock:
                         if not upgraded.path.exists():
                             provider.rebuild_into(upgraded.path, provider.snapshot())

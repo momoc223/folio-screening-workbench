@@ -13,12 +13,13 @@ import jellyfish
 from filelock import FileLock
 
 from screener.domain import CandidatePage, Query, Record
+from screener.matching.arabic import signature
 from screener.matching.names import form, identifier_key
 
 from .opensanctions import read_records
 
 LIMIT = 100
-INDEX_VERSION = 2
+INDEX_VERSION = 3
 
 
 def tokens(value):
@@ -75,6 +76,8 @@ def build_records(path, records, metadata):
                     for n in [rec.name, *rec.aliases, *rec.weak_aliases]:
                         normalized = form(n, view)
                         keys.update(tokens(normalized))
+                        if view == "Person":
+                            keys.update("x" + w for w in signature(n) if len(w) >= 2)
                         if normalized:
                             exact.add(" ".join(sorted(normalized.split())))
                     db.executemany(
@@ -169,6 +172,7 @@ class LocalProvider:
 
     def candidates(self, query: Query):
         keys = sorted(tokens(form(query.name, query.kind)))
+        cross_keys = sorted({"x" + w for w in signature(query.name) if len(w) >= 2}) if query.kind == "Person" else []
         compatible = (
             query.kind,
             "LegalEntity" if query.kind in {"Person", "Organization"} else query.kind,
@@ -203,7 +207,7 @@ class LocalProvider:
                         grams,
                     )
                 ]
-            for lane in (words, grams):
+            for lane in (words, grams, cross_keys):
                 if not lane:
                     continue
                 rows = db.execute(

@@ -3,6 +3,7 @@ from rapidfuzz.distance import DamerauLevenshtein, JaroWinkler
 
 from screener.domain import ENGINE, POLICY, THRESHOLDS, Query, Record, ScreeningProvider
 
+from .arabic import cross_script_agreement
 from .token_evidence import LINEAGE, distinctive_evidence, initials_agree
 from .names import PARTICLES, form, identifier_key, phonetics
 
@@ -75,6 +76,10 @@ def match(query: Query, rec: Record, *, token_counts=None, corpus_size=0):
         score, metrics, rule = name_evidence(
             normalized, candidate, query.kind, token_counts or {}, corpus_size
         )
+        if query.kind == "Person" and score < 88:
+            cross_rule = cross_script_agreement(query.name, alias)
+            if cross_rule:
+                score, rule = 88, cross_rule
         if alias not in reliable:
             score, rule = (
                 min(75, score),

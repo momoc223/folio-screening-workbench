@@ -81,6 +81,6 @@ def test_snapshot_counts_and_migration(tmp_path, monkeypatch):
     page = p.candidates(Query(name="Moctar Mendy"))
     assert p.path.read_text() != previous
     assert page.snapshot["version"] == "retained"
-    assert page.snapshot["index_version"] == 2
+    assert page.snapshot["index_version"] == local.INDEX_VERSION
     assert page.token_counts == {"moctar": 2, "mendy": 1}
     assert len(page.records) == 2

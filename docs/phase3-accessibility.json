@@ -1,0 +1,37 @@
+[
+  {
+    "state": "Analyst queue",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Open alert",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Analyst decision",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Reviewer proposal",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Final decision",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Auditor filtered log",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "state": "Case at 320px in dark mode",
+    "violations": [],
+    "incomplete": []
+  }
+]

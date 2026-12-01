@@ -50,6 +50,9 @@ def evidence(db, kind, ident):
         "Highest score": saved["highest_score"],
         "Matches": [],
     }
+    for key in ("providers", "groups", "trade", "monitoring"):
+        if key in saved:
+            body[key.capitalize()] = saved[key]
     if s["job"]:
         body.update({"Batch": s["job"], "File row": s["row_number"]})
     for a in db.execute(

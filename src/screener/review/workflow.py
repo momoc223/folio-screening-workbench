@@ -48,7 +48,7 @@ def save_search(db, actor, result, policy, *, job=None, row_number=None, legacy=
     q = result["query"]
     customer = q.get("customer_ref", "")
     subject_hash = customer_fingerprint(q)
-    source = (
+    fallback_source = (
         result["snapshot"]["provider"]
         if "provider" in result["snapshot"]
         else "Local index"
@@ -75,6 +75,7 @@ def save_search(db, actor, result, policy, *, job=None, row_number=None, legacy=
                     "Expired" if r["expires"] <= at else "Customer details changed",
                 )
     for pos, hit in enumerate(result["matches"]):
+        source = hit.get("provider", fallback_source)
         rec = hit["record"]
         record_hash = fingerprint({k: v for k, v in rec.items() if k != "url"})
         rule = None

@@ -14,7 +14,8 @@ from pydantic import ValidationError
 
 from screener.batch.files import FIELDS
 from screener.domain import Query, query_from_fields
-from screener.matching.score import screen
+from screener.providers.adapters import selected
+from screener.providers.screening import screen_selected
 from screener.providers.local import INDEX_VERSION, LocalProvider
 from screener.review.workflow import save_search
 from screener.storage import active_policy, now
@@ -93,8 +94,9 @@ def map_rows(store, job, mapping):
 
 
 def enqueue(
-    store, provider, job, appetite, expected_mapping=None, actor="Local worker"
+    store, provider, job, appetite, expected_mapping=None, actor="Local worker", keys=None
 ):
+    keys = selected(keys)
     # Pin the source before allowing the worker to see this job. A hard link is
     # cheap and survives generation cleanup; copying also supports other filesystems.
     with provider.lock, store.connect(write=True) as db:
@@ -128,7 +130,7 @@ def enqueue(
             "UPDATE jobs SET status='queued',policy=?,snapshot=?,generation=?,actor=? WHERE id=?",
             (
                 json.dumps(policy),
-                json.dumps(provider.snapshot()),
+                json.dumps({**provider.snapshot(), "selected_providers": keys}),
                 source.name,
                 actor,
                 job,
@@ -179,7 +181,7 @@ def process_chunk(store, limit=32, observe=None):
                     provider = upgraded
                 for task in pending:
                     q = Query.model_validate_json(task["query"])
-                    result = screen(provider, q, policy, observe=observe)
+                    result = screen_selected(provider, q, policy, keys=json.loads(row["snapshot"]).get("selected_providers"), observe=observe)
                     hits = result["matches"]
                     outcomes = [
                         (

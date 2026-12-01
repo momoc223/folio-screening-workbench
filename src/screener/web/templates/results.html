@@ -5,10 +5,12 @@
   <h1>Search results</h1>
   <p class="lead">Results for <strong dir="auto">{{ result.query.name or ('IMO ' ~ result.query.id_value|replace('IMO ', '')) }}</strong></p>
   <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · Data as of {{ snap.source_date|display_time }}</p>
+  {% include "provider_outcomes.html" %}
   {% if result.search_id %}<p>Search {{ result.search_id }} · <a href="/reports/search/{{ result.search_id }}/pdf">Download search PDF</a> · <a href="/reports/search/{{ result.search_id }}/xlsx">Download search Excel</a></p>{% endif %}
   {% if batch %}<p>Batch row {{ row_number }} · <a href="/batches/{{ batch.id }}">Back to batch results</a></p>{% elif not historical %}
   <form action="/search/edit" method="post">
     {% for key,value in values.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    {% for key in selected_keys %}<input type="hidden" name="providers" value="{{ key }}">{% endfor %}
     <button class="text-button">Edit search details</button>
   </form>{% endif %}
   {% include "report_versions.html" %}
@@ -23,7 +25,7 @@
           {% set r=hit.record %}
           <tbody>
             <tr class="match">
-              <th scope="row" dir="auto">{{ r.name }}</th>
+              <th scope="row" dir="auto">{{ r.name }}{% if hit.provider %}<br><small>{{ hit.provider }}</small>{% endif %}</th>
               <td><span class="mobile-label" aria-hidden="true">Score</span>{{ hit.score|score_text }}</td>
               <td><span class="mobile-label" aria-hidden="true">Decision status</span>{% set alert=linked_alerts[loop.index0] if linked_alerts else none %}{% if alert %}<a href="/alerts/{{ alert.id }}">{{ alert.state }} · {{ 'Alert' if alert.state in ['Open','Suppressed'] else 'Case' }} {{ alert.id }}</a>{% else %}Historical referral{% endif %}</td>
               <td><span class="mobile-label" aria-hidden="true">List type</span>{% for t in r.topics %}{{ {'sanction':'Sanctions','role.pep':'Politically exposed person'}.get(t,t) }}{{ ', ' if not loop.last }}{% else %}Unspecified{% endfor %}</td>
@@ -60,6 +62,7 @@
           </tbody>
         {% endfor %}
       </table>
+    {% elif result.requested and result.completed < result.requested %}<p>Screening is incomplete. Review provider coverage before clearing this search.</p>
     {% else %}
       <p>No retrieved record reached the referral threshold. Check the spelling, try a known alias or add an identifier.</p>
     {% endif %}

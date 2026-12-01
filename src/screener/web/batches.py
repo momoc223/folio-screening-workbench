@@ -169,6 +169,7 @@ def routes(store, provider, page):
                     form.get("appetite", "standard"),
                     form.get("preview", ""),
                     request.state.user["username"],
+                    form.getlist("providers") if "provider_form" in form or "providers" in form else None,
                 )
             except ValueError as exc:
                 raise HTTPException(422, str(exc)) from exc
@@ -202,9 +203,10 @@ def routes(store, provider, page):
             result = json.loads(row[0])
             snap = json.loads(item["snapshot"])
             historical = db.execute(
-                "SELECT id FROM searches WHERE job=? AND row_number=?", (job, n)
+                "SELECT id,result FROM searches WHERE job=? AND row_number=?", (job, n)
             ).fetchone()
             if historical:
+                snap = json.loads(historical[1])["snapshot"]
                 result["search_id"] = historical[0]
         return page(
             request,

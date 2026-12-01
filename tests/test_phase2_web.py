@@ -99,7 +99,7 @@ def test_progress_page_reports_committed_rows_while_worker_is_busy(provider, mon
 
     second_row = Event()
     finish = Event()
-    actual_screen = jobs.screen
+    actual_screen = jobs.screen_selected
 
     def pause_second(provider, query, policy, **kwargs):
         if query.name == "Second customer":
@@ -107,7 +107,7 @@ def test_progress_page_reports_committed_rows_while_worker_is_busy(provider, mon
             assert finish.wait(10)
         return actual_screen(provider, query, policy, **kwargs)
 
-    monkeypatch.setattr(jobs, "screen", pause_second)
+    monkeypatch.setattr(jobs, "screen_selected", pause_second)
     with signed_client(provider) as client:
         upload = client.post("/batches", files={"file": ("two.csv", b"name\nFirst customer\nSecond customer")})
         path = upload.url.path.removesuffix("/mapping")

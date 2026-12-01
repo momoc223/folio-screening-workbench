@@ -43,7 +43,11 @@ def result_rows(db, job, options, page=None):
         terms.append("referred=?")
         args.append(int(options["decision"] == "yes"))
     where = " AND ".join(terms)
-    statement = f"""SELECT o.*,a.id AS alert_id,a.state AS review_state FROM outcomes o
+    statement = f"""SELECT o.*,a.id AS alert_id,a.state AS review_state,a.source AS provider,
+        json_extract(s.result,'$.matches['||o.pos||'].data_version') AS data_version,
+        json_extract(s.result,'$.matches['||o.pos||'].data_as_of') AS data_as_of,
+        json_extract(s.result,'$.providers') AS provider_outcomes,
+        json_extract(s.result,'$.completed') AS completed,json_extract(s.result,'$.requested') AS requested FROM outcomes o
         LEFT JOIN searches s ON s.job=o.job AND s.row_number=o.n
         LEFT JOIN alerts a ON a.search_id=s.id AND a.position=o.pos AND o.referred=1
         WHERE {where} ORDER BY o.n,o.pos"""
@@ -73,6 +77,7 @@ def export_rows(db, item, options):
         "data_as_of",
         "alert_id",
         "review_state",
+        "provider_outcomes",
     )
     for r in result_rows(db, item["id"], options):
         yield (
@@ -82,13 +87,14 @@ def export_rows(db, item, options):
             r["listed"],
             r["record_id"],
             r["score"],
-            "Yes" if r["referred"] else "No",
+            "Yes" if r["referred"] else ("Incomplete" if r["completed"] != r["requested"] else "No"),
             ", ".join(r["topics"]),
             policy["version"],
             policy["thresholds"][r["kind"]],
-            snap["provider"],
-            snap["version"],
-            snap["source_date"],
+            r["provider"] or (snap["provider"] if not r["requested"] else None),
+            r["data_version"] or (snap["version"] if not r["requested"] else None),
+            r["data_as_of"] or (snap["source_date"] if not r["requested"] else None),
             r["alert_id"],
             r["review_state"],
+            r["provider_outcomes"],
         )

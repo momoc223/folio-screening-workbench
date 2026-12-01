@@ -10,7 +10,7 @@
 <table><thead><tr><th>File row</th><th>Problem</th></tr></thead><tbody>{% for row in invalid %}<tr><td>{{ row.n }}</td><td>{{ row.error }}</td></tr>{% endfor %}</tbody></table>
 {% if p>1 %}<a href="?p={{ p-1 }}">Previous errors</a>{% endif %} {% if more_invalid %}<a href="?p={{ p+1 }}">Next errors</a>{% endif %}
 {% endif %}
-{% if count.valid %}<form method="post" action="/batches/{{ item.id }}/start" class="measure section-start"><input type="hidden" name="preview" value="{{ item.mapping }}">{% include "appetite.html" %}<button class="primary">Screen {{ count.valid }} valid {{ count.valid|row_word }}</button></form>{% endif %}
+{% if count.valid %}<form method="post" action="/batches/{{ item.id }}/start" class="measure section-start"><input type="hidden" name="preview" value="{{ item.mapping }}">{% include "provider_choices.html" %}{% include "appetite.html" %}<button class="primary">Screen {{ count.valid }} valid {{ count.valid|row_word }}</button></form>{% endif %}
 {% else %}
 <p id="batch-status"><span id="job-state">{{ item.status|capitalize }}</span> · <span id="processed">{{ count.done }}</span> of {{ count.valid }} valid {{ count.valid|row_word }} screened · {{ count.invalid }} invalid {{ count.invalid|row_word }} skipped</p>
 {% if policy %}<p class="context">Policy {{ policy.version }} · Individual {{ policy.thresholds.Person|score_text }} · Organisation {{ policy.thresholds.Organization|score_text }} · Vessel {{ policy.thresholds.Vessel|score_text }}</p>{% endif %}
@@ -29,8 +29,8 @@
 </form>
 <p><a href="/batches/{{ item.id }}/export/csv?{{ querystring }}">Export filtered CSV</a> · <a href="/batches/{{ item.id }}/export/xlsx?{{ querystring }}">Export filtered Excel</a></p>
 <p class="hint">One result per referral. For a row without referrals, the score is its highest candidate score. A dash means no candidate was retrieved.</p>
-{% if rows %}<div class="table-scroll" tabindex="0" role="region" aria-label="Batch results"><table class="ledger"><thead><tr><th>Row</th><th>Submitted name</th><th>Listed name</th><th>Score</th><th>Referral</th><th>Topics</th></tr></thead><tbody>
-{% for r in rows %}<tr><td><a href="/batches/{{ item.id }}/rows/{{ r.n }}" aria-label="Inspect row {{ r.n }}">{{ r.n }}</a></td><td dir="auto">{{ r.name or 'IMO-only query' }}</td><td>{{ r.listed or '—' }}</td><td>{{ r.score|score_text }}</td><td>{% if r.alert_id %}<a href="/alerts/{{ r.alert_id }}">{{ r.review_state }}</a>{% else %}Not referred{% endif %}</td><td>{{ r.topics|join(', ') or '—' }}</td></tr>{% endfor %}</tbody></table></div>
+{% if rows %}<div class="table-scroll" tabindex="0" role="region" aria-label="Batch results"><table class="ledger"><thead><tr><th>Row</th><th>Submitted name</th><th>Listed name</th><th>Score</th><th>Referral</th><th>Provider coverage</th><th>Topics</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/batches/{{ item.id }}/rows/{{ r.n }}" aria-label="Inspect row {{ r.n }}">{{ r.n }}</a></td><td dir="auto">{{ r.name or 'IMO-only query' }}</td><td>{{ r.listed or '—' }}</td><td>{{ r.score|score_text }}</td><td>{% if r.alert_id %}<a href="/alerts/{{ r.alert_id }}">{{ r.review_state }}</a>{% elif r.completed != r.requested %}Incomplete{% else %}Not referred{% endif %}</td><td>{{ r.provider or "" }} {% if r.requested %}{{ r.completed }} of {{ r.requested }} providers completed{% endif %}</td><td>{{ r.topics|join(', ') or '—' }}</td></tr>{% endfor %}</tbody></table></div>
 {% else %}<p>No results match these filters. <a href="/batches/{{ item.id }}">Clear filters</a></p>{% endif %}
 {% if p>1 %}<a href="?{{ querystring }}&amp;p={{ p-1 }}">Previous results</a>{% endif %} {% if more %}<a href="?{{ querystring }}&amp;p={{ p+1 }}">Next results</a>{% endif %}
 {% endif %}{% endif %}

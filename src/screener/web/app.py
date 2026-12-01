@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
+from fastapi import Query as QueryParam
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
@@ -14,7 +15,8 @@ from pydantic import ValidationError
 from screener.batch.jobs import Worker
 from screener.datasets import configured_collection, ensure_demo, provider
 from screener.domain import Query, query_from_fields
-from screener.matching.score import screen
+from screener.providers.adapters import NAMES, selected
+from screener.providers.screening import screen_selected
 from screener.review.accounts import authorize
 from screener.review.workflow import save_search
 from screener.storage import APPETITES, Store, active_policy
@@ -118,10 +120,10 @@ def create_app(p=None):
     def dataset():
         return p.snapshot()
 
-    def run_search(query, appetite, actor):
+    def run_search(query, appetite, actor, keys=None):
         with store.connect() as db:
             policy = active_policy(db, appetite)
-        result = screen(p, query, policy)
+        result = screen_selected(p, query, policy, keys)
         with store.connect(write=True) as db:
             result["search_id"] = save_search(db, actor, result, policy)
         return result
@@ -131,8 +133,13 @@ def create_app(p=None):
         request: Request,
         query: Query,
         appetite: Literal["strict", "standard", "relaxed"] = "standard",
+        providers: list[str] | None = QueryParam(None),
     ):
-        return run_search(query, appetite, request.state.user["username"])
+        try:
+            keys = selected(providers)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return run_search(query, appetite, request.state.user["username"], keys)
 
     def page(request, template, *, snapshot=None, status=200, **context):
         result = context.get("result", {})
@@ -154,6 +161,7 @@ def create_app(p=None):
             name=template,
             context=dict(
                 snap=snapshot or p.snapshot(),
+                provider_names=NAMES,
                 user=getattr(request.state, "user", None),
                 **context,
             ),
@@ -174,8 +182,15 @@ def create_app(p=None):
 
     @app.post("/search")
     async def search(request: Request):
-        async with request.form(max_fields=10, max_files=0) as data:
+        async with request.form(max_fields=24, max_files=0) as data:
             values = dict(data)
+            keys = data.getlist("providers") if "provider_form" in data or "providers" in data else ["local"]
+            values.pop("providers", None)
+            values.pop("provider_form", None)
+            try:
+                keys = selected(keys)
+            except ValueError as exc:
+                return page(request, "search.html", values=values, errors={"providers": str(exc)}, selected_keys=keys, status=422)
         try:
             appetite = values.get("appetite", "standard")
             if appetite not in APPETITES:
@@ -188,11 +203,11 @@ def create_app(p=None):
                 request,
                 "search.html",
                 values=values,
-                errors=field_errors(exc, values),
+                errors=field_errors(exc, values), selected_keys=keys,
                 status=422,
             )
         result = await run_in_threadpool(
-            run_search, query, appetite, request.state.user["username"]
+            run_search, query, appetite, request.state.user["username"], keys
         )
         return page(
             request,
@@ -202,17 +217,17 @@ def create_app(p=None):
                 for field in (*FIELDS, "appetite")
                 if values.get(field)
             },
-            result=result,
+            result=result, selected_keys=keys,
             snapshot=result["snapshot"],
         )
 
     @app.post("/search/edit", include_in_schema=False)
     async def edit_search(request: Request):
-        async with request.form(max_fields=10, max_files=0) as data:
+        async with request.form(max_fields=24, max_files=0) as data:
             values = {
                 field: data[field] for field in (*FIELDS, "appetite") if data.get(field)
             }
-        return page(request, "search.html", values=values, errors={})
+        return page(request, "search.html", values=values, errors={}, selected_keys=data.getlist("providers") or ["local"])
 
     app.include_router(review_routes(store, page))
     app.include_router(routes(store, p, page))

@@ -47,3 +47,5 @@ Final scores are bounded to 0–100 and rounded to one decimal. The initial stan
 The project retains provider source and dataset identifiers. An operator performing a real review needs current source information, adequate source coverage and institution-specific policy. Corpus language mix, customer population and referral costs affect appropriate thresholds.
 
 [OpenSanctions supported formats](https://www.opensanctions.org/docs/bulk/formats/) · [Sanctions collection manifest](https://data.opensanctions.org/datasets/latest/sanctions/index.json)
+
+Engine 1.2 adds a separate retrieval lane for personal names. It maps Arabic letters and common Latin digraphs to consonants, standardises articles and Abd compounds, and preserves lineage markers. Equal sets of ordered-within-word consonants across scripts can lift a name to 88 when at least two substantive tokens survive. The name rule displays the comparison. Weak-alias and secondary-identifier rules still apply. Vowels can distinguish people, so consonant agreement warrants review. See the [cross-script challenge](../evaluation/phase3/README.md).

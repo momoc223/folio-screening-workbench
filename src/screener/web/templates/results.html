@@ -4,7 +4,7 @@
 {% block body %}
   <h1>Search results</h1>
   <p class="lead">Results for <strong dir="auto">{{ result.query.name or ('IMO ' ~ result.query.id_value|replace('IMO ', '')) }}</strong></p>
-  <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · Data as of {{ (snap.source_date or 'unknown')[:10] }}</p>
+  <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · Data as of {{ snap.source_date|display_time }}</p>
   {% if result.search_id %}<p>Search {{ result.search_id }} · <a href="/reports/search/{{ result.search_id }}/pdf">Download search PDF</a> · <a href="/reports/search/{{ result.search_id }}/xlsx">Download search Excel</a></p>{% endif %}
   {% if batch %}<p>Batch row {{ row_number }} · <a href="/batches/{{ batch.id }}">Back to batch results</a></p>{% elif not historical %}
   <form action="/search/edit" method="post">

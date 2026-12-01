@@ -1,5 +1,6 @@
 import sqlite3
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -29,7 +30,22 @@ def score_text(value):
     return "—" if value is None else f"{value:g}/100"
 
 
+def display_time(value):
+    """Render local evidence timestamps in UTC, preserving date-only precision."""
+    if not value:
+        return "Unknown"
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return value
+    if parsed.tzinfo:
+        parsed = parsed.astimezone(UTC)
+    day = f"{parsed.day} {parsed:%b %Y}"
+    return day if len(value) == 10 else f"{day}, {parsed:%H:%M} UTC"
+
+
 templates.env.filters.update(
+    display_time=display_time,
     score_text=score_text, row_word=lambda n: "row" if n == 1 else "rows"
 )
 

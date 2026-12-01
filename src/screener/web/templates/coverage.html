@@ -6,7 +6,7 @@
   <div class="measure">
     <h2>Active index</h2>
     <dl class="facts">
-      {% for k,v in [('Active collection',snap.collection),('Indexed records','{:,}'.format(snap.records)),('Source data as of',snap.source_date or 'Unknown'),('Imported at',snap.imported_at),('Release',snap.version),('File format',snap.format|upper),('Configured refresh collection',configured),('File checksum',snap.checksum)] %}
+      {% for k,v in [('Active collection',snap.collection),('Indexed records','{:,}'.format(snap.records)),('Source data as of',snap.source_date|display_time),('Imported at',snap.imported_at|display_time),('Release',snap.version),('File format',snap.format|upper),('Configured refresh collection',configured),('File checksum',snap.checksum)] %}
         <div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
       {% endfor %}
     </dl>

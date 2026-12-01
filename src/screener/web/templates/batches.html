@@ -14,6 +14,6 @@
 </form></div>{% endif %}
 <h2 class="section-start">Previous batches</h2>
 {% if jobs %}<table><caption class="sr">Local batches, newest first</caption><thead><tr><th>File</th><th>Created (UTC)</th><th>Status</th></tr></thead>
-<tbody>{% for job in jobs %}<tr><td><a href="/batches/{{ job.id }}">{{ job.filename }}</a></td><td>{{ job.created[:19]|replace('T',' ') }}</td><td>{{ job.status|capitalize }}</td></tr>{% endfor %}</tbody></table>
+<tbody>{% for job in jobs %}<tr><td><a href="/batches/{{ job.id }}">{{ job.filename }}</a></td><td>{{ job.created|display_time }}</td><td>{{ job.status|capitalize }}</td></tr>{% endfor %}</tbody></table>
 {% else %}<p>No files have been uploaded.</p>{% endif %}
 {% endblock %}

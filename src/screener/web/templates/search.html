@@ -62,7 +62,7 @@
       <h2>Current dataset</h2>
       <p><strong>{{ 'Demo data' if snap.demo and snap.provider=='Local demo' else 'OpenSanctions · ' ~ snap.collection }}</strong></p>
       <p>{{ '{:,}'.format(snap.records) }} records<br>{% if snap.source_date %}Data as of {{ snap.source_date|display_time }}{% else %}Data date not provided by this source{% endif %}</p>
-      
+
       {% if snap.demo %}
         <h2 class="section-start">Try a demo search</h2>
         {% for k,n,label in [('Person','Mohamed Ould El Nouri','Individual'),('Organization','Sable Quay Logistics','Organisation'),('Vessel','Northglass Dawn','Vessel')] %}

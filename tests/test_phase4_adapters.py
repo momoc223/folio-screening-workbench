@@ -110,7 +110,8 @@ def test_partial_failure_and_identifier_grouping(provider, monkeypatch):
             and "Configure a yente service URL." in detail
         )
         for hit in result["matches"]:
-            assert hit["provider"] in unescape(
+            label = "Demo data" if hit["provider_key"] == "local" else hit["provider"]
+            assert label in unescape(
                 client.get(f"/alerts/{hit['alert_id']}").text
             )
         assert (

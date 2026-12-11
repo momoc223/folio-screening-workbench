@@ -33,5 +33,12 @@ jobs:
       - run: python deploy/init_secrets.py
       - run: docker compose config --quiet && docker compose up --build -d --wait
       - run: curl --fail --insecure --retry 15 --retry-connrefused https://localhost/health
+      - run: python deploy/backup.py backup backups/test --project folio
+      - run: docker compose stop proxy app
+      - run: python deploy/backup.py restore backups/test --project recovery
+      - run: docker compose -p recovery up --wait -d
+      - run: curl --fail --insecure --retry 15 --retry-connrefused https://localhost/health
+      - run: docker compose -p recovery down -v
+        if: always()
       - run: docker compose down -v
         if: always()

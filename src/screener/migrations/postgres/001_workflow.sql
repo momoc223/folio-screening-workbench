@@ -13,9 +13,9 @@ LANGUAGE sql IMMUTABLE STRICT AS $$ SELECT jsonb_array_elements_text(doc::jsonb)
                     effective TEXT NOT NULL, created TEXT NOT NULL,
                     author TEXT NOT NULL, reason TEXT NOT NULL, thresholds TEXT NOT NULL,
                     PRIMARY KEY(appetite,revision), UNIQUE(appetite,effective));
-                
-                
-                
+
+
+
                 CREATE TABLE IF NOT EXISTS jobs (actor TEXT NOT NULL DEFAULT 'Legacy (unknown)',
                     id TEXT PRIMARY KEY, filename TEXT NOT NULL, created TEXT NOT NULL,
                     status TEXT NOT NULL, headers TEXT NOT NULL, mapping TEXT, policy TEXT,

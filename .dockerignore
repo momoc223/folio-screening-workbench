@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!LICENSE
+!src
+!src/**
+**/__pycache__
+!deploy
+!deploy/requirements-linux-py312.txt

@@ -17,3 +17,8 @@ targets.nested.json
 targets.simple.csv
 entities.ftm.json
 node_modules/
+secrets/
+backups/
+*.dump
+*.bak
+*.crt

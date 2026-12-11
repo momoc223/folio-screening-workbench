@@ -1,0 +1,90 @@
+name: folio
+x-app: &app
+  image: folio-workbench:1.0.0
+  build: .
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: [/tmp]
+  volumes: [index:/var/lib/folio]
+x-db-env: &db-env
+  FOLIO_DATABASE_BACKEND: postgres
+  PGHOST: db
+  PGPORT: "5432"
+  PGDATABASE: folio
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: folio
+      POSTGRES_USER: folio_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password, app_db_password]
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/01-folio.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U folio_owner -d folio"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  migrate:
+    <<: *app
+    environment:
+      <<: *db-env
+      PGUSER: folio_owner
+      FOLIO_DB_PASSWORD_FILE: /run/secrets/db_password
+      FOLIO_BOOTSTRAP_PASSWORD_FILE: /run/secrets/bootstrap_password
+      FOLIO_OIDC_ISSUER: ${FOLIO_OIDC_ISSUER:-}
+    secrets: [db_password, bootstrap_password]
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh","-ec","screening migrate && screening bootstrap && python -m screener.grants"]
+    volumes:
+      - index:/var/lib/folio
+      - ./deploy/grants.sql:/opt/folio/grants.sql:ro
+  app:
+    <<: *app
+    restart: unless-stopped
+    environment:
+      <<: *db-env
+      PGUSER: folio_app
+      FOLIO_DB_PASSWORD_FILE: /run/secrets/app_db_password
+      FOLIO_SCHEMA_MODE: verify
+      FOLIO_SECURE_COOKIE: "1"
+      FOLIO_PUBLIC_ORIGIN: https://${FOLIO_HOST:-localhost}
+      FOLIO_OIDC_ISSUER: ${FOLIO_OIDC_ISSUER:-}
+      FOLIO_OIDC_CLIENT_ID: ${FOLIO_OIDC_CLIENT_ID:-}
+      FOLIO_OIDC_REDIRECT_URI: https://${FOLIO_HOST:-localhost}/login/oidc/callback
+      FOLIO_YENTE_URL: ${FOLIO_YENTE_URL:-}
+      FOLIO_YENTE_COLLECTION: ${FOLIO_YENTE_COLLECTION:-sanctions}
+    secrets: [app_db_password]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=4).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      FOLIO_HOST: ${FOLIO_HOST:-localhost}
+    depends_on:
+      app: {condition: service_healthy}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+secrets:
+  db_password: {file: ./secrets/db_password}
+  app_db_password: {file: ./secrets/app_db_password}
+  bootstrap_password: {file: ./secrets/bootstrap_password}
+volumes:
+  database:
+  index:
+  certificates:
+  caddy_config:

@@ -1,3 +1,4 @@
 evaluation/phase21/*.jsonl text eol=lf
 evaluation/phase21-scores.csv text eol=lf
 evaluation/phase3/*.jsonl text eol=lf
+deploy/*.sh text eol=lf

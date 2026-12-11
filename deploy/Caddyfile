@@ -1,0 +1,6 @@
+{$FOLIO_HOST:localhost} {
+	request_body {
+		max_size 16MB
+	}
+	reverse_proxy app:8000
+}

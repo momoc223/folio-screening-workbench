@@ -79,6 +79,15 @@ class Yente:
                 }[query.id_kind]
             ] = [query.id_value]
         key = os.getenv("OPENSANCTIONS_API_KEY")
+        if filename := os.getenv("OPENSANCTIONS_API_KEY_FILE"):
+            from pathlib import Path
+
+            try:
+                key = Path(filename).read_text(encoding="ascii").strip()
+            except (OSError, UnicodeError):
+                raise ProviderError("Check the mounted API key.") from None
+            if not key or not key.isprintable():
+                raise ProviderError("Check the mounted API key.")
         headers = {"Authorization": f"ApiKey {key}"} if key else {}
         try:
             with httpx.Client(

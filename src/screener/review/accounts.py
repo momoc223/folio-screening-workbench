@@ -45,12 +45,15 @@ def bootstrap(store):
     with store.connect(write=True) as db:
         if db.execute("SELECT 1 FROM users LIMIT 1").fetchone():
             return
-        filename=os.getenv("FOLIO_BOOTSTRAP_PASSWORD_FILE")
+        filename = os.getenv("FOLIO_BOOTSTRAP_PASSWORD_FILE")
         if filename:
             from pathlib import Path
-            password=Path(filename).read_text().rstrip("\r\n")
+
+            password = Path(filename).read_text().rstrip("\r\n")
         elif store.postgres:
-            raise RuntimeError("Mount FOLIO_BOOTSTRAP_PASSWORD_FILE before first deployment.")
+            raise RuntimeError(
+                "Mount FOLIO_BOOTSTRAP_PASSWORD_FILE before first deployment."
+            )
         else:
             password = secrets.token_urlsafe(18)
         add_user(db, "Local setup", "admin", "Admin", password)
@@ -95,10 +98,10 @@ def login(store, username, password):
                 )
             event(db, username, "login.failed", "account")
             return None
-        return issue_session(db,username,"login.success")
+        return issue_session(db, username, "login.success")
 
 
-def issue_session(db,username,action):
+def issue_session(db, username, action):
     token = secrets.token_urlsafe(32)
     db.execute("DELETE FROM sessions WHERE expires<=?", (now(),))
     db.execute(
@@ -116,20 +119,34 @@ def issue_session(db,username,action):
     return token
 
 
-def set_cookie(response,token):
-    response.set_cookie(COOKIE,token,httponly=True,samesite="strict",max_age=28800,secure=os.getenv("FOLIO_SECURE_COOKIE")=="1")
+def set_cookie(response, token):
+    response.set_cookie(
+        COOKIE,
+        token,
+        httponly=True,
+        samesite="strict",
+        max_age=28800,
+        secure=os.getenv("FOLIO_SECURE_COOKIE") == "1",
+    )
 
 
-def rate_limit(store,client):
-    at=datetime.now(UTC)
-    since=(at-timedelta(minutes=5)).isoformat()
-    key=digest(client)
+def rate_limit(store, client):
+    at = datetime.now(UTC)
+    since = (at - timedelta(minutes=5)).isoformat()
+    key = digest(client)
     with store.connect(write=True) as db:
-        db.execute("DELETE FROM login_limits WHERE started<=?",(since,))
-        db.execute("""INSERT INTO login_limits VALUES(?,?,1) ON CONFLICT(client_hash) DO UPDATE
-                     SET attempts=login_limits.attempts+1""",(key,at.isoformat()))
-        return db.execute("SELECT attempts FROM login_limits WHERE client_hash=?",(key,)).fetchone()[0]<=40
-
+        db.execute("DELETE FROM login_limits WHERE started<=?", (since,))
+        db.execute(
+            """INSERT INTO login_limits VALUES(?,?,1) ON CONFLICT(client_hash) DO UPDATE
+                     SET attempts=login_limits.attempts+1""",
+            (key, at.isoformat()),
+        )
+        return (
+            db.execute(
+                "SELECT attempts FROM login_limits WHERE client_hash=?", (key,)
+            ).fetchone()[0]
+            <= 40
+        )
 
 
 def authorize(request: Request):

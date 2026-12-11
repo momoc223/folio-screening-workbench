@@ -1,4 +1,5 @@
 """Apply release grants using only the migration service account."""
+
 from pathlib import Path
 from screener.postgres import connect
 

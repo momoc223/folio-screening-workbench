@@ -20,13 +20,14 @@ def now():
 class Store:
     def __init__(self, directory):
         self.directory = Path(directory)
-        self.postgres = os.getenv("FOLIO_DATABASE_BACKEND","sqlite") == "postgres"
+        self.postgres = os.getenv("FOLIO_DATABASE_BACKEND", "sqlite") == "postgres"
         self.path = self.directory / "workbench.sqlite"
 
     @contextmanager
     def connect(self, write=False):
         if self.postgres:
             from screener.postgres import connect
+
             with connect(write) as db:
                 yield db
             return
@@ -47,9 +48,10 @@ class Store:
     def initialize(self):
         if self.postgres:
             from screener.postgres import migrate
-            verify=os.getenv("FOLIO_SCHEMA_MODE")=="verify"
+
+            verify = os.getenv("FOLIO_SCHEMA_MODE") == "verify"
             with self.connect(write=not verify) as db:
-                migrate(db,verify)
+                migrate(db, verify)
                 if not verify:
                     self.seed(db)
             return
@@ -99,6 +101,7 @@ class Store:
     @staticmethod
     def seed(db):
         from screener.review.workflow import import_legacy_results
+
         import_legacy_results(db)
         for appetite, delta in (("strict", -6), ("standard", 0), ("relaxed", 6)):
             thresholds = {k: v + delta for k, v in THRESHOLDS.items()}

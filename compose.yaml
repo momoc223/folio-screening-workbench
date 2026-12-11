@@ -52,6 +52,7 @@ services:
       PGUSER: folio_app
       FOLIO_DB_PASSWORD_FILE: /run/secrets/app_db_password
       FOLIO_SCHEMA_MODE: verify
+      FOLIO_CADDY_PROXY: "1"
       FOLIO_SECURE_COOKIE: "1"
       FOLIO_PUBLIC_ORIGIN: https://${FOLIO_HOST:-localhost}
       FOLIO_OIDC_ISSUER: ${FOLIO_OIDC_ISSUER:-}

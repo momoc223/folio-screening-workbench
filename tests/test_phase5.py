@@ -92,3 +92,26 @@ def test_deployment_csrf_and_session_headers(provider,monkeypatch):
         cookie=ok.headers["set-cookie"].lower()
         assert all(v in cookie for v in ("secure","httponly","samesite=strict"))
         assert "strict-transport-security" in ok.headers
+
+
+def test_signed_checkpoint_allows_growth_but_detects_changed_prefix(provider):
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    import pytest
+    from screener.checkpoint import sign,verify
+    from screener.review.audit import event
+    store=Store(provider.directory)
+    store.initialize()
+    key=Ed25519PrivateKey.generate()
+    with store.connect(write=True) as db:
+        checkpoint=sign(db,key)
+        event(db,"Analyst","test.event","test")
+        assert verify(db,key.public_key(),checkpoint)==3
+        with pytest.raises(InvalidSignature):
+            verify(db,Ed25519PrivateKey.generate().public_key(),checkpoint)
+        class AlteredCopy:
+            def execute(self,*args):
+                for r in db.execute(*args):
+                    yield {**dict(r),"detail":"altered"}
+        with pytest.raises(ValueError):
+            verify(AlteredCopy(),key.public_key(),checkpoint)

@@ -65,7 +65,7 @@ def capture(browser, url, store, password):
     assert "9876543" in page.locator("main").inner_text()
     shot("provider-partial")
     frames.clear()
-    page.get_by_role("link", name="Trade screening", exact=True).click()
+    page.get_by_role("link", name="Trade", exact=True).click()
     page.get_by_label("Transaction reference").fill("LC-TRAIN-014")
     for field, value in {
         "buyer": "Sable Quay Logistics",

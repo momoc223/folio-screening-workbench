@@ -119,6 +119,7 @@ def walkthrough(browser, url, password, axe):
     ana.get_by_role("button", name="Screen name", exact=True).click()
     expect(ana.get_by_role("link", name="Suppressed", exact=False)).to_be_visible()
     audit = sign("auditor.demo")
+    audit.get_by_role("link", name="Admin", exact=True).click()
     audit.get_by_role("link", name="Audit log").click()
     audit.get_by_label("Event", exact=True).select_option("decision.approved")
     audit.get_by_role("button", name="Apply filters").click()

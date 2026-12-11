@@ -120,7 +120,7 @@ def run(browser, url, token, axe):
     page.set_viewport_size({"width": 320, "height": 756})
     page.get_by_role("button", name="Dark mode").click()
     scan("Policy history, mobile dark")
-    page.get_by_role("link", name="Batch screening", exact=True).click()
+    page.get_by_role("link", name="Batch", exact=True).click()
     page.get_by_role("link", name="training-customers.xlsx").click()
     scan("Completed batch, mobile dark")
     frames[0].save(

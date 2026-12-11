@@ -20,4 +20,18 @@ jobs:
       - run: python -m pytest -q
       - run: python evaluation/evaluate.py
       - run: python evaluation/evaluate_phase2.py
-      - run: python evaluation/regression_guard.py --baseline v0.3.0
+      - run: python evaluation/regression_guard.py --baseline v0.4.0
+      - run: python scripts/demo_smoke.py
+
+  postgres-and-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python deploy/init_secrets.py
+      - run: docker compose config --quiet && docker compose up --build -d --wait
+      - run: curl --fail --insecure --retry 15 --retry-connrefused https://localhost/health
+      - run: docker compose down -v
+        if: always()

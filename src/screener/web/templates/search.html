@@ -62,7 +62,7 @@
       <h2>Current dataset</h2>
       <p><strong>{{ 'Fictional training records' if snap.demo else 'OpenSanctions · ' ~ snap.collection }}</strong></p>
       <p>{{ '{:,}'.format(snap.records) }} records<br>Data as of {{ snap.source_date|display_time }}</p>
-      <a href="/coverage">Check data coverage</a>
+      
       {% if snap.demo %}
         <h2 class="section-start">Try a demo search</h2>
         {% for k,n,label in [('Person','Mohamed Ould El Nouri','Individual'),('Organization','Sable Quay Logistics','Organisation'),('Vessel','Northglass Dawn','Vessel')] %}

@@ -15,13 +15,10 @@
       <button type="button" id="theme" class="theme" hidden>Dark mode</button>
     </div></div>
     {% if user %}<nav class="wrap nav" aria-label="Main navigation">
-      {% if user.role!="Auditor" %}<a href="/" {% if request.url.path in ['/', '/search','/search/edit'] %}aria-current="{{ 'page' if request.url.path != '/search' else 'location' }}"{% endif %}>Screen a name</a>{% endif %}
-      <a href="/batches" {% if request.url.path.startswith('/batches') %}aria-current="location"{% endif %}>Batch screening</a>
-      <a href="/policies" {% if request.url.path == '/policies' %}aria-current="page"{% endif %}>Threshold policies</a>
-      <a href="/coverage" {% if request.url.path == '/coverage' %}aria-current="page"{% endif %}>Data coverage</a>
-      {% for path,label in [('/trade','Trade screening'),('/monitoring','Monitoring'),('/queue','Review queue'),('/searches','Search history'),('/audit','Audit log'),('/admin','Administration')] %}
-      {% if (path!='/admin' or user.role=='Admin') and (path!='/audit' or user.role in ['Auditor','Admin']) %}<a href="{{ path }}" {% if request.url.path.startswith(path) %}aria-current="location"{% endif %}>{{ label }}</a>{% endif %}{% endfor %}
-      <form method="post" action="/logout"><button class="text-button">Sign out ({{ user.username }})</button></form>
+      {% for path,label in [('/','Screen a name'),('/batches','Batch'),('/trade','Trade'),('/monitoring','Monitoring'),('/queue','Review queue'),('/searches','Search history'),('/settings','Admin')] %}
+      {% if (path!='/' or user.role!='Auditor') and (path!='/settings' or user.role in ['Admin','Auditor']) %}
+      <a href="{{ path }}" {% if request.url.path==path or (path!='/' and request.url.path.startswith(path+'/')) or (path=='/settings' and (request.url.path.startswith('/admin') or request.url.path in ['/audit','/coverage','/policies'])) %}aria-current="location"{% endif %}>{{ label }}</a>{% endif %}{% endfor %}
+      <form class="nav-account" method="post" action="/logout"><span title="{{ user.username }}">{{ user.username }}</span><button class="text-button">Sign out</button></form>
     </nav>{% endif %}
   </header>
   <main class="wrap" id="main" tabindex="-1">{% block body %}{% endblock %}</main>

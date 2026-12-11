@@ -176,3 +176,11 @@ progress { width: min(32rem, 100%); height: 1.25rem; accent-color: var(--link); 
 .nav { flex-wrap: wrap; }
 .nav form { margin: 0; align-self: center; }
 textarea { display:block; width:100%; max-width:40rem; padding:.5rem; font:inherit; color:inherit; background:var(--paper); border:2px solid currentColor; }
+
+.nav-account { display:flex; align-items:center; gap:.6rem; }
+.nav-account span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:12ch; }
+@media (min-width: 56rem) {
+  .nav { flex-wrap:nowrap; align-items:center; gap:clamp(.55rem,1.3vw,1.2rem); }
+  .nav a, .nav-account button { white-space:nowrap; }
+  .nav .nav-account { margin-inline-start:auto; }
+}

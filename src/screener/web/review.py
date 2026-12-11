@@ -161,6 +161,12 @@ def review_routes(store, page):
         response.delete_cookie(accounts.COOKIE)
         return response
 
+    @router.get("/settings")
+    def admin_index(request: Request):
+        if request.state.user["role"] not in ("Admin","Auditor"):
+            raise HTTPException(403,"Administration access required.")
+        return page(request,"administration.html")
+
     @router.get("/admin")
     def admin(request: Request, error=None):
         with store.connect() as db:

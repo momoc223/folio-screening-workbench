@@ -13,6 +13,10 @@ def main():
     parser = argparse.ArgumentParser(description="Local sanctions screening workbench")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("bootstrap", help="Create the first local administrator")
+    commands.add_parser("migrate",help="Apply pending workflow schema migrations")
+    bind=commands.add_parser("bind-oidc",help="Bind an existing local user to a verified OIDC subject")
+    bind.add_argument("username")
+    bind.add_argument("subject")
     serve = commands.add_parser("serve", help="Start the loopback-only demo")
     serve.add_argument("--port", type=int, default=8000)
     for name in ("refresh", "watch", "import"):
@@ -30,7 +34,21 @@ def main():
             sub.add_argument("--source-date", help="Publisher date, if known")
     args = parser.parse_args()
     p = provider()
-    if args.command == "bootstrap":
+    if args.command in ("migrate","bind-oidc"):
+        from screener.storage import Store
+        from screener.oidc import issuer, endpoint
+        from screener.review.audit import event
+        store=Store(p.directory)
+        store.initialize()
+        if args.command=="bind-oidc":
+            if not issuer() or not 1<=len(args.subject)<=255:
+                raise SystemExit("Configure the issuer and supply its exact subject.")
+            with store.connect(write=True) as db:
+                if not db.execute("SELECT 1 FROM users WHERE username=? AND active=1",(args.username,)).fetchone():
+                    raise SystemExit("Provision the named active local account first.")
+                db.execute("INSERT INTO oidc_links VALUES(?,?,?)",(endpoint(issuer()),args.subject,args.username))
+                event(db,"Deployment operator","oidc.bound",args.username,issuer=issuer())
+    elif args.command == "bootstrap":
         from .review.accounts import bootstrap
         from .storage import Store
 

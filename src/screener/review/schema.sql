@@ -61,3 +61,8 @@ CREATE TABLE IF NOT EXISTS monitored (
 CREATE TABLE IF NOT EXISTS suppression_retry(rule_id INTEGER PRIMARY KEY REFERENCES suppressions, retry_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS case_members(alert_id INTEGER PRIMARY KEY REFERENCES alerts, case_id INTEGER NOT NULL REFERENCES cases);
 CREATE INDEX IF NOT EXISTS member_case ON case_members(case_id);
+CREATE TABLE IF NOT EXISTS oidc_links(issuer TEXT NOT NULL, subject TEXT NOT NULL, username TEXT NOT NULL REFERENCES users, PRIMARY KEY(issuer,subject));
+CREATE TABLE IF NOT EXISTS oidc_flows(state_hash TEXT PRIMARY KEY,browser_hash TEXT NOT NULL,nonce TEXT NOT NULL,verifier TEXT NOT NULL,expires TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS login_limits(client_hash TEXT PRIMARY KEY,started TEXT NOT NULL,attempts INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS retention(singleton INTEGER PRIMARY KEY CHECK(singleton=1), draft_days INTEGER NOT NULL, raw_days INTEGER NOT NULL);
+INSERT INTO retention VALUES(1,30,90) ON CONFLICT(singleton) DO NOTHING;

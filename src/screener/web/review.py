@@ -117,6 +117,8 @@ def review_routes(store, page):
 
     @router.post("/login")
     async def login(request: Request):
+        if not await run_in_threadpool(accounts.rate_limit,store,request.client.host if request.client else "local"):
+            raise HTTPException(429,"Too many sign-in attempts. Try again in five minutes.",headers={"Retry-After":"300"})
         async with request.form(max_fields=2, max_files=0) as f:
             name = str(f.get("username", ""))
             pw = str(f.get("password", ""))
@@ -139,14 +141,7 @@ def review_routes(store, page):
                 "Admin": "/admin",
             }.get(role, "/")
         )
-        response.set_cookie(
-            accounts.COOKIE,
-            token,
-            httponly=True,
-            samesite="strict",
-            max_age=28800,
-            secure=os.getenv("FOLIO_SECURE_COOKIE") == "1",
-        )
+        accounts.set_cookie(response,token)
         return response
 
     @router.post("/logout")

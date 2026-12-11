@@ -1,6 +1,7 @@
 """Named local accounts, server-side sessions and role checks on matched routes."""
 
 import hashlib
+import os
 import re
 import secrets
 import sqlite3
@@ -27,8 +28,8 @@ def add_user(db, actor, username, role, password):
         raise ValueError(
             "Choose a role and a username of 2–48 letters, digits, dots, underscores or hyphens."
         )
-    if not 12 <= len(password) <= 256:
-        raise ValueError("Enter a password of 12–256 characters.")
+    if not 15 <= len(password) <= 256:
+        raise ValueError("Enter a password of 15–256 characters.")
     try:
         db.execute(
             "INSERT INTO users(username,role,password_hash) VALUES (?,?,?)",
@@ -44,8 +45,17 @@ def bootstrap(store):
     with store.connect(write=True) as db:
         if db.execute("SELECT 1 FROM users LIMIT 1").fetchone():
             return
-        password = secrets.token_urlsafe(18)
+        filename=os.getenv("FOLIO_BOOTSTRAP_PASSWORD_FILE")
+        if filename:
+            from pathlib import Path
+            password=Path(filename).read_text().rstrip("\r\n")
+        elif store.postgres:
+            raise RuntimeError("Mount FOLIO_BOOTSTRAP_PASSWORD_FILE before first deployment.")
+        else:
+            password = secrets.token_urlsafe(18)
         add_user(db, "Local setup", "admin", "Admin", password)
+        if filename:
+            return
         print(
             f"First sign-in: admin\nLocal administrator password: {password}\nSave this password in your password manager."
         )
@@ -85,26 +95,46 @@ def login(store, username, password):
                 )
             event(db, username, "login.failed", "account")
             return None
-        token = secrets.token_urlsafe(32)
-        db.execute("DELETE FROM sessions WHERE expires<=?", (now(),))
-        db.execute(
-            "INSERT INTO sessions VALUES (?,?,?)",
-            (
-                digest(token),
-                username,
-                (datetime.now(UTC) + timedelta(hours=8)).isoformat(),
-            ),
-        )
-        db.execute(
-            "UPDATE users SET failures=0,locked_until='' WHERE username=?", (username,)
-        )
-        event(db, username, "login.success", "account")
-        return token
+        return issue_session(db,username,"login.success")
+
+
+def issue_session(db,username,action):
+    token = secrets.token_urlsafe(32)
+    db.execute("DELETE FROM sessions WHERE expires<=?", (now(),))
+    db.execute(
+        "INSERT INTO sessions VALUES (?,?,?)",
+        (
+            digest(token),
+            username,
+            (datetime.now(UTC) + timedelta(hours=8)).isoformat(),
+        ),
+    )
+    db.execute(
+        "UPDATE users SET failures=0,locked_until='' WHERE username=?", (username,)
+    )
+    event(db, username, action, "account")
+    return token
+
+
+def set_cookie(response,token):
+    response.set_cookie(COOKIE,token,httponly=True,samesite="strict",max_age=28800,secure=os.getenv("FOLIO_SECURE_COOKIE")=="1")
+
+
+def rate_limit(store,client):
+    at=datetime.now(UTC)
+    since=(at-timedelta(minutes=5)).isoformat()
+    key=digest(client)
+    with store.connect(write=True) as db:
+        db.execute("DELETE FROM login_limits WHERE started<=?",(since,))
+        db.execute("""INSERT INTO login_limits VALUES(?,?,1) ON CONFLICT(client_hash) DO UPDATE
+                     SET attempts=login_limits.attempts+1""",(key,at.isoformat()))
+        return db.execute("SELECT attempts FROM login_limits WHERE client_hash=?",(key,)).fetchone()[0]<=40
+
 
 
 def authorize(request: Request):
     route = request.scope["route"].path
-    if route in ("/health", "/login"):
+    if route in ("/health", "/login", "/login/oidc", "/login/oidc/callback"):
         return
     token = request.cookies.get(COOKIE, "")
     with request.app.state.store.connect() as db:

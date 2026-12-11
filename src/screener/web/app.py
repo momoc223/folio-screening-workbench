@@ -1,4 +1,4 @@
-import sqlite3
+import os
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,6 +22,7 @@ from screener.review.workflow import save_search
 from screener.storage import APPETITES, Store, active_policy
 from screener.web.batches import routes
 from screener.web.forms import FIELDS, field_errors
+from screener import oidc
 from screener.web.operations import operations
 from screener.web.review import review_routes
 
@@ -72,7 +73,7 @@ def create_app(p=None):
 
     app = FastAPI(
         title="Folio Screening Workbench",
-        version="0.4.0",
+        version="1.0.0",
         dependencies=[Depends(authorize)],
         lifespan=lifespan,
         docs_url=None,
@@ -89,10 +90,12 @@ def create_app(p=None):
         # Fetch Metadata distinguishes these forms from cross-site submissions.
         local_form = origin == "null" and fetch_site == "same-origin"
         if request.method == "POST" and (
-            fetch_site == "cross-site"
+            (os.getenv("FOLIO_SECURE_COOKIE")=="1" and not origin and fetch_site!="same-origin"
+             and request.headers.get("x-folio-request")!="1")
+            or fetch_site == "cross-site"
             or (
                 origin
-                and origin != str(request.base_url).rstrip("/")
+                and origin != os.getenv("FOLIO_PUBLIC_ORIGIN",str(request.base_url).rstrip("/"))
                 and not local_form
             )
         ):
@@ -109,13 +112,18 @@ def create_app(p=None):
                 "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'",
             }
         )
+        response.headers["Permissions-Policy"]="camera=(), microphone=(), geolocation=()"
+        if os.getenv("FOLIO_SECURE_COOKIE")=="1":
+            response.headers["Strict-Transport-Security"]="max-age=31536000"
         return response
 
     @app.get("/health")
     def health():
         try:
+            with store.connect() as db:
+                db.execute("SELECT 1 FROM settings").fetchone()
             return {"status": "ok", "version": p.snapshot()["version"]}
-        except (OSError, ValueError, sqlite3.Error):
+        except Exception:  # Avoid exposing dependency errors or connection details.
             return JSONResponse({"status": "unavailable"}, status_code=503)
 
     @app.get("/api/v1/dataset")
@@ -163,6 +171,7 @@ def create_app(p=None):
             name=template,
             context=dict(
                 snap=snapshot or p.snapshot(),
+                oidc_enabled=bool(oidc.issuer()),
                 provider_names=NAMES,
                 user=getattr(request.state, "user", None),
                 **context,
@@ -250,6 +259,7 @@ def create_app(p=None):
             selected_keys=data.getlist("providers") or ["local"],
         )
 
+    app.include_router(oidc.route_set(store))
     app.include_router(operations(store, p, page))
     app.include_router(review_routes(store, page))
     app.include_router(routes(store, p, page))

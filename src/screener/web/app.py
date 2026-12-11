@@ -49,6 +49,7 @@ def display_time(value):
 
 
 templates.env.filters.update(
+    source_label=lambda value: "Demo data" if value == "Local demo" else value,
     display_time=display_time,
     score_text=score_text,
     row_word=lambda n: "row" if n == 1 else "rows",
@@ -90,12 +91,17 @@ def create_app(p=None):
         # Fetch Metadata distinguishes these forms from cross-site submissions.
         local_form = origin == "null" and fetch_site == "same-origin"
         if request.method == "POST" and (
-            (os.getenv("FOLIO_SECURE_COOKIE")=="1" and not origin and fetch_site!="same-origin"
-             and request.headers.get("x-folio-request")!="1")
+            (
+                os.getenv("FOLIO_SECURE_COOKIE") == "1"
+                and not origin
+                and fetch_site != "same-origin"
+                and request.headers.get("x-folio-request") != "1"
+            )
             or fetch_site == "cross-site"
             or (
                 origin
-                and origin != os.getenv("FOLIO_PUBLIC_ORIGIN",str(request.base_url).rstrip("/"))
+                and origin
+                != os.getenv("FOLIO_PUBLIC_ORIGIN", str(request.base_url).rstrip("/"))
                 and not local_form
             )
         ):
@@ -112,9 +118,11 @@ def create_app(p=None):
                 "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'none'",
             }
         )
-        response.headers["Permissions-Policy"]="camera=(), microphone=(), geolocation=()"
-        if os.getenv("FOLIO_SECURE_COOKIE")=="1":
-            response.headers["Strict-Transport-Security"]="max-age=31536000"
+        response.headers["Permissions-Policy"] = (
+            "camera=(), microphone=(), geolocation=()"
+        )
+        if os.getenv("FOLIO_SECURE_COOKIE") == "1":
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
         return response
 
     @app.get("/health")
@@ -162,7 +170,7 @@ def create_app(p=None):
                 context["linked_alerts"] = {
                     r["position"]: dict(r)
                     for r in db.execute(
-                        "SELECT id,position,state FROM alerts WHERE search_id=?",
+                        "SELECT a.id,a.position,a.state,m.case_id FROM alerts a LEFT JOIN case_members m ON a.id=m.alert_id WHERE a.search_id=?",
                         (result["search_id"],),
                     )
                 }

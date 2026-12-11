@@ -117,8 +117,16 @@ def review_routes(store, page):
 
     @router.post("/login")
     async def login(request: Request):
-        if not await run_in_threadpool(accounts.rate_limit,store,request.client.host if request.client else "local"):
-            raise HTTPException(429,"Too many sign-in attempts. Try again in five minutes.",headers={"Retry-After":"300"})
+        peer = request.client.host if request.client else "local"
+        # Only enable on a private app port where Caddy replaces this header.
+        if os.getenv("FOLIO_CADDY_PROXY") == "1":
+            peer = request.headers.get("x-folio-client", peer)
+        if not await run_in_threadpool(accounts.rate_limit, store, peer):
+            raise HTTPException(
+                429,
+                "Too many sign-in attempts. Try again in five minutes.",
+                headers={"Retry-After": "300"},
+            )
         async with request.form(max_fields=2, max_files=0) as f:
             name = str(f.get("username", ""))
             pw = str(f.get("password", ""))
@@ -141,7 +149,7 @@ def review_routes(store, page):
                 "Admin": "/admin",
             }.get(role, "/")
         )
-        accounts.set_cookie(response,token)
+        accounts.set_cookie(response, token)
         return response
 
     @router.post("/logout")
@@ -157,30 +165,39 @@ def review_routes(store, page):
         return response
 
     @router.get("/admin/retention")
-    def retention_settings(request:Request):
+    def retention_settings(request: Request):
         with store.connect() as db:
-            config=dict(db.execute("SELECT * FROM retention").fetchone())
-        return page(request,"retention.html",config=config)
+            config = dict(db.execute("SELECT * FROM retention").fetchone())
+        return page(request, "retention.html", config=config)
 
     @router.post("/admin/retention")
-    async def set_retention(request:Request):
-        async with request.form(max_fields=2,max_files=0) as f:
+    async def set_retention(request: Request):
+        async with request.form(max_fields=2, max_files=0) as f:
             try:
-                days=[int(f[k]) for k in ("draft_days","raw_days")]
-                if not all(1<=n<=3650 for n in days):
+                days = [int(f[k]) for k in ("draft_days", "raw_days")]
+                if not all(1 <= n <= 3650 for n in days):
                     raise ValueError()
-            except (KeyError,ValueError):
-                raise HTTPException(422,"Use 1 to 3,650 whole days for each period.") from None
+            except (KeyError, ValueError):
+                raise HTTPException(
+                    422, "Use 1 to 3,650 whole days for each period."
+                ) from None
         with store.connect(write=True) as db:
-            db.execute("UPDATE retention SET draft_days=?,raw_days=?",days)
-            event(db,person(request),"retention.changed","workflow",draft_days=days[0],raw_days=days[1])
+            db.execute("UPDATE retention SET draft_days=?,raw_days=?", days)
+            event(
+                db,
+                person(request),
+                "retention.changed",
+                "workflow",
+                draft_days=days[0],
+                raw_days=days[1],
+            )
         return redirect("/admin/retention")
 
     @router.get("/settings")
     def admin_index(request: Request):
-        if request.state.user["role"] not in ("Admin","Auditor"):
-            raise HTTPException(403,"Administration access required.")
-        return page(request,"administration.html")
+        if request.state.user["role"] not in ("Admin", "Auditor"):
+            raise HTTPException(403, "Administration access required.")
+        return page(request, "administration.html")
 
     @router.get("/admin")
     def admin(request: Request, error=None):
@@ -304,7 +321,7 @@ def review_routes(store, page):
         )
 
     def details(db, aid):
-        root = groups.case_id(db,aid)
+        root = groups.case_id(db, aid)
         a = workflow.alert(db, aid)
         s = db.execute(
             "SELECT * FROM searches WHERE id=?", (a["search_id"],)
@@ -314,8 +331,8 @@ def review_routes(store, page):
         rules = [
             dict(r)
             for r in db.execute(
-                """SELECT id,reason,expires,ended FROM suppressions WHERE case_id=? OR id=? ORDER BY id""",
-                (root, a["suppression_id"]),
+                """SELECT id,reason,expires,ended,source,record_id FROM suppressions WHERE (case_id=? AND source=? AND record_id=?) OR id=? ORDER BY id""",
+                (root, a["source"], a["record_id"], a["suppression_id"]),
             )
         ]
         returns = [
@@ -334,7 +351,13 @@ def review_routes(store, page):
         ]
         return dict(
             root=root,
-            members=[dict(r) for r in db.execute("SELECT a.* FROM case_members m JOIN alerts a ON a.id=m.alert_id WHERE m.case_id=? ORDER BY a.id",(root,))],
+            members=[
+                dict(r)
+                for r in db.execute(
+                    "SELECT a.* FROM case_members m JOIN alerts a ON a.id=m.alert_id WHERE m.case_id=? ORDER BY a.id",
+                    (root,),
+                )
+            ],
             report_versions=versions,
             returns=returns,
             a=a,
@@ -378,9 +401,9 @@ def review_routes(store, page):
         ):
             raise HTTPException(403, "An authorised reviewer must approve.")
         with store.connect(write=True) as db:
-            requested=aid
-            if op!="suppress":
-                aid=groups.case_id(db,aid)
+            requested = aid
+            if op != "suppress":
+                aid = groups.case_id(db, aid)
             if op == "open":
                 workflow.open_case(db, aid, actor)
             elif op == "assign":
@@ -395,8 +418,8 @@ def review_routes(store, page):
                 workflow.complete_followup(db, aid, actor, change.comment)
             elif op == "suppress":
                 workflow.suppress(db, aid, actor, change.reason, change.expires)
-            if op not in ("open","suppress"):
-                groups.propagate(db,aid,actor,op)
+            if op not in ("open", "suppress"):
+                groups.propagate(db, aid, actor, op)
             return workflow.alert(db, requested)
 
     @router.post("/api/v1/alerts/{aid}/{op}")

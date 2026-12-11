@@ -2,4 +2,4 @@
 <p class="hint">Only selected providers receive the screening details. The commercial adapters run locally in mock mode by default.</p>
 {% if errors and errors.providers %}<p class="field-error">{{ errors.providers }}</p>{% endif %}
 <input type="hidden" name="provider_form" value="1">
-{% for key,label in provider_names.items() %}<label><input type="checkbox" name="providers" value="{{ key }}" {% if key in selected_keys|default(['local']) %}checked{% endif %}> {{ label }}</label>{% endfor %}</fieldset>
+{% for key,label in provider_names.items() %}<label><input type="checkbox" name="providers" value="{{ key }}" {% if key in selected_keys|default(['local']) %}checked{% endif %}> {{ 'Demo data' if key=='local' and snap.demo else label }}</label>{% endfor %}</fieldset>

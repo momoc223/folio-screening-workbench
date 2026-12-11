@@ -27,9 +27,9 @@
           {% set r=hit.record %}
           <tbody>
             <tr class="match">
-              <th scope="row" dir="auto">{{ r.name }}{% if hit.provider %}<br><small>{{ hit.provider }}</small>{% endif %}</th>
+              <th scope="row" dir="auto">{{ r.name }}{% if hit.provider %}<br><small>{{ hit.provider|source_label }}</small>{% endif %}</th>
               <td><span class="mobile-label" aria-hidden="true">Score</span>{{ hit.score|score_text }}</td>
-              <td><span class="mobile-label" aria-hidden="true">Decision status</span>{% set alert=linked_alerts[loop.index0] if linked_alerts else none %}{% if alert %}<a href="/alerts/{{ alert.id }}">{{ alert.state }} · {{ 'Alert' if alert.state in ['Open','Suppressed'] else 'Case' }} {{ alert.id }}</a>{% elif hit.existing_alert_id %}<a href="/alerts/{{ hit.existing_alert_id }}">Existing alert {{ hit.existing_alert_id }}</a>{% else %}Historical referral{% endif %}</td>
+              <td><span class="mobile-label" aria-hidden="true">Decision status</span>{% set alert=linked_alerts[loop.index0] if linked_alerts else none %}{% if alert %}<a href="/alerts/{{ alert.id }}">{{ alert.state }} · {{ 'Alert' if alert.state in ['Open','Suppressed'] else 'Case' }} {{ alert.case_id or alert.id }}</a>{% elif hit.existing_alert_id %}<a href="/alerts/{{ hit.existing_alert_id }}">Existing alert {{ hit.existing_alert_id }}</a>{% else %}Historical referral{% endif %}</td>
               <td><span class="mobile-label" aria-hidden="true">List type</span>{% for t in r.topics %}{{ {'sanction':'Sanctions','role.pep':'Politically exposed person'}.get(t,t) }}{{ ', ' if not loop.last }}{% else %}Unspecified{% endfor %}</td>
             </tr>
             <tr><td colspan="4" class="explanation">

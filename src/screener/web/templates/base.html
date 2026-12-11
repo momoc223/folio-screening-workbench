@@ -17,11 +17,11 @@
     {% if user %}<nav class="wrap nav" aria-label="Main navigation">
       {% for path,label in [('/','Screen a name'),('/batches','Batch'),('/trade','Trade'),('/monitoring','Monitoring'),('/queue','Review queue'),('/searches','Search history'),('/settings','Admin')] %}
       {% if (path!='/' or user.role!='Auditor') and (path!='/settings' or user.role in ['Admin','Auditor']) %}
-      <a href="{{ path }}" {% if request.url.path==path or (path!='/' and request.url.path.startswith(path+'/')) or (path=='/settings' and (request.url.path.startswith('/admin') or request.url.path in ['/audit','/coverage','/policies'])) %}aria-current="location"{% endif %}>{{ label }}</a>{% endif %}{% endfor %}
+      <a href="{{ path }}" {% if request.url.path==path or (path!='/' and request.url.path.startswith(path+'/')) or (path=='/queue' and request.url.path.startswith('/alerts/')) or (path=='/settings' and (request.url.path.startswith('/admin') or request.url.path in ['/audit','/coverage','/policies'])) %}aria-current="location"{% endif %}>{{ label }}</a>{% endif %}{% endfor %}
       <form class="nav-account" method="post" action="/logout"><span title="{{ user.username }}">{{ user.username }}</span><button class="text-button">Sign out</button></form>
     </nav>{% endif %}
   </header>
   <main class="wrap" id="main" tabindex="-1">{% block body %}{% endblock %}</main>
-  <footer><div class="wrap">Folio Screening Workbench · Local edition</div></footer>
+  <footer><div class="wrap">Folio Screening Workbench · 1.0</div></footer>
 </body>
 </html>

@@ -156,6 +156,26 @@ def review_routes(store, page):
         response.delete_cookie(accounts.COOKIE)
         return response
 
+    @router.get("/admin/retention")
+    def retention_settings(request:Request):
+        with store.connect() as db:
+            config=dict(db.execute("SELECT * FROM retention").fetchone())
+        return page(request,"retention.html",config=config)
+
+    @router.post("/admin/retention")
+    async def set_retention(request:Request):
+        async with request.form(max_fields=2,max_files=0) as f:
+            try:
+                days=[int(f[k]) for k in ("draft_days","raw_days")]
+                if not all(1<=n<=3650 for n in days):
+                    raise ValueError()
+            except (KeyError,ValueError):
+                raise HTTPException(422,"Use 1 to 3,650 whole days for each period.") from None
+        with store.connect(write=True) as db:
+            db.execute("UPDATE retention SET draft_days=?,raw_days=?",days)
+            event(db,person(request),"retention.changed","workflow",draft_days=days[0],raw_days=days[1])
+        return redirect("/admin/retention")
+
     @router.get("/settings")
     def admin_index(request: Request):
         if request.state.user["role"] not in ("Admin","Auditor"):

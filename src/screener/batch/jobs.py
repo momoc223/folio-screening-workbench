@@ -291,7 +291,9 @@ class Worker:
         from screener.review.recheck import recheck, recheck_external_expiries
         from screener.monitoring import run_pending
 
-        next_check = 0
+        from screener.retention import purge
+
+        next_cleanup = next_check = 0
         while not self.stop.is_set():
             if time.monotonic() >= next_check:
                 try:
@@ -303,6 +305,12 @@ class Worker:
                 except Exception:
                     logging.exception("Scheduled screening failed; will retry")
                 next_check = time.monotonic() + 15
+            if time.monotonic() >= next_cleanup:
+                try:
+                    purge(self.store)
+                except Exception:
+                    logging.exception("Retention maintenance failed")
+                next_cleanup=time.monotonic()+3600
             if not process_chunk(self.store):
                 self.stop.wait(0.4)
 

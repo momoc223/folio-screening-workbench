@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from fastapi import HTTPException
 
 from screener.review.audit import event
+from screener.review import groups
 from screener.storage import now
 
 DECISIONS = ("True match", "False positive", "Escalate")
@@ -156,6 +157,8 @@ def open_case(db, aid, user):
         return
     if a["state"] != "Open":
         raise HTTPException(409, "Only open alerts can become cases.")
+    members = groups.open_members(db,a)
+    aid = min(members)
     four = db.execute("SELECT four_eyes FROM settings").fetchone()[0]
     db.execute(
         "INSERT INTO cases(id,opened,opened_by,four_eyes) VALUES(?,?,?,?)",
@@ -165,7 +168,9 @@ def open_case(db, aid, user):
         "UPDATE alerts SET state='In review',assignee=coalesce(assignee,?) WHERE id=?",
         (user, aid),
     )
-    event(db, user, "case.opened", aid, four_eyes=bool(four))
+    db.executemany("INSERT INTO case_members(alert_id,case_id) VALUES(?,?)",[(member,aid) for member in members])
+    groups.propagate(db,aid,user,"opened")
+    event(db, user, "case.opened", aid, four_eyes=bool(four),alerts=members)
 
 
 def assign(db, aid, user, assignee):
@@ -237,7 +242,8 @@ def approve(db, aid, user):
 
 def suppress(db, aid, user, reason, expires):
     a = alert(db, aid)
-    c = case(db, aid)
+    root=groups.case_id(db,aid)
+    c = case(db, root)
     if a["state"] != "Final" or c["decision"] != "False positive" or not a["customer"]:
         raise HTTPException(
             409, "A final false positive and a customer reference are required."
@@ -271,7 +277,7 @@ def suppress(db, aid, user, reason, expires):
         """INSERT INTO suppressions(case_id,customer,source,record_id,customer_hash,record_hash,
                      actor,reason,created,expires) VALUES(?,?,?,?,?,?,?,?,?,?)""",
         (
-            aid,
+            root,
             a["customer"],
             a["source"],
             a["record_id"],

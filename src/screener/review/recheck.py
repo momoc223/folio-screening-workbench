@@ -15,7 +15,7 @@ def recheck(store, provider, *, lock_timeout=-1):
     with provider.lock.acquire(timeout=lock_timeout), store.connect(write=True) as db:
         generation = provider.path.read_text().strip()
         rules = db.execute(
-            """SELECT r.*,s.result,s.policy FROM suppressions r JOIN alerts a ON a.id=r.case_id
+            """SELECT r.*,s.result,s.policy FROM suppressions r JOIN alerts parent ON parent.id=r.case_id JOIN alerts a ON a.search_id=parent.search_id AND a.source=r.source AND a.record_id=r.record_id
              JOIN searches s ON s.id=a.search_id LEFT JOIN suppression_checks c ON c.rule_id=r.id
              WHERE coalesce(json_extract(s.result,'$.matches['||a.position||'].provider_key'),'local')='local'
              AND r.ended IS NULL AND (r.expires<=? OR c.generation IS NULL OR c.generation!=?)
@@ -67,7 +67,7 @@ def recheck_external_expiries(store, local):
         pending = db.execute(
             """SELECT r.id, s.result, s.policy,
                   json_extract(s.result,'$.matches['||a.position||'].provider_key') AS provider_key
-              FROM suppressions r JOIN alerts a ON a.id=r.case_id JOIN searches s ON s.id=a.search_id
+              FROM suppressions r JOIN alerts parent ON parent.id=r.case_id JOIN alerts a ON a.search_id=parent.search_id AND a.source=r.source AND a.record_id=r.record_id JOIN searches s ON s.id=a.search_id
               LEFT JOIN suppression_retry retry ON retry.rule_id=r.id
               WHERE r.ended IS NULL AND r.expires<=? AND coalesce(retry.retry_at,'')<=?
                 AND json_extract(s.result,'$.matches['||a.position||'].provider_key')!='local'

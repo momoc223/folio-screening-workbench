@@ -59,3 +59,5 @@ CREATE TABLE IF NOT EXISTS monitored (
  active_hits TEXT NOT NULL DEFAULT '{}', latest_search INTEGER REFERENCES searches,
  next_attempt TEXT NOT NULL DEFAULT '', revision INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS suppression_retry(rule_id INTEGER PRIMARY KEY REFERENCES suppressions, retry_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS case_members(alert_id INTEGER PRIMARY KEY REFERENCES alerts, case_id INTEGER NOT NULL REFERENCES cases);
+CREATE INDEX IF NOT EXISTS member_case ON case_members(case_id);

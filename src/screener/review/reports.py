@@ -13,6 +13,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
 from screener.review.audit import event
+from screener.review.groups import case_id
 from screener.review.workflow import alert, case
 from screener.storage import now
 
@@ -24,6 +25,7 @@ MIME = {
 
 def evidence(db, kind, ident):
     if kind == "case":
+        ident=case_id(db,ident)
         case(db, ident)
         sid = alert(db, ident)["search_id"]
     elif kind == "search":
@@ -58,7 +60,8 @@ def evidence(db, kind, ident):
     for a in db.execute(
         "SELECT * FROM alerts WHERE search_id=? ORDER BY position", (sid,)
     ):
-        if kind == "case" and a["id"] != ident:
+        member_case=case_id(db,a["id"])
+        if kind == "case" and member_case != ident:
             continue
         item = {
             "Alert": a["id"],
@@ -66,7 +69,7 @@ def evidence(db, kind, ident):
             "Review status": a["state"],
             "Evidence": saved["matches"][a["position"]],
         }
-        c = db.execute("SELECT * FROM cases WHERE id=?", (a["id"],)).fetchone()
+        c = db.execute("SELECT * FROM cases WHERE id=?", (member_case,)).fetchone()
         if c:
             item["Case"] = dict(c)
             item["Decision history"] = [
@@ -78,7 +81,7 @@ def evidence(db, kind, ident):
                 }
                 for r in db.execute(
                     "SELECT * FROM audit WHERE subject=? AND action LIKE 'decision.%' ORDER BY id",
-                    (str(a["id"]),),
+                    (str(member_case),),
                 )
             ]
         if a["suppression_id"]:

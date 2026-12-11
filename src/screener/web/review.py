@@ -10,7 +10,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from screener.review import accounts, reports, workflow
+from screener.review import accounts, reports, workflow, groups
 from screener.review.audit import event
 
 
@@ -289,34 +289,37 @@ def review_routes(store, page):
         )
 
     def details(db, aid):
+        root = groups.case_id(db,aid)
         a = workflow.alert(db, aid)
         s = db.execute(
             "SELECT * FROM searches WHERE id=?", (a["search_id"],)
         ).fetchone()
         result = json.loads(s["result"])
-        c = db.execute("SELECT * FROM cases WHERE id=?", (aid,)).fetchone()
+        c = db.execute("SELECT * FROM cases WHERE id=?", (root,)).fetchone()
         rules = [
             dict(r)
             for r in db.execute(
                 """SELECT id,reason,expires,ended FROM suppressions WHERE case_id=? OR id=? ORDER BY id""",
-                (aid, a["suppression_id"]),
+                (root, a["suppression_id"]),
             )
         ]
         returns = [
             dict(r)
             for r in db.execute(
                 "SELECT actor,at,json_extract(detail,'$.reason') AS reason FROM audit WHERE action='decision.returned' AND subject=? ORDER BY id",
-                (str(aid),),
+                (str(root),),
             )
         ]
         versions = [
             dict(r)
             for r in db.execute(
                 "SELECT id,fmt,created FROM report_files WHERE kind='case' AND subject=? ORDER BY id DESC",
-                (aid,),
+                (root,),
             )
         ]
         return dict(
+            root=root,
+            members=[dict(r) for r in db.execute("SELECT a.* FROM case_members m JOIN alerts a ON a.id=m.alert_id WHERE m.case_id=? ORDER BY a.id",(root,))],
             report_versions=versions,
             returns=returns,
             a=a,
@@ -360,6 +363,9 @@ def review_routes(store, page):
         ):
             raise HTTPException(403, "An authorised reviewer must approve.")
         with store.connect(write=True) as db:
+            requested=aid
+            if op!="suppress":
+                aid=groups.case_id(db,aid)
             if op == "open":
                 workflow.open_case(db, aid, actor)
             elif op == "assign":
@@ -374,7 +380,9 @@ def review_routes(store, page):
                 workflow.complete_followup(db, aid, actor, change.comment)
             elif op == "suppress":
                 workflow.suppress(db, aid, actor, change.reason, change.expires)
-            return workflow.alert(db, aid)
+            if op not in ("open","suppress"):
+                groups.propagate(db,aid,actor,op)
+            return workflow.alert(db, requested)
 
     @router.post("/api/v1/alerts/{aid}/{op}")
     def api_change(request: Request, aid: int, op: Operation, change: Change):

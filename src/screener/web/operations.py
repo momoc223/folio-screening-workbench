@@ -48,7 +48,8 @@ def operations(store, local, page):
                 return last_yente["status"]
             return "Not configured"
         try:
-            return check(registry(local)[key])
+            status = check(registry(local)[key])
+            return "Demo data" if key=="local" and status=="Mock" else status
         except (ProviderError, OSError):
             return "Not configured"
 

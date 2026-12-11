@@ -2,7 +2,7 @@
 {% block title %}Data coverage{% endblock %}
 {% block body %}
   <h1>Data coverage</h1>
-  <p class="lead">{{ 'Fictional training records' if snap.demo else 'OpenSanctions local index' }}</p>
+  <p class="lead">{{ 'Demo data' if snap.demo and snap.provider=='Local demo' else 'OpenSanctions local index' }}</p>
   <div class="measure">
     <h2>Active index</h2>
     <dl class="facts">

@@ -4,7 +4,7 @@
 {% block body %}
   <h1>Search results</h1>
   <p class="lead">Results for <strong dir="auto">{{ result.query.name or ('IMO ' ~ result.query.id_value|replace('IMO ', '')) }}</strong></p>
-  <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · Data as of {{ snap.source_date|display_time }}</p>
+  <p class="context">{{ 'Fictional training records' if snap.demo else snap.provider ~ ' · ' ~ snap.collection }} · {% if snap.source_date %}Data as of {{ snap.source_date|display_time }}{% else %}Data date not provided by this source{% endif %}</p>
   {% if result.trade %}<p><a href="/trade/{{ result.trade.id }}">Transaction {{ result.trade.reference }}</a> · {{ result.trade.party }}</p>{% endif %}
   {% if result.monitoring %}<p>Monitoring list · {{ result.monitoring.list }}</p>{% endif %}
   {% include "provider_outcomes.html" %}

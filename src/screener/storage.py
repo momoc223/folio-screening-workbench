@@ -1,5 +1,6 @@
 """Transactional local workflow store, separate from replaceable provider generations."""
 
+import os
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -19,10 +20,16 @@ def now():
 class Store:
     def __init__(self, directory):
         self.directory = Path(directory)
+        self.postgres = os.getenv("FOLIO_DATABASE_BACKEND","sqlite") == "postgres"
         self.path = self.directory / "workbench.sqlite"
 
     @contextmanager
     def connect(self, write=False):
+        if self.postgres:
+            from screener.postgres import connect
+            with connect(write) as db:
+                yield db
+            return
         db = sqlite3.connect(self.path, timeout=30)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
@@ -38,6 +45,14 @@ class Store:
             db.close()
 
     def initialize(self):
+        if self.postgres:
+            from screener.postgres import migrate
+            verify=os.getenv("FOLIO_SCHEMA_MODE")=="verify"
+            with self.connect(write=not verify) as db:
+                migrate(db,verify)
+                if not verify:
+                    self.seed(db)
+            return
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript("""
@@ -79,35 +94,38 @@ class Store:
                 db.execute(
                     "ALTER TABLE jobs ADD COLUMN actor TEXT NOT NULL DEFAULT 'Legacy (unknown)'"
                 )
-            from screener.review.workflow import import_legacy_results
+            self.seed(db)
 
-            import_legacy_results(db)
-            for appetite, delta in (("strict", -6), ("standard", 0), ("relaxed", 6)):
-                thresholds = {k: v + delta for k, v in THRESHOLDS.items()}
-                epoch = "1970-01-01T00:00:00.000000+00:00"
-                if db.execute(
-                    "SELECT 1 FROM policies WHERE appetite=? LIMIT 1", (appetite,)
-                ).fetchone():
-                    continue
-                db.execute(
-                    "INSERT INTO policies VALUES (?,?,?,?,?,?,?)",
-                    (
-                        appetite,
-                        1,
-                        epoch,
-                        epoch,
-                        "Folio",
-                        "Initial portfolio policy",
-                        json.dumps(thresholds),
-                    ),
-                )
-                event(
-                    db,
+    @staticmethod
+    def seed(db):
+        from screener.review.workflow import import_legacy_results
+        import_legacy_results(db)
+        for appetite, delta in (("strict", -6), ("standard", 0), ("relaxed", 6)):
+            thresholds = {k: v + delta for k, v in THRESHOLDS.items()}
+            epoch = "1970-01-01T00:00:00.000000+00:00"
+            if db.execute(
+                "SELECT 1 FROM policies WHERE appetite=? LIMIT 1", (appetite,)
+            ).fetchone():
+                continue
+            db.execute(
+                "INSERT INTO policies VALUES (?,?,?,?,?,?,?)",
+                (
+                    appetite,
+                    1,
+                    epoch,
+                    epoch,
                     "Folio",
-                    "policy.initialised",
-                    f"{appetite}-1",
-                    thresholds=thresholds,
-                )
+                    "Initial portfolio policy",
+                    json.dumps(thresholds),
+                ),
+            )
+            event(
+                db,
+                "Folio",
+                "policy.initialised",
+                f"{appetite}-1",
+                thresholds=thresholds,
+            )
 
 
 def policy_dict(row):

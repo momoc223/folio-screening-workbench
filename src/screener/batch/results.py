@@ -41,7 +41,7 @@ def result_rows(db, job, options, page=None):
         terms.append("EXISTS(SELECT 1 FROM json_each(o.topics) WHERE value=?)")
         args.append(options["topic"])
     if options["decision"]:
-        complete = "coalesce(json_extract(s.result,'$.completed'),1)=coalesce(json_extract(s.result,'$.requested'),1)"
+        complete = "coalesce(cast(json_extract(s.result,'$.completed') as integer),1)=coalesce(cast(json_extract(s.result,'$.requested') as integer),1)"
         if options["decision"] == "incomplete":
             terms.append("NOT (" + complete + ")")
         else:

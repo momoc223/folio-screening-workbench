@@ -88,7 +88,7 @@ def recheck_external_expiries(store, local):
             if not result["completed"]:
                 retry_at = (datetime.now(UTC) + timedelta(minutes=5)).isoformat()
                 db.execute(
-                    "INSERT OR REPLACE INTO suppression_retry VALUES(?,?)",
+                    "INSERT INTO suppression_retry VALUES(?,?) ON CONFLICT(rule_id) DO UPDATE SET retry_at=excluded.retry_at",
                     (rule["id"], retry_at),
                 )
                 continue

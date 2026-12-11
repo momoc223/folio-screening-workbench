@@ -211,7 +211,8 @@ def export(store, kind, ident, fmt, actor):
     if fmt not in MIME:
         raise HTTPException(404, "Unknown report format.")
     with store.connect() as db:
-        db.execute("BEGIN")
+        if not store.postgres:
+            db.execute("BEGIN")
         body = evidence(db, kind, ident)
         key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
         params = (kind, ident, fmt, key)
@@ -223,7 +224,7 @@ def export(store, kind, ident, fmt, actor):
     with store.connect(write=True) as db:
         if not cached:
             db.execute(
-                "INSERT OR IGNORE INTO report_files(kind,subject,fmt,evidence_digest,created,bytes) VALUES(?,?,?,?,?,?)",
+                "INSERT INTO report_files(kind,subject,fmt,evidence_digest,created,bytes) VALUES(?,?,?,?,?,?) ON CONFLICT(kind,subject,fmt,evidence_digest) DO NOTHING",
                 (*params, now(), payload),
             )
             cached = db.execute(

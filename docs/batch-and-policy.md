@@ -1,6 +1,6 @@
 # Screen a customer file
 
-Start the app from the extracted repository with `py -3 demo.py` in PowerShell, then visit http://127.0.0.1:8000. Choose **Batch screening**. A blank workspace uses the fictional demo dataset. Existing local indexes remain usable.
+Start the app from the extracted repository with `py -3 demo.py` in PowerShell, then visit http://127.0.0.1:8000. Choose **Batch**. A blank workspace uses the fictional demo dataset. Existing local indexes remain usable.
 
 1. **Prepare the file.** Use a UTF-8 CSV or a single-sheet XLSX with unique column headings. Download a template from the upload page. Store passport, registration and IMO identifiers as text to preserve leading zeros. Dates may use YYYY, YYYY-MM or YYYY-MM-DD. Real Excel date cells are read as ISO dates.
 2. **Map columns.** Choose the source column for Name. For a file of vessels with only IMO numbers, map the entity type and identifier columns. A vessel row with a valid IMO may have a blank name. Map entity type for any organisation or vessel. Rows without a mapped type default to Individual. Person/Individual, Organization/Organisation/Company and Vessel are accepted, ignoring case. The identifier type follows the entity type. An issuing country applies to passports and company registrations. Unmapped columns are ignored for matching.
@@ -13,7 +13,7 @@ Uploads accept up to 12 MiB, 25,000 data rows, 40 columns and 1,000 characters p
 
 ## Review or change thresholds
 
-**Threshold policies** shows the version, effective time, cutoffs, author and reason. Scores equal to the cutoff are referred. Lowering a cutoff increases referrals and can increase false positives. Raising it can miss true matches. The strict preset starts at lower thresholds to favour referral.
+**Admin → Threshold policies** shows the version, effective time, cutoffs, author and reason. Scores equal to the cutoff are referred. Lowering a cutoff increases referrals and can increase false positives. Raising it can miss true matches. The strict preset starts at lower thresholds to favour referral.
 
 | Initial version | Individual | Organisation | Vessel |
 |---|---:|---:|---:|
@@ -33,7 +33,7 @@ Single-search clients may pass `?appetite=strict` or `?appetite=relaxed` to `POS
 
 `SCREENING_HOME` defaults to `.screening`. The workflow database `workbench.sqlite` and its journal files contain original spreadsheet values, normalized inputs, match evidence, job state and policy history. The provider index and `batch-indexes/` contain source generations. The latter uses a hard link when available and otherwise copies the source generation. Multiple jobs using the same source share the pinned file.
 
-A file lock permits one processing worker per local store. SQLite commits the outcome and evidence for each source row in one transaction. On restart, the worker selects pending rows only. Incomplete rows can be recomputed. Historical batches retain their generation references. Data retention, application-managed encryption at rest and corporate deployment remain later-phase work. See the [review guide](review-and-evidence.md) for named accounts and local access boundaries.
+A file lock permits one processing worker per local store. SQLite commits the outcome and evidence for each source row in one transaction. On restart, the worker selects pending rows only. Incomplete rows can be recomputed. Historical batches retain their generation references. The [admin guide](deployment.md) explains retention of raw values, volume encryption and PostgreSQL deployment. See the [review guide](review-and-evidence.md) for named accounts and local access boundaries.
 
 [Screenshots and verification](phase2-verification.md)
 

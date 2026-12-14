@@ -1,3 +1,4 @@
+import json
 from datetime import UTC, datetime, timedelta
 
 from conftest import signed_client
@@ -61,6 +62,14 @@ def test_identifier_group_shares_case_and_requires_other_reviewer(provider):
             )
             assert len(evidence(db, "case", root)["Matches"]) == 3
             rule = db.execute("SELECT source,record_id FROM suppressions").fetchone()
+            logged = json.loads(
+                db.execute(
+                    "SELECT detail FROM audit WHERE action='suppression.created'"
+                ).fetchone()[0]
+            )
+            assert (logged["case"], logged["alert"]) == (root, second)
+            assert logged["provider"] == rule["source"]
+            assert logged["record_id"] == rule["record_id"]
             assert rule["source"] == next(
                 h["provider"] for h in r["matches"] if h["alert_id"] == second
             )

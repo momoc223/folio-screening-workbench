@@ -157,7 +157,7 @@ def open_case(db, aid, user):
         return
     if a["state"] != "Open":
         raise HTTPException(409, "Only open alerts can become cases.")
-    members = groups.open_members(db,a)
+    members = groups.open_members(db, a)
     aid = min(members)
     four = db.execute("SELECT four_eyes FROM settings").fetchone()[0]
     db.execute(
@@ -168,9 +168,12 @@ def open_case(db, aid, user):
         "UPDATE alerts SET state='In review',assignee=coalesce(assignee,?) WHERE id=?",
         (user, aid),
     )
-    db.executemany("INSERT INTO case_members(alert_id,case_id) VALUES(?,?)",[(member,aid) for member in members])
-    groups.propagate(db,aid,user,"opened")
-    event(db, user, "case.opened", aid, four_eyes=bool(four),alerts=members)
+    db.executemany(
+        "INSERT INTO case_members(alert_id,case_id) VALUES(?,?)",
+        [(member, aid) for member in members],
+    )
+    groups.propagate(db, aid, user, "opened")
+    event(db, user, "case.opened", aid, four_eyes=bool(four), alerts=members)
 
 
 def assign(db, aid, user, assignee):
@@ -242,7 +245,7 @@ def approve(db, aid, user):
 
 def suppress(db, aid, user, reason, expires):
     a = alert(db, aid)
-    root=groups.case_id(db,aid)
+    root = groups.case_id(db, aid)
     c = case(db, root)
     if a["state"] != "Final" or c["decision"] != "False positive" or not a["customer"]:
         raise HTTPException(
@@ -294,7 +297,10 @@ def suppress(db, aid, user, reason, expires):
         user,
         "suppression.created",
         ident,
-        case=aid,
+        case=root,
+        alert=aid,
+        provider=a["source"],
+        record_id=a["record_id"],
         reason=reason.strip(),
         expires=until,
     )

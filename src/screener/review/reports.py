@@ -25,7 +25,7 @@ MIME = {
 
 def evidence(db, kind, ident):
     if kind == "case":
-        ident=case_id(db,ident)
+        ident = case_id(db, ident)
         case(db, ident)
         sid = alert(db, ident)["search_id"]
     elif kind == "search":
@@ -60,7 +60,7 @@ def evidence(db, kind, ident):
     for a in db.execute(
         "SELECT * FROM alerts WHERE search_id=? ORDER BY position", (sid,)
     ):
-        member_case=case_id(db,a["id"])
+        member_case = case_id(db, a["id"])
         if kind == "case" and member_case != ident:
             continue
         item = {

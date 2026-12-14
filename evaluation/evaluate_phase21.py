@@ -52,9 +52,10 @@ def collect():
     from screener.matching.score import screen
     from screener.providers.local import LocalProvider, build
 
-    assert (
-        Path(screener.__file__).resolve().is_relative_to(Path(os.environ["PYTHONPATH"]))
-    )
+    # Windows can spell the same temporary directory using short or long names.
+    expected = Path(os.environ["PYTHONPATH"]) / "screener" / "__init__.py"
+    if not expected.samefile(screener.__file__):
+        raise RuntimeError(f"Expected {expected}, loaded {screener.__file__}")
     assert THRESHOLDS == CUTOFFS
     output = []
     with tempfile.TemporaryDirectory() as tmp:

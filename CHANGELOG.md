@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Preserve the original bytes of archived evaluation fixtures when comparing older releases on Windows. The guard still checks every fixture byte for byte.
+- Verify that the selected matcher file was actually loaded even when Windows gives the temporary directory a short path.
 
 ## 1.0.0 · Deployment and final review · 2026-12-14
 

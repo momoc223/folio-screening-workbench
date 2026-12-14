@@ -4,3 +4,4 @@ evaluation/phase3/*.jsonl text eol=lf
 deploy/*.sh text eol=lf
 *.jsonl text eol=lf
 *.sql text eol=lf
+*.pdf binary

@@ -80,8 +80,14 @@ def main():
     if args.collect:
         collect()
         return
+    # Older releases lacked explicit LF rules for some fixtures. Prevent Git
+    # from converting their bytes to CRLF when exporting on Windows.
     archives = subprocess.check_output(
-        ["git", "archive", "--format=zip", args.baseline, "src", "evaluation"], cwd=ROOT
+        [
+            "git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+            "archive", "--format=zip", args.baseline, "src", "evaluation",
+        ],
+        cwd=ROOT,
     )
     with tempfile.TemporaryDirectory() as tmp:
         old = Path(tmp)

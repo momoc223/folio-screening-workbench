@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Preserve the original bytes of archived evaluation fixtures when comparing older releases on Windows. The guard still checks every fixture byte for byte.
+
 ## 1.0.0 · Deployment and final review · 2026-12-14
 
 - Consolidated administration, distinguished demo data and vendor mocks, clarified missing dates and added a [five-screen walkthrough](docs/media/folio-demo.gif).

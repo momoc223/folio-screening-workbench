@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 · Deployment and final review · 2026-12-14
+
+- Consolidated administration, distinguished demo data and vendor mocks, clarified missing dates and added a [five-screen walkthrough](docs/media/folio-demo.gif).
+- Linked eligible strong-identifier alerts to a shared case and decision while retaining separate evidence, suppression scope and audit entries.
+- Added PostgreSQL migrations and restricted application grants, Compose services, a TLS reverse proxy, readiness checks and paired backup and restore tooling. The SQLite demo still starts with one command.
+- Hardened sign-in, sessions, provider secrets and browser controls. Added OIDC with a local test provider, configurable cleanup of transient data and optional offline signed audit checkpoints.
+- Added Windows and Ubuntu CI jobs, [deployment and recovery instructions](docs/deployment.md), a [security review](docs/security.md), a [one-page portfolio summary](docs/portfolio.pdf) and a [five-set evaluation](docs/evaluation.md). All 664 comparisons reproduced v0.4.0.
+
 ## 0.4.0 · Providers, trade and monitoring · 2026-12-01
 
 - Formatted analyst-facing timestamps in UTC and added the customer reference and submitted name to the queue. Historical reports, exports and audit details retain their timestamp precision.

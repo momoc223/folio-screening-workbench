@@ -22,3 +22,6 @@ backups/
 *.dump
 *.bak
 *.crt
+compose.override.yaml
+*.db
+*.db-*
